@@ -646,4 +646,4 @@ SDK 的 `ZSPType` 是在几何 IK 里选择肘平面；上式是用雅可比做�
 4. [手臂解析 IK](../SDK/00040701/C_SDK/Kinematics/ArmKinematics/FXKinematics.cpp)：查 `FX_InvKine_Pilot`、`m_InvTool`、`Jv3`、`ref_vx`、`A_M123`、`A_M567_tran` 和 `m_Output_IsJntExd`，对应第 6 节各步。
 5. [旋转矩阵分解](../SDK/00040701/C_SDK/FXUtility/FXMath/FXMatrix.cpp) 与[圆周角差](../SDK/00040701/C_SDK/FXUtility/FXMath/FXMath.cpp)：查 `FX_Matrix2ZYZ_DGR`、`FX_Matrix2ZYX`、`FX_MinDif_Circle`。
 
-相关讲义：[Skye 全身控制](./skye_whole_body_control_zh.md) · [UMI 到 Gento 全身逆解流程](../UMI到Gento全身逆解流程.md)。厂商资料：[Skye 规格](https://docs.gentorobotics.ai/zh-CN/skye/specifications/) · [下载中心](https://docs.gentorobotics.ai/zh-CN/resources/downloads/)。
+相关讲义：[Skye 全身控制](./skye_whole_body_control_zh.md) · [UMI 到 Gento 全身逆解流程](../docs/UMI到Gento全身逆解流程.md)。厂商资料：[Skye 规格](https://docs.gentorobotics.ai/zh-CN/skye/specifications/) · [下载中心](https://docs.gentorobotics.ai/zh-CN/resources/downloads/)。

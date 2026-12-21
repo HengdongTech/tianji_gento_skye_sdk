@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="400" viewBox="0 0 1080 400" role="img" aria-labelledby="title">
+  <title id="title">&#21516;&#19968; TCP &#20301;&#23039;&#23545;&#24212;&#19981;&#21516;&#30340;&#32920;&#37096;&#23039;&#24577;</title>
+  <rect width="1080" height="400" rx="12" fill="#f7fafc"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#16344d" font-size="19">
+    <path d="M606 24V337 M30 348H1050" stroke="#c9d6e0" stroke-width="2"/>
+    <g font-weight="bold" font-size="23">
+      <text x="32" y="44">&#20391;&#35270;&#25237;&#24433; &#183; &#22266;&#23450; TCP&#65292;&#36716;&#21160;&#25163;&#32920;</text>
+      <text x="634" y="44">&#20174;&#33109;&#24515;&#30475;&#21521;&#32937;&#28857;</text>
+    </g>
+    <g stroke-linejoin="round" fill="none">
+      <path d="M48 282H384" stroke="#97aabc" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M48 282L198.96 93.43L384 282 M840 209V106" stroke="#647d93" stroke-width="4" stroke-dasharray="8 6"/>
+      <path d="M48 282L198.96 118.7L384 282" stroke="#186494" stroke-width="9"/>
+      <path d="M384 282H463.8 M463.8 261V303 M463.8 270H547.8 M463.8 294H547.8" stroke="#08776c" stroke-width="5"/>
+      <path d="M213 119H303 M212 93H303" stroke="#8195a5" stroke-width="1.4"/>
+      <circle cx="840" cy="209" r="103" stroke="#647d93" stroke-width="2" stroke-dasharray="7 5"/>
+      <path d="M840 209L788.5 119.8" stroke="#186494" stroke-width="5"/>
+      <path d="M840 157A52 52 0 0 0 814 163.97" stroke="#186494" stroke-width="2"/>
+    </g>
+    <g stroke="#16344d" fill="#fff" stroke-width="3">
+      <circle cx="48" cy="282" r="9"/><circle cx="384" cy="282" r="9"/>
+      <circle cx="840" cy="209" r="7"/>
+      <circle cx="198.96" cy="93.43" r="7" stroke="#647d93"/><circle cx="840" cy="106" r="7" stroke="#647d93"/>
+    </g>
+    <g fill="#186494">
+      <circle cx="198.96" cy="118.7" r="8"/><circle cx="788.5" cy="119.8" r="8"/>
+      <text x="314" y="126">&#36716;&#21160;&#21518;&#30340;&#32920;&#28857;</text>
+      <text x="762" y="116" text-anchor="end">&#32920; 30&#176;</text>
+    </g>
+    <text x="314" y="99" fill="#526b81">&#21442;&#32771;&#32920;&#28857;</text>
+    <circle cx="547.8" cy="282" r="6" fill="#08776c"/>
+    <g text-anchor="middle">
+      <text x="48" y="327">&#32937; S</text><text x="384" y="327">&#33109; W</text>
+      <text x="464" y="327">&#27861;&#20848; F</text><text x="548" y="327" fill="#08776c">TCP</text>
+      <text x="210" y="257">400 mm</text>
+      <text x="840" y="85" fill="#526b81">&#21442;&#32771;&#32920;&#28857; 0&#176;</text>
+      <text x="874" y="168" fill="#186494">30&#176;</text>
+      <text x="840" y="244">&#32937;&#12289;&#33109;&#37325;&#21512;</text>
+      <text x="540" y="382" fill="#425f76">&#25163;&#32920;&#32469;&#32937;&#33109;&#36724;&#36716;&#21160; 30&#176; &#183; J4 &#20851;&#33410;&#35282;&#19981;&#21464; (-103.73&#176;)</text>
+    </g>
+  </g>
+</svg>

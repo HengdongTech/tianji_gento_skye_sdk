@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title detail">
+  <title id="title">类型 1：前三个数是方向，不是肘点</title>
+  <desc id="detail">ZSPPara 的前三个数画成方向 r。旁边的肘点不在这根箭头的终点上。</desc>
+  <rect width="1000" height="360" rx="14" fill="#f4f7fb"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1c2b3a">
+    <text x="36" y="48" font-size="26" font-weight="700">类型 1：前三个数是方向 r</text>
+    <text x="36" y="82" font-size="18" fill="#526477">m_Input_IK_ZSPPara 的前三项，归一化后当作方向</text>
+    <path d="M140 250 L360 110" fill="none" stroke="#205691" stroke-width="5" stroke-linecap="round"/>
+    <path d="M360 110 L336 116 L348 140 Z" fill="#205691"/>
+    <circle cx="140" cy="250" r="6" fill="#205691"/>
+    <text x="372" y="108" font-size="24" fill="#205691" font-weight="700">r</text>
+    <text x="150" y="292" font-size="18">三个数表示方向</text>
+    <circle cx="720" cy="230" r="12" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.5"/>
+    <text x="742" y="236" font-size="20">肘点</text>
+    <text x="640" y="292" font-size="18" fill="#526477">肘点不在箭头终点上</text>
+    <rect x="560" y="110" width="380" height="70" rx="10" fill="#ffffff" stroke="#d5e0ea"/>
+    <text x="584" y="154" font-size="18">例如 (0, 0, −1) 表示朝基座 −Z</text>
+  </g>
+</svg>

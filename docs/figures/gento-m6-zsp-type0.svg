@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title detail">
+  <title id="title">类型 0：参考肩角给出方向 r</title>
+  <desc id="detail">只用参考关节 J1 到 J3 做正运动学，第 3 关节坐标系的 X 轴就是方向 r。这组参考角不是逆解答案。</desc>
+  <rect width="1000" height="360" rx="14" fill="#f4f7fb"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1c2b3a">
+    <text x="36" y="48" font-size="26" font-weight="700">类型 0：参考肩角给出方向 r</text>
+    <text x="36" y="82" font-size="18" fill="#526477">只用 J1～J3 做正运动学，取第 3 关节的 X 轴</text>
+    <path d="M120 290 V170 L310 78" fill="none" stroke="#3d5166" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="120" cy="290" r="9" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.5"/>
+    <circle cx="120" cy="170" r="9" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.5"/>
+    <circle cx="310" cy="78" r="9" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.5"/>
+    <path d="M310 78 L430 148" fill="none" stroke="#205691" stroke-width="4" stroke-linecap="round"/>
+    <path d="M430 148 L412 132 L414 156 Z" fill="#205691"/>
+    <text x="78" y="318" font-size="20">J1</text>
+    <text x="78" y="158" font-size="20">J2</text>
+    <text x="292" y="58" font-size="20">J3</text>
+    <text x="444" y="156" font-size="22" fill="#205691" font-weight="700">r</text>
+    <text x="448" y="186" font-size="18" fill="#205691">第 3 关节的 X 轴</text>
+    <rect x="620" y="120" width="330" height="150" rx="10" fill="#ffffff" stroke="#d5e0ea"/>
+    <text x="644" y="162" font-size="20" font-weight="700">这一步在做什么</text>
+    <text x="644" y="200" font-size="18">参考 J1～J3 摆出一个姿态</text>
+    <text x="644" y="232" font-size="18">取出该姿态第 3 关节的 X 轴</text>
+    <text x="644" y="256" font-size="18">这根轴就是方向 r</text>
+  </g>
+</svg>

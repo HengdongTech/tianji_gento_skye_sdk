@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title detail">
+  <title id="title">方向 r 如何定出肘平面</title>
+  <desc id="detail">肩腕轴水平。r 沿肩腕轴的分量被丢掉，垂直分量 v 指向肘所在的一侧。右图沿肩腕轴看，肩和腕重合，肘在圆上。</desc>
+  <rect width="1000" height="420" rx="14" fill="#f4f7fb"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1c2b3a">
+    <text x="36" y="46" font-size="26" font-weight="700">方向 r 如何定出肘平面</text>
+    <text x="36" y="78" font-size="18" fill="#526477">沿肩腕轴的分量丢掉，剩下的横向决定肘在哪一侧</text>
+    <path d="M70 300 H560" fill="none" stroke="#1c2b3a" stroke-width="2"/>
+    <path d="M560 300 L546 293 L546 307 Z" fill="#1c2b3a"/>
+    <path d="M110 300 L290 140 L500 300" fill="none" stroke="#3d5166" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="110" cy="300" r="9" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.5"/>
+    <circle cx="290" cy="140" r="9" fill="#205691"/>
+    <circle cx="500" cy="300" r="9" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.5"/>
+    <path d="M290 300 H430" fill="none" stroke="#8a97a3" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <path d="M290 300 L430 170" fill="none" stroke="#205691" stroke-width="4"/>
+    <path d="M430 170 L410 176 L420 194 Z" fill="#205691"/>
+    <path d="M290 300 V168" fill="none" stroke="#205691" stroke-width="4"/>
+    <path d="M290 168 L283 186 L297 186 Z" fill="#205691"/>
+    <text x="92" y="332" font-size="20">肩</text>
+    <text x="268" y="122" font-size="20">肘</text>
+    <text x="484" y="332" font-size="20">腕</text>
+    <text x="438" y="168" font-size="20" fill="#205691" font-weight="700">r</text>
+    <text x="304" y="176" font-size="20" fill="#205691" font-weight="700">v</text>
+    <text x="340" y="292" font-size="18" fill="#8a97a3">丢掉</text>
+    <text x="250" y="332" font-size="18" fill="#526477">肩腕轴 u</text>
+    <circle cx="780" cy="230" r="110" fill="none" stroke="#1c2b3a" stroke-width="2"/>
+    <circle cx="780" cy="230" r="7" fill="#1c2b3a"/>
+    <circle cx="780" cy="120" r="9" fill="#205691"/>
+    <path d="M780 230 V132" fill="none" stroke="#205691" stroke-width="4"/>
+    <path d="M780 132 L773 150 L787 150 Z" fill="#205691"/>
+    <text x="796" y="176" font-size="20" fill="#205691" font-weight="700">v</text>
+    <text x="798" y="116" font-size="20">肘</text>
+    <text x="708" y="268" font-size="18">肩、腕重合</text>
+    <text x="36" y="392" font-size="18" fill="#526477">左图是侧视。右图沿肩腕轴看，肘只能落在这个圆上，v 指定它在圆的哪一侧。</text>
+  </g>
+</svg>

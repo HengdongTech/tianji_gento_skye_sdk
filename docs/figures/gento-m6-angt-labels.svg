@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="500" viewBox="0 0 736 500" role="img">
+<title>零位时的 Ang1、Ang2、Angt</title>
+<rect width="736" height="500" fill="#f4f7fb"/>
+<text x="36" y="36" font-size="18" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">零位侧视，18 mm 偏置已放大</text>
+<line x1="220" y1="420" x2="220" y2="64" stroke="#1c2b3a" stroke-width="2.5"/>
+<line x1="220" y1="250" x2="320" y2="250" stroke="#1c2b3a" stroke-width="2"/>
+<line x1="220" y1="420" x2="320" y2="250" stroke="#5c6b7a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="320" y1="250" x2="220" y2="64" stroke="#5c6b7a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M220 384 A36 36 0 0 1 238 389" fill="none" stroke="#1c2b3a" stroke-width="1.6"/>
+<path d="M220 104 A40 40 0 0 0 239 99" fill="none" stroke="#1c2b3a" stroke-width="1.6"/>
+<path d="M297 290 A46 46 0 0 0 298 210" fill="none" stroke="#1c2b3a" stroke-width="1.6"/>
+<circle cx="220" cy="420" r="7" fill="#ffffff" stroke="#1c2b3a" stroke-width="2"/>
+<circle cx="320" cy="250" r="7" fill="#ffffff" stroke="#1c2b3a" stroke-width="2"/>
+<circle cx="220" cy="64" r="7" fill="#ffffff" stroke="#1c2b3a" stroke-width="2"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="16" fill="#1c2b3a">
+<text x="198" y="448" text-anchor="end">肩 S</text>
+<text x="336" y="246">肘 E</text>
+<text x="198" y="54" text-anchor="end">腕 W</text>
+<text x="206" y="340" text-anchor="end">287 mm</text>
+<text x="206" y="168" text-anchor="end">314 mm</text>
+<text x="270" y="242" text-anchor="middle">18 mm</text>
+<text x="268" y="348">L1</text>
+<text x="268" y="148">L2</text>
+<text x="252" y="400">Ang1</text>
+<text x="148" y="116">Ang2</text>
+<text x="248" y="278" text-anchor="end">Angt</text>
+<text x="430" y="150">实线是连杆轴线</text>
+<text x="430" y="178">虚线是有效臂长</text>
+</g>
+</svg>

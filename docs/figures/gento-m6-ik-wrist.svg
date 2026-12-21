@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="406" viewBox="0 0 1080 406" role="img" aria-labelledby="title">
+  <title id="title">&#21516;&#19968;&#20301;&#32622;&#65292;&#20004;&#20010;&#26397;&#21521;</title>
+  <rect width="1080" height="406" rx="12" fill="#f7fafc"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#16344d" font-size="19">
+    <path d="M540 26V342 M30 351H1050" stroke="#c9d6e0" stroke-width="2"/>
+    <g font-size="24" font-weight="bold">
+      <text x="35" y="46">&#22841;&#29226;&#27700;&#24179;&#21521;&#21491; (+X) &#183; &#21487;&#36798;</text>
+      <text x="575" y="46">&#22841;&#29226;&#31446;&#30452;&#21521;&#19979; (-Z) &#183; &#19981;&#21487;&#36798;</text>
+    </g>
+    <text x="35" y="81" fill="#186494">&#32937;&#33109;&#36317; 400 mm &lt; 602.08 mm</text>
+    <text x="575" y="81" fill="#ab4519">&#32937;&#33109;&#36317; 626.14 mm &gt; 602.08 mm</text>
+    <g fill="none" stroke-linejoin="round">
+      <path d="M52 285H324 M592 285H996.6" stroke="#9eafbe" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M52 285L174.2 132.35L324 285" stroke="#186494" stroke-width="11"/>
+      <path d="M324 285H388.6 M388.6 264V306 M388.6 273H456.6 M388.6 297H456.6
+               M996.6 152.4V217 M975.6 217H1017.6 M984.6 217V285 M1008.6 217V285"
+            stroke="#08776c" stroke-width="5"/>
+      <path d="M592 285L996.6 152.4" stroke="#ab4519" stroke-dasharray="9 6" stroke-width="3"/>
+      <path d="M960.9 107.5 A409.41 409.41 0 0 1 1001.41 285" stroke="#59738a" stroke-width="2" stroke-dasharray="4 5"/>
+      <path d="M872 119H964 M411 227V251" stroke="#59738a" stroke-width="1.5"/>
+    </g>
+    <g stroke="#16344d" stroke-width="3" fill="#fff">
+      <circle cx="52" cy="285" r="9"/><circle cx="174.2" cy="132.35" r="9"/>
+      <circle cx="324" cy="285" r="9"/><circle cx="592" cy="285" r="9"/>
+      <circle cx="996.6" cy="152.4" r="9" stroke="#ab4519"/>
+    </g>
+    <g fill="#08776c">
+      <circle cx="456.6" cy="285" r="6"/><circle cx="996.6" cy="285" r="6"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="52" y="329">&#32937; S</text><text x="174" y="110">&#32920; E</text>
+      <text x="315" y="329">&#33109; W</text><text x="387" y="329">&#27861;&#20848; F</text>
+      <text x="460" y="329" fill="#08776c">TCP</text>
+      <text x="184" y="267">400 mm</text>
+      <text x="406" y="215" fill="#08776c">95 + 100 mm</text>
+      <text x="592" y="329">&#32937; S</text><text x="996" y="329" fill="#08776c">TCP</text>
+      <text x="1005" y="130" fill="#ab4519">&#33109; W</text>
+      <text x="928" y="225">&#27861;&#20848; F</text>
+      <text x="776" y="125" fill="#50677b">&#22806;&#36793;&#30028; 602.08 mm</text>
+      <text transform="translate(768 208) rotate(-18.15)" fill="#ab4519">626.14 mm</text>
+      <text x="540" y="386" fill="#425f76">X &#21521;&#21491;&#65292;Z &#21521;&#19978;&#12290;&#20004;&#22270;&#30340; TCP &#20301;&#32622;&#22343;&#20026; (595, 0, 174.5) mm</text>
+    </g>
+  </g>
+</svg>
