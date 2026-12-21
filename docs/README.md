@@ -8,17 +8,18 @@
 2. [GentoSkye M6：从 L1、L2 算到 J1～J7](GentoSkye_M6_从L1L2到J1J7.md)：同一套算法，不代入具体角度。
 3. [FX_InvKine_Pilot 逐行讲解](FX_InvKine_Pilot逐行讲解.md)：对照 SDK 源码。
 4. [一条 UMI 数据如何求 Gento 全身逆解](UMI到Gento全身逆解流程.md)：29 维 UMI 数据怎么拆到双臂。
+5. [Gento SDK 默认全身逆解方案](Gento_SDK默认全身逆解方案.md)：厂家默认分层求解的逐步流程，以及方案五、方案六相对原方案的改进。
 
 ## 测试和改进
 
-5. [UMI 真实数据的 TCP 逆解测试](UMI真实数据TCP逆解测试_20261221.md)
-6. [Gento 实机轨迹的 TCP 逆解回环测试](Gento实机轨迹TCP逆解回环测试_20261221.md)
-7. [Gento TCP 逆解的改进方案](Gento_TCP逆解改进方案_20261221.md)
-8. [Gento TCP 逆解优化方案](Gento_TCP逆解优化方案.md)
-9. [Gento 真机 TCP 逆解回放测试](Gento真机TCP逆解回放测试_20261221.md)
-10. [Gento 真机全身实时逆解测试指令](Gento真机全身实时逆解测试指令_20261221.md)
-11. [Gento 真机全身实时逆解测试结果](Gento真机全身实时逆解测试结果_20261221.md)
-12. [Gento 方案六：全身实时逆解与测试](Gento方案六_全身实时逆解与测试_20261221.md)
+6. [UMI 真实数据的 TCP 逆解测试](UMI真实数据TCP逆解测试_20261221.md)
+7. [Gento 实机轨迹的 TCP 逆解回环测试](Gento实机轨迹TCP逆解回环测试_20261221.md)
+8. [Gento TCP 逆解的改进方案](Gento_TCP逆解改进方案_20261221.md)
+9. [Gento TCP 逆解优化方案](Gento_TCP逆解优化方案.md)
+10. [Gento 真机 TCP 逆解回放测试](Gento真机TCP逆解回放测试_20261221.md)
+11. [Gento 真机全身实时逆解测试指令](Gento真机全身实时逆解测试指令_20261221.md)
+12. [Gento 真机全身实时逆解测试结果](Gento真机全身实时逆解测试结果_20261221.md)
+13. [Gento 方案六：全身实时逆解与测试](Gento方案六_全身实时逆解与测试_20261221.md)
 
 真机回放和全身实时逆解用到的脚本在 [scripts/tcp_ik/](../scripts/tcp_ik/)：
 
