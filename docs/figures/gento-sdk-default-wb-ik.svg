@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1180" viewBox="0 0 1080 1180" role="img">
+  <title>SDK 默认全身逆解框架：从 TCP 开始分层求关节</title>
+  <rect width="1080" height="1180" fill="#f4f7fb"/>
+  <text x="40" y="42" font-size="24" fill="#1c2b3a" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">SDK 默认全身逆解框架</text>
+  <text x="40" y="70" font-size="15" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">输入是双手 TCP。先求躯干，再求双臂。头和夹爪不进逆解。</text>
+
+  <rect x="40" y="92" width="1000" height="168" rx="12" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+  <text x="60" y="122" font-size="16" fill="#2b6cb0" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">启动时做一次</text>
+  <rect x="60" y="140" width="220" height="92" rx="10" fill="#eef5fb" stroke="#d5e0ea"/>
+  <text x="170" y="176" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">初始化双臂运动学</text>
+  <text x="170" y="202" font-size="13" fill="#5c6b7a" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">读 DH、限位、J6/J7</text>
+  <polygon points="304,186 292,180 292,192" fill="#5c6b7a"/>
+  <rect x="316" y="140" width="230" height="92" rx="10" fill="#eef5fb" stroke="#d5e0ea"/>
+  <text x="431" y="176" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">设定躯干条件</text>
+  <text x="431" y="202" font-size="13" fill="#5c6b7a" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">标称躯干、臂长、k=10</text>
+  <polygon points="570,186 558,180 558,192" fill="#5c6b7a"/>
+  <rect x="582" y="140" width="210" height="92" rx="10" fill="#eef5fb" stroke="#d5e0ea"/>
+  <text x="687" y="176" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">第一帧对齐</text>
+  <text x="687" y="202" font-size="13" fill="#5c6b7a" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">记下参考躯干和参考角</text>
+  <polygon points="816,186 804,180 804,192" fill="#5c6b7a"/>
+  <rect x="828" y="140" width="188" height="92" rx="10" fill="#eef5fb" stroke="#d5e0ea"/>
+  <text x="922" y="176" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">进入逐帧循环</text>
+  <text x="922" y="202" font-size="13" fill="#5c6b7a" text-anchor="middle" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">状态带到下一帧</text>
+
+  <text x="40" y="300" font-size="16" fill="#2b6cb0" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">每一帧：从 TCP 往后求</text>
+
+  <rect x="300" y="318" width="480" height="78" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+  <circle cx="328" cy="357" r="14" fill="#2b6cb0"/>
+  <text x="328" y="362" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">1</text>
+  <text x="356" y="350" font-size="18" fill="#1c2b3a" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">输入左右手 TCP</text>
+  <text x="356" y="374" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">世界系法兰位姿：位置给躯干，完整位姿给双臂</text>
+  <line x1="540" y1="396" x2="540" y2="418" stroke="#5c6b7a" stroke-width="2"/>
+  <polygon points="540,426 534,414 546,414" fill="#5c6b7a"/>
+
+  <rect x="300" y="428" width="480" height="78" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+  <circle cx="328" cy="467" r="14" fill="#2b6cb0"/>
+  <text x="328" y="472" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">2</text>
+  <text x="356" y="460" font-size="18" fill="#1c2b3a" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">用两手位置求躯干</text>
+  <text x="356" y="484" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">with_ref，参考上一帧躯干；失败则保持上一帧</text>
+  <line x1="540" y1="506" x2="540" y2="528" stroke="#5c6b7a" stroke-width="2"/>
+  <polygon points="540,536 534,524 546,524" fill="#5c6b7a"/>
+
+  <rect x="300" y="538" width="480" height="78" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+  <circle cx="328" cy="577" r="14" fill="#2b6cb0"/>
+  <text x="328" y="582" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">3</text>
+  <text x="356" y="570" font-size="18" fill="#1c2b3a" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">由已求躯干得到左右臂基座</text>
+  <text x="356" y="594" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">只为下一步换坐标，不重新生成 TCP</text>
+  <line x1="540" y1="616" x2="540" y2="638" stroke="#5c6b7a" stroke-width="2"/>
+  <polygon points="540,646 534,634 546,634" fill="#5c6b7a"/>
+
+  <rect x="300" y="648" width="480" height="78" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+  <circle cx="328" cy="687" r="14" fill="#2b6cb0"/>
+  <text x="328" y="692" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">4</text>
+  <text x="356" y="680" font-size="18" fill="#1c2b3a" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">把 TCP 换到各臂基座</text>
+  <text x="356" y="704" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">T_arm = inv(B) @ T_tcp</text>
+  <line x1="540" y1="726" x2="540" y2="748" stroke="#5c6b7a" stroke-width="2"/>
+  <polygon points="540,756 534,744 546,744" fill="#5c6b7a"/>
+
+  <rect x="80" y="768" width="430" height="118" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+  <circle cx="108" cy="800" r="14" fill="#2b6cb0"/>
+  <text x="108" y="805" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">5</text>
+  <text x="136" y="806" font-size="18" fill="#1c2b3a" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">左臂逆解</text>
+  <text x="108" y="838" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">ZSPType = 0，参考上一帧左臂角</text>
+  <text x="108" y="860" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">失败则左臂保持上一帧</text>
+
+  <rect x="570" y="768" width="430" height="118" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+  <circle cx="598" cy="800" r="14" fill="#2b6cb0"/>
+  <text x="598" y="805" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">5</text>
+  <text x="626" y="806" font-size="18" fill="#1c2b3a" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">右臂逆解</text>
+  <text x="598" y="838" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">ZSPType = 0，参考上一帧右臂角</text>
+  <text x="598" y="860" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">失败则右臂保持上一帧</text>
+
+  <line x1="295" y1="886" x2="295" y2="918" stroke="#5c6b7a" stroke-width="2"/>
+  <line x1="785" y1="886" x2="785" y2="918" stroke="#5c6b7a" stroke-width="2"/>
+  <line x1="295" y1="918" x2="785" y2="918" stroke="#5c6b7a" stroke-width="2"/>
+  <line x1="540" y1="918" x2="540" y2="940" stroke="#5c6b7a" stroke-width="2"/>
+  <polygon points="540,948 534,936 546,936" fill="#5c6b7a"/>
+
+  <rect x="300" y="950" width="480" height="78" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+  <circle cx="328" cy="989" r="14" fill="#2b6cb0"/>
+  <text x="328" y="994" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">6</text>
+  <text x="356" y="982" font-size="18" fill="#1c2b3a" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">输出躯干和双臂关节</text>
+  <text x="356" y="1006" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">头和夹爪不参与求解，回放时照抄输入</text>
+  <line x1="540" y1="1028" x2="540" y2="1050" stroke="#5c6b7a" stroke-width="2"/>
+  <polygon points="540,1058 534,1046 546,1046" fill="#5c6b7a"/>
+
+  <rect x="300" y="1060" width="480" height="78" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+  <circle cx="328" cy="1099" r="14" fill="#2b6cb0"/>
+  <text x="328" y="1104" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">7</text>
+  <text x="356" y="1092" font-size="18" fill="#1c2b3a" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">下发关节命令</text>
+  <text x="356" y="1116" font-size="13" fill="#5c6b7a" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">逆解给出关节目标，再插值发布到真机</text>
+</svg>
