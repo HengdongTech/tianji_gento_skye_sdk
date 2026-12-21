@@ -1,6 +1,6 @@
 # TCP 逆解回放和全身实时逆解脚本
 
-离线双臂回放配合 [docs/Gento真机TCP逆解回放测试_20261221.md](../../docs/Gento真机TCP逆解回放测试_20261221.md)。全身实时逆解配合 [docs/Gento真机全身实时逆解测试指令_20261221.md](../../docs/Gento真机全身实时逆解测试指令_20261221.md)。
+离线双臂回放配合 [docs/Gento真机TCP逆解回放测试_20261221.md](../../docs/Gento真机TCP逆解回放测试_20261221.md)。全身实时逆解配合 [docs/Gento真机全身实时逆解测试指令_20261221.md](../../docs/Gento真机全身实时逆解测试指令_20261221.md)。方案六见 [docs/Gento方案六_全身实时逆解与测试_20261221.md](../../docs/Gento方案六_全身实时逆解与测试_20261221.md)。
 
 在仓库根目录做离线求解：
 
@@ -38,3 +38,13 @@ python scripts/tcp_ik/replay_wholebody_ik_sdk_default.py \
 ```
 
 加上 `--dry-run` 只计算、不发布。头没有逆解，头部关节角照抄输入文件。
+
+方案六默认只空跑，不发布：
+
+```bash
+python scripts/tcp_ik/replay_wholebody_ik_v6.py \
+    --episode-path episode_xxx_recorded.hdf5 \
+    --dry-run --speed 0.5
+```
+
+真机执行需要 `--execute` 和新的 `--log`。先按方案六文档做离线验证和 Orin 空跑。
