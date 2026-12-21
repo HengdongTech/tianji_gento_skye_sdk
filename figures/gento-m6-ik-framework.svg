@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="250" viewBox="0 0 1080 250" role="img">
+<title>五步从 TCP 得到七个关节角</title>
+<rect width="1080" height="250" fill="#f4f7fb"/>
+<rect x="28.0" y="36.0" width="184.0" height="118.0" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+<circle cx="54.0" cy="68.0" r="14" fill="#2b6cb0" stroke="none" stroke-width="0"/>
+<text x="54.0" y="74.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">1</text>
+<text x="78.0" y="74.0" font-size="20" fill="#1c2b3a" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">读 TCP</text>
+<text x="78.0" y="104.0" font-size="15" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">位置 + 朝向</text>
+<line x1="216.0" y1="96.0" x2="236.0" y2="96.0" stroke="#5c6b7a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="236.0,96.0 229.0,91.8 229.0,100.2" fill="#5c6b7a"/>
+<rect x="240.0" y="36.0" width="184.0" height="118.0" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+<circle cx="266.0" cy="68.0" r="14" fill="#2b6cb0" stroke="none" stroke-width="0"/>
+<text x="266.0" y="74.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">2</text>
+<text x="290.0" y="74.0" font-size="20" fill="#1c2b3a" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">退到腕心</text>
+<text x="290.0" y="104.0" font-size="15" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">去掉工具和法兰</text>
+<line x1="428.0" y1="96.0" x2="448.0" y2="96.0" stroke="#5c6b7a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="448.0,96.0 441.0,91.8 441.0,100.2" fill="#5c6b7a"/>
+<rect x="452.0" y="36.0" width="184.0" height="118.0" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+<circle cx="478.0" cy="68.0" r="14" fill="#2b6cb0" stroke="none" stroke-width="0"/>
+<text x="478.0" y="74.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">3</text>
+<text x="502.0" y="74.0" font-size="20" fill="#1c2b3a" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">求肘角 J4</text>
+<text x="502.0" y="104.0" font-size="15" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">余弦定理</text>
+<line x1="640.0" y1="96.0" x2="660.0" y2="96.0" stroke="#5c6b7a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="660.0,96.0 653.0,91.8 653.0,100.2" fill="#5c6b7a"/>
+<rect x="664.0" y="36.0" width="184.0" height="118.0" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+<circle cx="690.0" cy="68.0" r="14" fill="#2b6cb0" stroke="none" stroke-width="0"/>
+<text x="690.0" y="74.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">4</text>
+<text x="714.0" y="74.0" font-size="20" fill="#1c2b3a" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">解肩和腕</text>
+<text x="714.0" y="104.0" font-size="15" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">ZYZ，再 ZYX</text>
+<line x1="852.0" y1="96.0" x2="872.0" y2="96.0" stroke="#5c6b7a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="872.0,96.0 865.0,91.8 865.0,100.2" fill="#5c6b7a"/>
+<rect x="876.0" y="36.0" width="184.0" height="118.0" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+<circle cx="902.0" cy="68.0" r="14" fill="#2b6cb0" stroke="none" stroke-width="0"/>
+<text x="902.0" y="74.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">5</text>
+<text x="926.0" y="74.0" font-size="20" fill="#1c2b3a" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">留下一组</text>
+<text x="926.0" y="104.0" font-size="15" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">靠近参考角</text>
+<rect x="28.0" y="176.0" width="1024.0" height="48.0" rx="8" fill="#e7f0f8" stroke="none" stroke-width="1"/>
+<text x="48.0" y="206.0" font-size="15" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">本例结果</text>
+<text x="140.0" y="207.0" font-size="20" fill="#1c2b3a" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">J = [0,  -35.09,  0,  -103.73,  0,  48.82,  0] °</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-labelledby="title detail">
+  <title id="title">第 4.3 节：肩部三根局部轴按列组成 M</title>
+  <desc id="detail">上臂 Z 轴沿肩到交点的方向。局部 X、Y、Z 是肩矩阵的三列。第三列取方位角和倾角，第三行前两项取最后的转角。</desc>
+  <defs>
+    <marker id="tip-z" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#205691"/>
+    </marker>
+    <marker id="tip-x" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5L0 10Z" fill="#b63a3a"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="390" rx="14" fill="#f4f7fb"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1c2b3a" font-size="21">
+    <text x="32" y="46" font-weight="700" font-size="28">肩部：把三根局部轴装进矩阵 M</text>
+    <path d="M465 70V356" stroke="#d0dbe5" stroke-width="2"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M202 227V102" stroke="#205691" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#tip-z)"/>
+      <path d="M202 227L290.53 100.99" stroke="#205691" stroke-width="4" marker-end="url(#tip-z)"/>
+      <path d="M202 227L313.28 305.18" stroke="#b63a3a" stroke-width="4" marker-end="url(#tip-x)"/>
+      <path d="M202 161A66 66 0 0 1 239.94 172.99" stroke="#744494" stroke-width="2.5"/>
+      <path d="M190 237L150 266H133" stroke="#247448" stroke-width="1.5"/>
+    </g>
+    <circle cx="202" cy="227" r="8" fill="#fff" stroke="#247448" stroke-width="2"/>
+    <circle cx="202" cy="227" r="3" fill="#247448"/>
+    <g font-size="19">
+      <text x="183" y="94" text-anchor="end" fill="#205691">基座 +Z</text>
+      <text x="303" y="105" fill="#205691" font-weight="700">局部 +Z</text>
+      <text x="303" y="131">沿 S → Q</text>
+      <text x="247" y="179" fill="#744494">β = 35.091°</text>
+      <text x="320" y="315" fill="#b63a3a" font-weight="700">局部 +X</text>
+      <text x="57" y="270" fill="#247448" font-weight="700">局部 +Y</text>
+      <text x="50" y="295" fill="#526477">朝向读者</text>
+      <text x="202" y="366" text-anchor="middle" fill="#526477">基座 +Z 向上，上臂朝右倾</text>
+    </g>
+    <text x="503" y="91" font-size="23" font-weight="700">一列 = 一根局部轴在基座里的方向</text>
+    <rect x="848" y="142" width="110" height="130" rx="8" fill="#e1edf9"/>
+    <rect x="610" y="224" width="224" height="38" rx="7" fill="#eee7f5"/>
+    <g text-anchor="middle">
+      <text x="660" y="132" fill="#b63a3a">局部 X</text>
+      <text x="780" y="132" fill="#247448">局部 Y</text>
+      <text x="900" y="132" fill="#205691">局部 Z</text>
+      <g font-family="DejaVu Sans Mono, monospace" font-size="18">
+        <text x="660" y="170">0.818244</text><text x="780" y="170">0</text><text x="900" y="170">0.574871</text>
+        <text x="660" y="211">0</text><text x="780" y="211">1</text><text x="900" y="211">0</text>
+        <text x="660" y="250">−0.574871</text><text x="780" y="250">0</text><text x="900" y="250">0.818244</text>
+      </g>
+    </g>
+    <g fill="#526477" font-size="18">
+      <text x="508" y="170">基座 X</text><text x="508" y="211">基座 Y</text><text x="508" y="250">基座 Z</text>
+    </g>
+    <path d="M603 146H595V265H603 M961 146H969V265H961" stroke="#65798c" stroke-width="1.8" fill="none"/>
+    <text x="503" y="311" fill="#205691">第三列：读出 α、β（方位与倾角）</text>
+    <text x="503" y="347" fill="#744494">第三行前两项：读出 γ（绕局部 Z 转）</text>
+  </g>
+</svg>
