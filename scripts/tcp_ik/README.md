@@ -1,6 +1,6 @@
-# TCP 逆解回放脚本
+# TCP 逆解回放和全身实时逆解脚本
 
-配合 [docs/Gento真机TCP逆解回放测试_20261221.md](../../docs/Gento真机TCP逆解回放测试_20261221.md) 使用。
+离线双臂回放配合 [docs/Gento真机TCP逆解回放测试_20261221.md](../../docs/Gento真机TCP逆解回放测试_20261221.md)。全身实时逆解配合 [docs/Gento真机全身实时逆解测试指令_20261221.md](../../docs/Gento真机全身实时逆解测试指令_20261221.md)。
 
 在仓库根目录做离线求解：
 
@@ -19,4 +19,22 @@ python scripts/tcp_ik/gento_tcp_ik_prepare_replay.py \
 python scripts/tcp_ik/check_replay_start.py --episode-path episode_xxx_tcp_ik.hdf5
 ```
 
-这个检查只订阅 `/tj/joint_states`，不发控制命令。真正回放仍用采集仓库里的 `replay_collected_hdf5.py`。
+这个检查只订阅 `/tj/joint_states`，不发控制命令。
+
+全身实时逆解在 Orin 上运行，调用真机上的 aarch64 SDK，不连接控制器。方案五：
+
+```bash
+python scripts/tcp_ik/replay_wholebody_ik_realtime.py \
+    --episode-path episode_xxx_recorded.hdf5 --body-mode sdk \
+    --speed 0.5 --control-rate 200
+```
+
+SDK 默认做法：
+
+```bash
+python scripts/tcp_ik/replay_wholebody_ik_sdk_default.py \
+    --episode-path episode_xxx_recorded.hdf5 \
+    --speed 0.5 --control-rate 200
+```
+
+加上 `--dry-run` 只计算、不发布。头没有逆解，头部关节角照抄输入文件。

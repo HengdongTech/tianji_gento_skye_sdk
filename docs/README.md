@@ -1,6 +1,6 @@
 # GentoSkye TCP 逆解文档
 
-这里集中放 M6 单臂 TCP 逆解的讲解、离线测试和 2026-12-21 的真机回放记录。图在 [figures/](figures/)。
+这里集中放 M6 单臂 TCP 逆解的讲解、离线测试和 2026-12-21 的真机回放、全身实时逆解记录。图在 [figures/](figures/)。
 
 ## 建议阅读顺序
 
@@ -16,8 +16,15 @@
 7. [Gento TCP 逆解的改进方案](Gento_TCP逆解改进方案_20261221.md)
 8. [Gento TCP 逆解优化方案](Gento_TCP逆解优化方案.md)
 9. [Gento 真机 TCP 逆解回放测试](Gento真机TCP逆解回放测试_20261221.md)
+10. [Gento 真机全身实时逆解测试指令](Gento真机全身实时逆解测试指令_20261221.md)
+11. [Gento 真机全身实时逆解测试结果](Gento真机全身实时逆解测试结果_20261221.md)
 
-真机回放用到的脚本在 [scripts/tcp_ik/](../scripts/tcp_ik/)：
+真机回放和全身实时逆解用到的脚本在 [scripts/tcp_ik/](../scripts/tcp_ik/)：
 
 - `gento_tcp_ik_prepare_replay.py`：离线把一段录制轨迹经 TCP 逆解重写成可回放 HDF5
 - `check_replay_start.py`：回放前只读检查当前关节是否已经靠近第一帧
+- `replay_wholebody_ik_realtime.py`：方案五，Orin 上实时求躯干和双臂
+- `replay_wholebody_ik_sdk_default.py`：SDK 默认全身逆解，Orin 上实时求解
+- `replay_tcp_ik_realtime.py`：方案五用到的双臂肘平面跟踪
+- `replay_interp_200hz.py`：把关键帧插值到 200 Hz 下发
+- `replay_collected_hdf5.py`：读取 HDF5，并发布关节、躯干、头和夹爪指令
