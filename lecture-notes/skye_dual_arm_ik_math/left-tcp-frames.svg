@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="722" viewBox="0 0 1180 722" role="img" aria-labelledby="title desc">
+  <title id="title">同一个左手 TCP 目标点 P，在公共基座系和左臂安装系中的坐标</title>
+  <desc id="desc">机身状态为 80 毫米、0 度、0 度。左臂安装系的正 X、正 Y、正 Z 分别沿基座系的正 X、负 Z、正 Y。目标点 P 在基座系的坐标为 587.352、165.626、271.536 毫米，换到左臂安装系为 587.352、241.964、109.626 毫米。图中的折线表示坐标分量，不是手臂轨迹。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 12 5 0 10 2.5 5Z" fill="#235db4"/>
+    </marker>
+    <marker id="green" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 12 5 0 10 2.5 5Z" fill="#00786c"/>
+    </marker>
+    <style>
+      text {font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#192e48;font-size:22px}
+      .heading {font-size:31px;font-weight:700}
+      .sub {font-size:20px;fill:#50657a}
+      .bold {font-weight:700}
+      .b {fill:#235db4}
+      .s {fill:#00786c}
+      .p {fill:#b6420c}
+      .base {stroke:#235db4;stroke-width:4;marker-end:url(#blue)}
+      .arm {stroke:#00786c;stroke-width:4;marker-end:url(#green)}
+      .guide {stroke:#8ebeb9;stroke-width:1.8;stroke-dasharray:6 6;fill:none}
+      .eq {font-size:24px;font-weight:500}
+    </style>
+  </defs>
+  <rect width="1180" height="722" rx="20" fill="#f7fafc"/>
+  <text class="heading" x="34" y="50">同一个左手目标点 P，两套坐标</text>
+  <text class="sub" x="1146" y="48" text-anchor="end">机身状态 [80 mm, 0°, 0°]　·　长度单位 mm</text>
+  <path d="M34 76H1146M662 101V607" stroke="#cedae4" stroke-width="2"/>
+
+  <!-- Oblique projection in B: u = 465 + 0.72(y-x), v = 542 + 0.28(x+y) - 0.83z. -->
+  <g id="component-box">
+    <path fill="#deefef" d="M505.32 131.475 82.427 295.934 161.357 326.629 584.251 162.17Z"/>
+    <path fill="#eaf4f5" d="M161.357 326.629 584.251 162.17V363L161.357 527.459Z"/>
+    <path fill="#f1f7f7" d="M82.427 295.934 161.357 326.629V527.459L82.427 496.764Z"/>
+    <path class="guide" d="M82.427 295.934V363M82.427 402V496.764L161.357 527.459 584.251 363V162.17L161.357 326.629M82.427 496.764 505.32 332.305 584.251 363M505.32 131.475V332.305"/>
+    <path d="M465 542 505.32 557.68V131.475" fill="none" stroke="#8297ab" stroke-width="2" stroke-dasharray="4 6"/>
+  </g>
+  <g id="base-frame">
+    <path class="base" d="M465 542 354 585.167"/>
+    <path class="base" d="M465 542 576 585.167"/>
+    <path class="base" d="M465 542V437"/>
+    <circle cx="465" cy="542" r="7" fill="#235db4"/>
+    <g class="bold">
+      <text class="b" x="346" y="596" text-anchor="end">+X</text>
+      <text class="b" x="584" y="596">+Y</text>
+      <text class="b" x="450" y="455" text-anchor="end">+Z</text>
+      <text class="b" x="448" y="523" text-anchor="end">公共基座 B</text>
+    </g>
+  </g>
+  <g id="left-mount">
+    <path class="arm" d="M505.32 131.475 409.32 168.808"/>
+    <path class="arm" d="M505.32 131.475 611.52 172.775"/>
+    <path class="arm" d="M505.32 131.475V239"/>
+    <circle cx="505.32" cy="131.475" r="7" fill="#00786c"/>
+    <g class="bold">
+      <text class="s" x="506" y="114" text-anchor="middle">左臂安装原点 S<tspan dy="5" font-size="16">L</tspan></text>
+      <text class="s" x="389" y="150">+X</text>
+      <text class="s" x="616" y="183">+Z</text>
+      <text class="s" x="517" y="244">+Y</text>
+    </g>
+  </g>
+  <g id="local-components">
+    <path class="arm" d="M409.32 168.808 82.427 295.934"/>
+    <path class="arm" d="M82.427 295.934 161.357 326.629"/>
+    <path class="arm" d="M161.357 326.629V519"/>
+    <text class="s bold" x="230" y="219" text-anchor="middle" transform="rotate(-21.25 230 219)">X = 587.352</text>
+    <path d="M122 311 78 348V366" fill="none" stroke="#00786c" stroke-width="1.7"/>
+    <text class="s bold" x="78" y="390" text-anchor="middle">Z = 109.626</text>
+    <text class="s bold" x="180" y="365">Y = 241.964</text>
+    <text class="sub" x="180" y="394">沿左臂 +Y 向下</text>
+    <circle cx="161.357" cy="527.459" r="13" fill="#ffd9bd"/>
+    <circle cx="161.357" cy="527.459" r="7.5" fill="#cb4b0e"/>
+    <text class="p bold" x="161" y="569" text-anchor="middle">P · 左手 TCP 目标</text>
+  </g>
+
+  <g id="point-conversion">
+    <text x="700" y="128" class="b bold">从公共基座 B 看</text>
+    <text x="700" y="171" class="eq"><tspan class="p bold">P</tspan> = (587.352, 165.626, 271.536)</text>
+    <text x="700" y="211" class="eq"><tspan class="s bold">S<tspan dy="5" font-size="16">L</tspan></tspan><tspan dy="-5"> = (0, 56, 513.5)</tspan></text>
+    <path d="M700 236H1146" stroke="#cedae4"/>
+    <text x="700" y="277" class="bold">① 先减去安装原点</text>
+    <text x="700" y="319" class="eq">P − S<tspan dy="5" font-size="16">L</tspan><tspan dy="-5"> = (587.352, 109.626, −241.964)</tspan></text>
+    <text x="700" y="355" class="sub">这里的三个分量仍沿 B 系的 X、Y、Z。</text>
+    <text x="700" y="414" class="bold">② 再按左臂的轴向读数</text>
+    <g class="eq">
+      <text x="700" y="457" class="s bold">X</text>
+      <text x="749" y="457" class="b">沿 +X</text>
+      <text x="859" y="457">587.352 − 0 = 587.352</text>
+      <text x="700" y="499" class="s bold">Y</text>
+      <text x="749" y="499" class="b">沿 −Z</text>
+      <text x="859" y="499">513.5 − 271.536 = 241.964</text>
+      <text x="700" y="541" class="s bold">Z</text>
+      <text x="749" y="541" class="b">沿 +Y</text>
+      <text x="859" y="541">165.626 − 56 = 109.626</text>
+    </g>
+    <rect x="687" y="562" width="466" height="56" rx="9" fill="#def2ed"/>
+    <text x="920" y="599" text-anchor="middle" class="s bold">左臂系：P = (587.352, 241.964, 109.626)</text>
+  </g>
+  <path d="M34 640H1146" stroke="#cedae4" stroke-width="2"/>
+  <text x="34" y="687" class="bold">机身固定，左手上抬 20 mm：</text>
+  <text x="366" y="687" class="b bold">基座 Z：251.536 → 271.536</text>
+  <text x="791" y="687" class="s bold">左臂 Y：261.964 → 241.964</text>
+</svg>

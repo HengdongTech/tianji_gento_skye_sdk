@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" role="img" aria-labelledby="title desc">
+  <title id="title">零位时左右臂关节正轴</title>
+  <desc id="desc">后视。左臂在上，右臂在下。J1、J3、J5 沿手臂向外；左臂 J2、J4、J6 向上，右臂这三根向下；J7 指向前方。</desc>
+  <style>
+    .paper { fill: #f7f8fa; }
+    .ink { fill: #1f2933; font: 14px sans-serif; }
+    .muted { fill: #52606d; font: 13px sans-serif; }
+    .bone { fill: none; stroke: #1f2933; stroke-width: 3; stroke-linecap: round; }
+    .left { fill: none; stroke: #2563eb; stroke-width: 2; }
+    .right { fill: none; stroke: #ea580c; stroke-width: 2; }
+    .left-fill { fill: #2563eb; }
+    .right-fill { fill: #ea580c; }
+    .guide { fill: none; stroke: #9aa5b1; stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #1f2933; }
+      .ink, .bone { fill: #f5f7fa; stroke: #f5f7fa; }
+      .muted { fill: #cbd2d9; }
+    }
+  </style>
+  <rect class="paper" width="720" height="460" rx="12"/>
+  <text class="muted" x="24" y="28">沿 +X_B 从后方看。圆点表示 J7 指向纸内，也就是机器人前方。</text>
+
+  <text class="ink" x="24" y="62">左臂</text>
+  <line class="bone" x1="560" y1="130" x2="150" y2="130"/>
+  <circle class="left-fill" cx="560" cy="130" r="4.5"/>
+  <circle class="left-fill" cx="410" cy="130" r="4.5"/>
+  <circle class="left-fill" cx="250" cy="130" r="4.5"/>
+  <circle class="left-fill" cx="150" cy="130" r="3.5"/>
+  <text class="ink" x="118" y="158">TCP</text>
+  <line class="left" x1="560" y1="130" x2="514" y2="112"/>
+  <polyline class="left" points="522,110 514,112 520,120"/>
+  <text class="ink" x="492" y="106">J1</text>
+  <line class="left" x1="560" y1="130" x2="560" y2="78"/>
+  <polyline class="left" points="554,86 560,78 566,86"/>
+  <text class="ink" x="568" y="76">J2 上</text>
+  <line class="left" x1="542" y1="146" x2="496" y2="146"/>
+  <polyline class="left" points="504,140 496,146 504,152"/>
+  <text class="ink" x="470" y="164">J3</text>
+  <line class="left" x1="410" y1="130" x2="410" y2="78"/>
+  <polyline class="left" points="404,86 410,78 416,86"/>
+  <text class="ink" x="418" y="76">J4 上</text>
+  <line class="left" x1="250" y1="130" x2="204" y2="112"/>
+  <polyline class="left" points="212,110 204,112 210,120"/>
+  <text class="ink" x="182" y="106">J5</text>
+  <line class="left" x1="250" y1="130" x2="250" y2="78"/>
+  <polyline class="left" points="244,86 250,78 256,86"/>
+  <text class="ink" x="258" y="76">J6 上</text>
+  <circle class="left" cx="222" cy="152" r="8"/>
+  <circle class="left-fill" cx="222" cy="152" r="2.4"/>
+  <text class="ink" x="234" y="168">J7 向前</text>
+
+  <line class="guide" x1="24" y1="214" x2="696" y2="214"/>
+
+  <text class="ink" x="24" y="246">右臂</text>
+  <line class="bone" x1="160" y1="330" x2="570" y2="330"/>
+  <circle class="right-fill" cx="160" cy="330" r="4.5"/>
+  <circle class="right-fill" cx="310" cy="330" r="4.5"/>
+  <circle class="right-fill" cx="470" cy="330" r="4.5"/>
+  <circle class="right-fill" cx="570" cy="330" r="3.5"/>
+  <text class="ink" x="578" y="358">TCP</text>
+  <line class="right" x1="160" y1="330" x2="206" y2="312"/>
+  <polyline class="right" points="198,310 206,312 200,320"/>
+  <text class="ink" x="210" y="306">J1</text>
+  <line class="right" x1="160" y1="330" x2="160" y2="382"/>
+  <polyline class="right" points="154,374 160,382 166,374"/>
+  <text class="ink" x="168" y="400">J2 下</text>
+  <line class="right" x1="178" y1="346" x2="224" y2="346"/>
+  <polyline class="right" points="216,340 224,346 216,352"/>
+  <text class="ink" x="228" y="364">J3</text>
+  <line class="right" x1="310" y1="330" x2="310" y2="382"/>
+  <polyline class="right" points="304,374 310,382 316,374"/>
+  <text class="ink" x="318" y="400">J4 下</text>
+  <line class="right" x1="470" y1="330" x2="516" y2="312"/>
+  <polyline class="right" points="508,310 516,312 510,320"/>
+  <text class="ink" x="520" y="306">J5</text>
+  <line class="right" x1="470" y1="330" x2="470" y2="382"/>
+  <polyline class="right" points="464,374 470,382 476,374"/>
+  <text class="ink" x="478" y="400">J6 下</text>
+  <circle class="right" cx="498" cy="352" r="8"/>
+  <circle class="right-fill" cx="498" cy="352" r="2.4"/>
+  <text class="ink" x="510" y="368">J7 向前</text>
+
+  <text class="muted" x="24" y="438">J1 与 J3 在零位同向。图中把 J3 稍微错开，便于辨认。</text>
+</svg>

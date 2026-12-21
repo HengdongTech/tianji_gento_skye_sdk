@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craig 改进 DH</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --line: #e7e5e4;
+    --paper: #fafaf9;
+    --card: #ffffff;
+    --x: #9a3412;
+    --z: #1d4e89;
+    --link: #292524;
+    --ghost: #78716c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.55 "Iowan Old Style", Palatino, "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 8px; }
+  h2 { font-size: 20px; font-weight: 500; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  .kicker { color: var(--muted); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; font-family: ui-sans-serif, sans-serif; }
+  a { color: var(--z); }
+  .math { font-variant-numeric: tabular-nums; }
+  section { margin-top: 36px; }
+  .figure {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    align-items: end;
+    margin: 12px 0;
+    font-family: ui-sans-serif, sans-serif;
+    font-size: 14px;
+  }
+  label { display: flex; flex-direction: column; gap: 4px; min-width: 220px; color: var(--muted); }
+  label strong { color: var(--ink); font-weight: 500; }
+  input[type="range"] { width: 100%; accent-color: var(--ink); }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button {
+    font: 14px/1 ui-sans-serif, sans-serif;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 7px 10px;
+    cursor: pointer;
+  }
+  button[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+  .readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    margin-top: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 720px) { .readout { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 15px; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; font-family: ui-sans-serif, sans-serif; }
+  .note { color: var(--muted); font-size: 14px; }
+  .legend { display: flex; gap: 16px; font-family: ui-sans-serif, sans-serif; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .swatch { display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; }
+  .key { font-family: ui-sans-serif, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Craig · modified DH</p>
+  <h1>坐标系怎么接到末端</h1>
+  <p>每一行是 <span class="math">R<sub>x</sub>(α<sub>i−1</sub>) T<sub>x</sub>(a<sub>i−1</sub>) R<sub>z</sub>(θ<sub>i</sub>) T<sub>z</sub>(d<sub>i</sub>)</span>。图里的位置由这个乘积算出，和 <a href="./craig_dh_zh.md">笔记</a>第 5、6 节是同一组数。</p>
+
+  <section>
+    <h2>一行里的四个量</h2>
+    <p>圆圈 1 到 4 就是这一行的乘法顺序：绕 x<sub>j−1</sub> 转 α，沿 x<sub>j−1</sub> 走 a，绕 z<sub>j</sub> 转 θ，沿 z<sub>j</sub> 走 d。图里的关节序号 j 就是笔记里的 i。</p>
+    <div class="figure">
+      <svg id="step" viewBox="0 0 980 640" role="img" aria-label="Craig 一行：关节 j-1 与关节 j，四个参数按 α、a、θ、d 编号">
+        <title>Craig 一行参数</title>
+        <defs>
+          <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#d23b2e"/>
+          </marker>
+          <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#2451c9"/>
+          </marker>
+          <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#44403c"/>
+          </marker>
+        </defs>
+        <style>
+          .lb { font-family: ui-sans-serif, "Noto Sans SC", sans-serif; font-size: 16px; }
+          .sm { font-family: ui-sans-serif, "Noto Sans SC", sans-serif; font-size: 15px; }
+          .chip { font-family: ui-sans-serif, "Noto Sans SC", sans-serif; font-size: 15px; font-weight: 600; }
+        </style>
+
+        <line x1="176" y1="28" x2="176" y2="520" stroke="#44403c" stroke-width="1.6" stroke-dasharray="7 6"/>
+        <line x1="590" y1="18" x2="590" y2="548" stroke="#44403c" stroke-width="1.6" stroke-dasharray="7 6"/>
+
+        <path d="M238 118 C360 48 470 62 560 128" fill="none" stroke="#e24b3b" stroke-width="28" stroke-linecap="round"/>
+        <path d="M648 268 C730 310 800 286 860 214" fill="none" stroke="#3d6fe0" stroke-width="26" stroke-linecap="round"/>
+
+        <g>
+          <path d="M114 96 A62 24 0 0 0 238 96 L238 164 A62 24 0 0 1 114 164 Z" fill="#e24b3b"/>
+          <ellipse cx="176" cy="96" rx="62" ry="24" fill="#f09186"/>
+          <ellipse cx="176" cy="164" rx="62" ry="24" fill="none" stroke="#c7372c" stroke-width="1"/>
+        </g>
+        <g>
+          <path d="M558 112 A58 22 0 0 0 674 112 L674 176 A58 22 0 0 1 558 176 Z" fill="#e24b3b"/>
+          <ellipse cx="616" cy="112" rx="58" ry="22" fill="#f09186"/>
+        </g>
+        <g>
+          <path d="M536 198 A54 20 0 0 0 644 198 L644 276 A54 20 0 0 1 536 276 Z" fill="#3d6fe0"/>
+          <ellipse cx="590" cy="198" rx="54" ry="20" fill="#8aaff5"/>
+        </g>
+
+        <line x1="176" y1="448" x2="590" y2="492" stroke="#d23b2e" stroke-width="1.6"/>
+        <line x1="196" y1="528" x2="560" y2="564" stroke="#44403c" stroke-width="1.4" marker-start="url(#ah-ink)" marker-end="url(#ah-ink)"/>
+        <line x1="196" y1="516" x2="196" y2="540" stroke="#44403c" stroke-width="1.2"/>
+        <line x1="560" y1="552" x2="560" y2="576" stroke="#44403c" stroke-width="1.2"/>
+
+        <line x1="176" y1="448" x2="176" y2="330" stroke="#d23b2e" stroke-width="2.2" marker-end="url(#ah-red)"/>
+        <line x1="176" y1="448" x2="268" y2="392" stroke="#d23b2e" stroke-width="2.2" marker-end="url(#ah-red)"/>
+        <line x1="176" y1="448" x2="292" y2="478" stroke="#d23b2e" stroke-width="2.2" marker-end="url(#ah-red)"/>
+
+        <path d="M 214 418 A 26 16 25 1 1 246 392" fill="none" stroke="#44403c" stroke-width="1.6" marker-end="url(#ah-ink)"/>
+
+        <line x1="590" y1="400" x2="590" y2="292" stroke="#2451c9" stroke-width="2.2" marker-end="url(#ah-blue)"/>
+        <line x1="590" y1="400" x2="700" y2="348" stroke="#2451c9" stroke-width="2.2" marker-end="url(#ah-blue)"/>
+        <line x1="590" y1="400" x2="708" y2="452" stroke="#2451c9" stroke-width="2.2" marker-end="url(#ah-blue)"/>
+        <line x1="552" y1="492" x2="552" y2="412" stroke="#44403c" stroke-width="1.4" marker-start="url(#ah-ink)" marker-end="url(#ah-ink)"/>
+        <path d="M 548 512 A 34 16 -15 1 1 612 498" fill="none" stroke="#44403c" stroke-width="1.6" marker-end="url(#ah-ink)"/>
+        <path d="M 574 492 L 560 486 L 566 472" fill="none" stroke="#44403c" stroke-width="1.3"/>
+
+        <g class="chip">
+          <polygon points="16,204 36,192 36,216" fill="#14524c"/>
+          <rect x="36" y="188" width="72" height="32" rx="6" fill="#b7e4df"/>
+          <text x="72" y="209" text-anchor="middle" fill="#14524c">基座</text>
+        </g>
+        <g class="chip">
+          <rect x="118" y="36" width="116" height="30" rx="6" fill="#e24b3b"/>
+          <text x="176" y="56" text-anchor="middle" fill="#fff">关节 j−1</text>
+        </g>
+        <g class="chip">
+          <rect x="632" y="78" width="92" height="30" rx="6" fill="#2451c9"/>
+          <text x="678" y="98" text-anchor="middle" fill="#fff">关节 j</text>
+        </g>
+        <g class="chip">
+          <rect x="868" y="168" width="78" height="32" rx="6" fill="#b7e4df"/>
+          <text x="907" y="189" text-anchor="middle" fill="#14524c">工具</text>
+        </g>
+
+        <text class="lb" x="390" y="168" fill="#d23b2e" text-anchor="middle">连杆 j−1</text>
+        <text class="lb" x="760" y="248" fill="#2451c9">连杆 j</text>
+
+        <text class="sm" x="150" y="470" fill="#d23b2e">{j−1}</text>
+        <text class="sm" x="186" y="322" fill="#d23b2e">z<tspan baseline-shift="sub" font-size="11">j−1</tspan></text>
+        <text class="sm" x="278" y="372" fill="#d23b2e">y<tspan baseline-shift="sub" font-size="11">j−1</tspan></text>
+        <text class="sm" x="300" y="508" fill="#d23b2e">x<tspan baseline-shift="sub" font-size="11">j−1</tspan></text>
+        <text class="sm" x="536" y="382" fill="#2451c9">{j}</text>
+        <text class="sm" x="546" y="318" fill="#2451c9">z<tspan baseline-shift="sub" font-size="11">j</tspan></text>
+        <text class="sm" x="706" y="342" fill="#2451c9">y<tspan baseline-shift="sub" font-size="11">j</tspan></text>
+        <text class="sm" x="714" y="468" fill="#2451c9">x<tspan baseline-shift="sub" font-size="11">j</tspan></text>
+
+        <text class="sm" x="206" y="404" fill="#1c1917">α<tspan baseline-shift="sub" font-size="11">j−1</tspan></text>
+        <text class="sm" x="378" y="598" fill="#1c1917" text-anchor="middle">a<tspan baseline-shift="sub" font-size="11">j−1</tspan></text>
+        <text class="sm" x="508" y="468" fill="#1c1917">d<tspan baseline-shift="sub" font-size="11">j</tspan></text>
+        <text class="sm" x="648" y="524" fill="#1c1917">θ<tspan baseline-shift="sub" font-size="11">j</tspan></text>
+
+        <g fill="#8a8a8a" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="650">
+          <circle cx="188" cy="376" r="11"/><text x="188" y="381" text-anchor="middle" fill="#fff">1</text>
+          <circle cx="300" cy="572" r="11"/><text x="300" y="577" text-anchor="middle" fill="#fff">2</text>
+          <circle cx="668" cy="496" r="11"/><text x="668" y="501" text-anchor="middle" fill="#fff">3</text>
+          <circle cx="500" cy="446" r="11"/><text x="500" y="451" text-anchor="middle" fill="#fff">4</text>
+        </g>
+      </svg>
+    </div>
+    <p class="legend"><span><i class="swatch" style="background:#e24b3b"></i>连杆 j−1、坐标系 {j−1}</span><span><i class="swatch" style="background:#3d6fe0"></i>连杆 j、坐标系 {j}</span><span>公垂线与 z<sub>j</sub> 垂直</span></p>
+  </section>
+
+  <section>
+    <h2>平面 2R</h2>
+    <p>俯视。两根轴都垂直纸面朝外，L₁ = 0.4 m，L₂ = 0.3 m。⊙ 是 z。打开页面时停在笔记里的 30° / 45°。</p>
+    <div class="controls">
+      <label>θ₁ <strong id="t1-val">30°</strong>
+        <input id="t1" type="range" min="-180" max="180" value="30" step="1">
+      </label>
+      <label>θ₂ <strong id="t2-val">45°</strong>
+        <input id="t2" type="range" min="-180" max="180" value="45" step="1">
+      </label>
+      <div class="presets" role="group" aria-label="平面臂预设">
+        <button type="button" id="p-zero">零位</button>
+        <button type="button" id="p-note" aria-pressed="true">30° / 45°</button>
+      </div>
+    </div>
+    <div class="figure">
+      <svg id="planar" viewBox="0 0 640 480" role="img" aria-label="平面 2R 俯视，可拖动两个关节角">
+        <title>平面 2R</title>
+      </svg>
+    </div>
+    <div class="readout">
+      <div>
+        <p class="key">末端位置，米</p>
+        <p id="planar-pos" class="math"></p>
+        <p class="note" id="planar-check"></p>
+      </div>
+      <div>
+        <table>
+          <caption class="key">Craig 参数，当前角度</caption>
+          <thead><tr><th>i</th><th>αᵢ₋₁</th><th>aᵢ₋₁</th><th>θᵢ</th><th>dᵢ</th></tr></thead>
+          <tbody id="planar-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>肩关节，下一根轴转 −90°</h2>
+    <p>关节 1 竖直。关节 2 与它相交，零位时上臂沿 +x，关节 2 的轴沿 +y。连杆 0.3 m 写在锁死的第 3 行。</p>
+    <div class="controls">
+      <label>θ₁ <strong id="s1-val">0°</strong>
+        <input id="s1" type="range" min="-180" max="180" value="0" step="1">
+      </label>
+      <label>θ₂ <strong id="s2-val">0°</strong>
+        <input id="s2" type="range" min="-180" max="180" value="0" step="1">
+      </label>
+      <div class="presets" role="group" aria-label="肩关节预设">
+        <button type="button" id="s-0" aria-pressed="true">θ₂ = 0°</button>
+        <button type="button" id="s-90">θ₂ = +90°</button>
+        <button type="button" id="s-m90">θ₂ = −90°</button>
+      </div>
+    </div>
+    <div class="figure">
+      <svg id="shoulder" viewBox="0 0 640 480" role="img" aria-label="肩关节三维示意，α 为 −90 度">
+        <title>肩关节</title>
+      </svg>
+    </div>
+    <div class="readout">
+      <div>
+        <p class="key">末端位置，米。θ₂ = +90° 时应为 (0, 0, −0.3)</p>
+        <p id="shoulder-pos" class="math"></p>
+        <p class="note" id="shoulder-z"></p>
+      </div>
+      <div>
+        <table>
+          <caption class="key">Craig 参数</caption>
+          <thead><tr><th>i</th><th>αᵢ₋₁</th><th>aᵢ₋₁</th><th>θᵢ</th><th>dᵢ</th></tr></thead>
+          <tbody id="shoulder-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const X = "#9a3412";
+const Z = "#1d4e89";
+const INK = "#292524";
+const GHOST = "#78716c";
+const DIM = "#44403c";
+
+function mul(A, B) {
+  const C = [0, 1, 2, 3].map(() => [0, 0, 0, 0]);
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 4; j++) {
+      C[i][j] = A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j] + A[i][3] * B[3][j];
+    }
+  }
+  return C;
+}
+function Rx(a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return [[1, 0, 0, 0], [0, c, -s, 0], [0, s, c, 0], [0, 0, 0, 1]];
+}
+function Tx(a) { return [[1, 0, 0, a], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]; }
+function Rz(a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return [[c, -s, 0, 0], [s, c, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];
+}
+function Tz(d) { return [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, d], [0, 0, 0, 1]]; }
+function craig(alpha, a, theta, d) { return mul(mul(mul(Rx(alpha), Tx(a)), Rz(theta)), Tz(d)); }
+function classic(theta, d, a, alpha) { return mul(mul(mul(Rz(theta), Tz(d)), Tx(a)), Rx(alpha)); }
+const I4 = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]];
+
+function chain(rows) {
+  let T = I4;
+  const frames = [{ name: "0", T }];
+  rows.forEach((row, i) => {
+    T = mul(T, craig(row[0], row[1], row[2], row[3]));
+    frames.push({ name: String(i + 1), T });
+  });
+  return frames;
+}
+function origin(T) { return [T[0][3], T[1][3], T[2][3]]; }
+function axis(T, col) { return [T[0][col], T[1][col], T[2][col]]; }
+function add(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+function scale(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function cross(a, b) {
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+}
+function fmt(n) { return (Math.abs(n) < 5e-7 ? 0 : n).toFixed(6); }
+function deg(rad) { return rad * 180 / Math.PI; }
+
+function svgEl(name, attrs) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+function clear(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+
+function line(svg, a, b, color, width, extra) {
+  svg.appendChild(svgEl("line", Object.assign({
+    x1: a[0], y1: a[1], x2: b[0], y2: b[1],
+    stroke: color, "stroke-width": width, "stroke-linecap": "round",
+  }, extra || {})));
+}
+function text(svg, p, str, color, anchor) {
+  const node = svgEl("text", {
+    x: p[0], y: p[1], fill: color || INK, "font-size": "14",
+    "font-family": "ui-sans-serif, sans-serif", "text-anchor": anchor || "middle",
+    stroke: "#fff", "stroke-width": "4", "paint-order": "stroke",
+  });
+  node.textContent = str;
+  svg.appendChild(node);
+}
+function circle(svg, p, r, fill, stroke) {
+  svg.appendChild(svgEl("circle", {
+    cx: p[0], cy: p[1], r, fill: fill || "none", stroke: stroke || INK, "stroke-width": "1.5",
+  }));
+}
+
+function arrow2(svg, a, b, color) {
+  line(svg, a, b, color, 2.4);
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len, uy = dy / len;
+  const left = [b[0] - 9 * ux + 4.5 * uy, b[1] - 9 * uy - 4.5 * ux];
+  const right = [b[0] - 9 * ux - 4.5 * uy, b[1] - 9 * uy + 4.5 * ux];
+  const path = svgEl("path", { d: `M ${b[0]} ${b[1]} L ${left[0]} ${left[1]} L ${right[0]} ${right[1]} Z`, fill: color });
+  svg.appendChild(path);
+}
+
+function projectIso(p, yaw, pitch) {
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  const xr = c * p[0] - s * p[1];
+  const yr = s * p[0] + c * p[1];
+  const elev = Math.sin(pitch) * yr + Math.cos(pitch) * p[2];
+  return [xr, -elev];
+}
+function fitProject(points, raw, w, h, pad) {
+  const qs = points.map(raw);
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const q of qs) {
+    minX = Math.min(minX, q[0]); minY = Math.min(minY, q[1]);
+    maxX = Math.max(maxX, q[0]); maxY = Math.max(maxY, q[1]);
+  }
+  const bw = Math.max(maxX - minX, 1e-6);
+  const bh = Math.max(maxY - minY, 1e-6);
+  const s = Math.min((w - 2 * pad) / bw, (h - 2 * pad) / bh);
+  const ox = pad + ((w - 2 * pad) - bw * s) / 2 - minX * s;
+  const oy = pad + ((h - 2 * pad) - bh * s) / 2 - minY * s;
+  return (p) => {
+    const q = raw(p);
+    return [ox + q[0] * s, oy + q[1] * s];
+  };
+}
+function planarRows(t1, t2) {
+  return [
+    [0, 0, t1, 0],
+    [0, 0.4, t2, 0],
+    [0, 0.3, 0, 0],
+  ];
+}
+function wrongClassic(t1, t2) {
+  return mul(mul(classic(t1, 0, 0, 0), classic(t2, 0, 0.4, 0)), classic(0, 0, 0.3, 0));
+}
+
+function drawPlanar() {
+  const t1 = Number(document.getElementById("t1").value) * Math.PI / 180;
+  const t2 = Number(document.getElementById("t2").value) * Math.PI / 180;
+  document.getElementById("t1-val").textContent = `${Math.round(deg(t1))}°`;
+  document.getElementById("t2-val").textContent = `${Math.round(deg(t2))}°`;
+  const frames = chain(planarRows(t1, t2));
+  const svg = document.getElementById("planar");
+  clear(svg);
+  const corners = [];
+  for (const x of [-0.85, 0.95]) for (const y of [-0.85, 0.95]) corners.push([x, y, 0]);
+  const project = fitProject(corners, (p) => [p[0], -p[1]], 640, 480, 36);
+  const to = (x, y) => project([x, y, 0]);
+
+  for (let g = -1; g <= 1; g++) {
+    line(svg, to(-0.8, g * 0.4), to(0.9, g * 0.4), "#e7e5e4", 1);
+    line(svg, to(g * 0.4, -0.8), to(g * 0.4, 0.9), "#e7e5e4", 1);
+  }
+
+  const pts = frames.map((f) => origin(f.T));
+  for (let i = 0; i < pts.length - 1; i++) {
+    if (Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) < 1e-6) continue;
+    line(svg, to(pts[i][0], pts[i][1]), to(pts[i + 1][0], pts[i + 1][1]), INK, i === 0 ? 1 : 7);
+  }
+
+  const wrong = origin(wrongClassic(t1, t2));
+  line(svg, to(0, 0), to(wrong[0], wrong[1]), GHOST, 1.5, { "stroke-dasharray": "4 4" });
+  circle(svg, to(wrong[0], wrong[1]), 5, "none", GHOST);
+  text(svg, [to(wrong[0], wrong[1])[0] + 8, to(wrong[0], wrong[1])[1] - 8], "标准 DH 公式", GHOST, "start");
+
+  function arc(cx, cy, r, a0, a1, color) {
+    let dlt = a1 - a0;
+    while (dlt > Math.PI) dlt -= 2 * Math.PI;
+    while (dlt < -Math.PI) dlt += 2 * Math.PI;
+    if (Math.abs(dlt) < 0.04) return;
+    const c = to(cx, cy);
+    const rpx = Math.hypot(to(cx + r, cy)[0] - c[0], to(cx + r, cy)[1] - c[1]);
+    const p0 = [c[0] + rpx * Math.cos(a0), c[1] - rpx * Math.sin(a0)];
+    const p1 = [c[0] + rpx * Math.cos(a0 + dlt), c[1] - rpx * Math.sin(a0 + dlt)];
+    const sweep = dlt >= 0 ? 0 : 1;
+    svg.appendChild(svgEl("path", {
+      d: `M ${p0[0]} ${p0[1]} A ${rpx} ${rpx} 0 0 ${sweep} ${p1[0]} ${p1[1]}`,
+      fill: "none", stroke: color, "stroke-width": 1.5,
+    }));
+  }
+  arc(0, 0, 0.16, 0, t1, X);
+  arc(pts[2][0], pts[2][1], 0.13, t1, t1 + t2, X);
+
+  const sub = "₀₁₂₃";
+  frames.forEach((f, i) => {
+    const o = origin(f.T);
+    const x = axis(f.T, 0);
+    const p = to(o[0], o[1]);
+    const px = to(o[0] + x[0] * 0.13, o[1] + x[1] * 0.13);
+    const prev = i ? origin(frames[i - 1].T) : null;
+    const sameO = prev && Math.hypot(prev[0] - o[0], prev[1] - o[1]) < 1e-6;
+    const prevX = i ? axis(frames[i - 1].T, 0) : null;
+    const sameX = prevX && Math.abs(prevX[0] * x[0] + prevX[1] * x[1] - 1) < 1e-3 && sameO;
+    if (!sameX) {
+      arrow2(svg, p, px, X);
+      const sx = px[0] - p[0], sy = px[1] - p[1];
+      const len = Math.hypot(sx, sy) || 1;
+      text(svg, [px[0] - sy / len * 14, px[1] + sx / len * 14], "x" + sub[i], X);
+    }
+    if (!sameO) {
+      circle(svg, p, 7, "#fff", Z);
+      circle(svg, p, 2.2, Z, Z);
+      let name = `{${f.name}}`;
+      if (i + 1 < frames.length) {
+        const n = origin(frames[i + 1].T);
+        if (Math.hypot(n[0] - o[0], n[1] - o[1]) < 1e-6) name = `{${f.name}}={${frames[i + 1].name}}`;
+      }
+      text(svg, [p[0] - 14, p[1] + 18], name, INK, "end");
+    }
+  });
+  function arcLabel(cx, cy, r, a0, a1, str) {
+    let dlt = a1 - a0;
+    while (dlt > Math.PI) dlt -= 2 * Math.PI;
+    while (dlt < -Math.PI) dlt += 2 * Math.PI;
+    if (Math.abs(dlt) < 0.04) return;
+    const a = a0 + dlt / 2;
+    text(svg, to(cx + r * Math.cos(a), cy + r * Math.sin(a)), str, X);
+  }
+  arcLabel(0, 0, 0.26, 0, t1, "θ₁");
+  arcLabel(pts[2][0], pts[2][1], 0.22, t1, t1 + t2, "θ₂");
+
+  const tip = pts[3];
+  document.getElementById("planar-pos").textContent = `(${fmt(tip[0])}, ${fmt(tip[1])}, ${fmt(tip[2])})`;
+  const expect = Math.abs(deg(t1) - 30) < 0.1 && Math.abs(deg(t2) - 45) < 0.1;
+  document.getElementById("planar-check").textContent = expect
+    ? "与笔记第 5.4 节一致：0.424056, 0.489778, 0。虚线末端是把 Craig 的行代进标准 DH。"
+    : `虚线末端 (${fmt(wrong[0])}, ${fmt(wrong[1])}) 是把当前 Craig 行代进标准 DH。`;
+
+  const body = document.getElementById("planar-rows");
+  body.replaceChildren();
+  const show = [
+    ["1", "0", "0", `${Math.round(deg(t1))}°`, "0"],
+    ["2", "0", "0.4", `${Math.round(deg(t2))}°`, "0"],
+    ["3", "0", "0.3", "0", "0"],
+  ];
+  for (const row of show) {
+    const tr = document.createElement("tr");
+    for (const cell of row) {
+      const td = document.createElement("td");
+      td.textContent = cell;
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+  document.getElementById("p-zero").setAttribute("aria-pressed", t1 === 0 && t2 === 0 ? "true" : "false");
+  document.getElementById("p-note").setAttribute("aria-pressed", expect ? "true" : "false");
+}
+
+function shoulderRows(t1, t2) {
+  return [
+    [0, 0, t1, 0],
+    [-Math.PI / 2, 0, t2, 0],
+    [0, 0.3, 0, 0],
+  ];
+}
+
+function drawShoulder() {
+  const t1 = Number(document.getElementById("s1").value) * Math.PI / 180;
+  const t2 = Number(document.getElementById("s2").value) * Math.PI / 180;
+  document.getElementById("s1-val").textContent = `${Math.round(deg(t1))}°`;
+  document.getElementById("s2-val").textContent = `${Math.round(deg(t2))}°`;
+  const frames = chain(shoulderRows(t1, t2));
+  const svg = document.getElementById("shoulder");
+  clear(svg);
+  const box = [];
+  for (const x of [-0.15, 0.5]) for (const y of [-0.45, 0.5]) for (const z of [-0.5, 0.45]) box.push([x, y, z]);
+  const project = fitProject(box, (p) => projectIso(p, -0.7, 0.95), 640, 480, 42);
+
+  const ground = [[-0.35, -0.35, 0], [0.45, -0.35, 0], [0.45, 0.45, 0], [-0.35, 0.45, 0]];
+  for (let i = 0; i < 4; i++) line(svg, project(ground[i]), project(ground[(i + 1) % 4]), "#e7e5e4", 1);
+
+  const pts = frames.map((f) => origin(f.T));
+  line(svg, project(pts[0]), project(pts[3]), INK, 7);
+
+  frames.forEach((f, i) => {
+    const o = origin(f.T);
+    const x = axis(f.T, 0);
+    const z = axis(f.T, 2);
+    const p = project(o);
+    let sameO = false, sameX = false, sameZ = false;
+    for (let j = 0; j < i; j++) {
+      const q = origin(frames[j].T);
+      if (Math.hypot(q[0] - o[0], q[1] - o[1], q[2] - o[2]) > 1e-6) continue;
+      sameO = true;
+      if (Math.abs(dot(axis(frames[j].T, 0), x) - 1) < 1e-3) sameX = true;
+      if (Math.abs(dot(axis(frames[j].T, 2), z) - 1) < 1e-3) sameZ = true;
+    }
+    if (!sameZ) line(svg, project(add(o, scale(z, -0.06))), project(add(o, scale(z, 0.26))), Z, 2.2);
+    if (!sameX) arrow2(svg, p, project(add(o, scale(x, 0.16))), X);
+    if (!sameO) circle(svg, p, 3.2, INK, INK);
+  });
+  text(svg, project(add(pts[0], scale(axis(frames[0].T, 2), 0.3))), "z₀ = z₁", Z, "start");
+  text(svg, project(add(pts[0], scale(axis(frames[0].T, 0), 0.2))), "x₀", X, "start");
+  text(svg, project(add(pts[2], scale(axis(frames[2].T, 2), 0.3))), "z₂", Z, "start");
+  text(svg, project(add(pts[3], [0.03, 0.05, 0.03])), "{3}", INK, "start");
+  text(svg, project(add(pts[0], [-0.04, -0.08, -0.02])), "{0}={1}={2}", INK, "end");
+
+  const tip = pts[3];
+  const z3 = axis(frames[3].T, 2);
+  document.getElementById("shoulder-pos").textContent = `(${fmt(tip[0])}, ${fmt(tip[1])}, ${fmt(tip[2])})`;
+  document.getElementById("shoulder-z").textContent = `末端 z 在基座中的方向 (${fmt(z3[0])}, ${fmt(z3[1])}, ${fmt(z3[2])})。θ₁ = 0、θ₂ = 0 时这根轴是 +y。`;
+
+  const body = document.getElementById("shoulder-rows");
+  body.replaceChildren();
+  const show = [
+    ["1", "0", "0", `${Math.round(deg(t1))}°`, "0"],
+    ["2", "−90°", "0", `${Math.round(deg(t2))}°`, "0"],
+    ["3", "0", "0.3", "0", "0"],
+  ];
+  for (const row of show) {
+    const tr = document.createElement("tr");
+    for (const cell of row) {
+      const td = document.createElement("td");
+      td.textContent = cell;
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+  const d2 = Math.round(deg(t2));
+  const d1 = Math.round(deg(t1));
+  document.getElementById("s-0").setAttribute("aria-pressed", d1 === 0 && d2 === 0 ? "true" : "false");
+  document.getElementById("s-90").setAttribute("aria-pressed", d1 === 0 && d2 === 90 ? "true" : "false");
+  document.getElementById("s-m90").setAttribute("aria-pressed", d1 === 0 && d2 === -90 ? "true" : "false");
+}
+
+function setRange(id, value) {
+  document.getElementById(id).value = String(value);
+}
+
+document.getElementById("t1").addEventListener("input", drawPlanar);
+document.getElementById("t2").addEventListener("input", drawPlanar);
+document.getElementById("p-zero").addEventListener("click", () => { setRange("t1", 0); setRange("t2", 0); drawPlanar(); });
+document.getElementById("p-note").addEventListener("click", () => { setRange("t1", 30); setRange("t2", 45); drawPlanar(); });
+document.getElementById("s1").addEventListener("input", drawShoulder);
+document.getElementById("s2").addEventListener("input", drawShoulder);
+document.getElementById("s-0").addEventListener("click", () => { setRange("s1", 0); setRange("s2", 0); drawShoulder(); });
+document.getElementById("s-90").addEventListener("click", () => { setRange("s1", 0); setRange("s2", 90); drawShoulder(); });
+document.getElementById("s-m90").addEventListener("click", () => { setRange("s1", 0); setRange("s2", -90); drawShoulder(); });
+
+drawPlanar();
+drawShoulder();
+</script>
+</body>
+</html>

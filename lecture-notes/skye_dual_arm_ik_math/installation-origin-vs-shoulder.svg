@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-labelledby="title desc">
+  <title id="title">&#x5B89;&#x88C5;&#x539F;&#x70B9; S &#x4E0E; J2 &#x80A9;&#x70B9; A &#x7684;&#x4F4D;&#x7F6E;</title>
+  <desc id="desc">&#x516C;&#x5171;&#x57FA;&#x5EA7;&#x7CFB;&#x7684;&#x6B63;&#x89C6;&#x56FE;&#xFF0C;&#x673A;&#x8EAB;&#x72B6;&#x6001;&#x4E3A; 80 &#x6BEB;&#x7C73;&#x3001;0 &#x5EA6;&#x3001;0 &#x5EA6;&#x3002;&#x673A;&#x5668;&#x4EBA;&#x5DE6;&#x4FA7;&#x5728;&#x56FE;&#x7684;&#x5DE6;&#x8FB9;&#xFF0C;&#x6B63; Y &#x8F74;&#x6307;&#x5411;&#x5DE6;&#x4FA7;&#x3002;&#x5DE6;&#x4FA7;&#x5B89;&#x88C5;&#x539F;&#x70B9; S_L &#x4F4D;&#x4E8E; Y &#x7B49;&#x4E8E; 56 &#x6BEB;&#x7C73;&#xFF0C;&#x5DE6;&#x4FA7; J2 &#x80A9;&#x70B9; A_L &#x4F4D;&#x4E8E; Y &#x7B49;&#x4E8E; 230.5 &#x6BEB;&#x7C73;&#x3002;&#x53F3;&#x4FA7;&#x5B89;&#x88C5;&#x539F;&#x70B9; S_R &#x4F4D;&#x4E8E; Y &#x7B49;&#x4E8E;&#x8D1F; 56 &#x6BEB;&#x7C73;&#xFF0C;&#x53F3;&#x4FA7; J2 &#x80A9;&#x70B9; A_R &#x4F4D;&#x4E8E; Y &#x7B49;&#x4E8E;&#x8D1F; 230.5 &#x6BEB;&#x7C73;&#x3002;&#x56DB;&#x70B9;&#x9AD8;&#x5EA6;&#x5747;&#x4E3A; 513.5 &#x6BEB;&#x7C73;&#x3002;&#x6BCF;&#x4E00;&#x4FA7;&#x7684;&#x80A9;&#x70B9;&#x6BD4;&#x5B89;&#x88C5;&#x539F;&#x70B9;&#x5411;&#x5916;&#x504F;&#x79FB; 174.5 &#x6BEB;&#x7C73;&#x3002;</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 12 5 0 10 2.5 5Z" fill="#235db4"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 12 5 0 10 2.5 5Z" fill="#00786c"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#5d7186"/>
+    </marker>
+    <marker id="arrow-gray-start" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#5d7186"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Noto Sans CJK TC", sans-serif; fill: #192e48; }
+      .title { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 18px; fill: #50657a; }
+      .label { font-size: 21px; font-weight: 700; }
+      .coord { font-size: 18px; }
+      .dim { font-size: 19px; font-weight: 700; fill: #394f66; }
+      .axis { font-size: 20px; font-weight: 700; }
+      .note { font-size: 18px; }
+      .side { font-size: 20px; font-weight: 700; fill: #50657a; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="820" rx="18" fill="#f7fafc"/>
+
+  <text class="title" x="40" y="48">&#x5B89;&#x88C5;&#x539F;&#x70B9; S &#x4E0E; J2 &#x80A9;&#x70B9; A</text>
+  <text class="sub" x="1080" y="46" text-anchor="end">&#x516C;&#x5171;&#x57FA;&#x5EA7;&#x7CFB; B &#x7684;&#x6B63;&#x89C6;&#x56FE;&#x3000;&#xB7;&#x3000;&#x673A;&#x8EAB;&#x72B6;&#x6001; [80 mm, 0&#xB0;, 0&#xB0;]&#x3000;&#xB7;&#x3000;&#x5355;&#x4F4D; mm</text>
+  <path d="M40 70 H1080" stroke="#cedae4" stroke-width="2"/>
+
+  <text class="side" x="285" y="112" text-anchor="middle">&#x673A;&#x5668;&#x4EBA;&#x5DE6;&#x4FA7;&#xFF08;+Y&#xFF09;</text>
+  <text class="side" x="835" y="112" text-anchor="middle">&#x673A;&#x5668;&#x4EBA;&#x53F3;&#x4FA7;&#xFF08;&#x2212;Y&#xFF09;</text>
+
+  <path d="M284.9 168 V151 M484.5 168 V151" stroke="#8aa0b5" stroke-width="1.5"/>
+  <path d="M284.9 156 H484.5" stroke="#5d7186" stroke-width="1.8" marker-start="url(#arrow-gray-start)" marker-end="url(#arrow-gray)"/>
+  <rect x="326" y="137" width="118" height="28" rx="5" fill="#f7fafc"/>
+  <text class="dim" x="385" y="158" text-anchor="middle">174.5 mm</text>
+
+  <path d="M635.5 168 V151 M835.1 168 V151" stroke="#8aa0b5" stroke-width="1.5"/>
+  <path d="M635.5 156 H835.1" stroke="#5d7186" stroke-width="1.8" marker-start="url(#arrow-gray-start)" marker-end="url(#arrow-gray)"/>
+  <rect x="676" y="137" width="118" height="28" rx="5" fill="#f7fafc"/>
+  <text class="dim" x="735" y="158" text-anchor="middle">174.5 mm</text>
+
+  <path d="M484.5 226 V209 M560 226 V209 M635.5 226 V209" stroke="#8aa0b5" stroke-width="1.5"/>
+  <path d="M484.5 214 H560" stroke="#5d7186" stroke-width="1.8" marker-start="url(#arrow-gray-start)" marker-end="url(#arrow-gray)"/>
+  <path d="M560 214 H635.5" stroke="#5d7186" stroke-width="1.8" marker-start="url(#arrow-gray-start)" marker-end="url(#arrow-gray)"/>
+  <text class="dim" x="522" y="204" text-anchor="middle">56</text>
+  <text class="dim" x="598" y="204" text-anchor="middle">56</text>
+
+  <path d="M560 190 V690" stroke="#9aabba" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <path d="M210 300 H910" stroke="#8aa0b5" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <rect x="484.5" y="284" width="151" height="32" rx="8" fill="#e4ebf2" stroke="#9aabba" stroke-width="1.5"/>
+
+  <path d="M476 300 H294" stroke="#00786c" stroke-width="4" marker-end="url(#arrow-green)"/>
+  <path d="M644 300 H826" stroke="#00786c" stroke-width="4" marker-end="url(#arrow-green)"/>
+  <text class="axis" x="390" y="340" text-anchor="middle" fill="#00786c">+Z<tspan dy="5" font-size="14">SL</tspan></text>
+  <text class="axis" x="730" y="340" text-anchor="middle" fill="#00786c">+Z<tspan dy="5" font-size="14">SR</tspan></text>
+
+  <path d="M190 300 H166 M190 690 H166" stroke="#8aa0b5" stroke-width="1.5"/>
+  <path d="M172 300 V690" stroke="#5d7186" stroke-width="1.8" marker-start="url(#arrow-gray-start)" marker-end="url(#arrow-gray)"/>
+  <text class="dim" x="145" y="500" text-anchor="middle" transform="rotate(-90 145 500)">513.5 mm</text>
+  <path d="M190 690 H950" stroke="#c5d1dc" stroke-width="1.5" stroke-dasharray="5 6"/>
+
+  <circle cx="284.9" cy="300" r="10" fill="#fff4eb" stroke="#c65316" stroke-width="4"/>
+  <circle cx="835.1" cy="300" r="10" fill="#fff4eb" stroke="#c65316" stroke-width="4"/>
+
+  <circle cx="484.5" cy="300" r="10" fill="#e5f5f1" stroke="#00786c" stroke-width="4"/>
+  <circle cx="635.5" cy="300" r="10" fill="#e5f5f1" stroke="#00786c" stroke-width="4"/>
+
+  <path d="M284.9 288 V252" stroke="#c65316" stroke-width="1.5"/>
+  <text class="label" x="284.9" y="244" text-anchor="middle" fill="#a34412">A<tspan dy="5" font-size="15">L</tspan><tspan dy="-5">  J2 &#x80A9;&#x70B9;</tspan></text>
+  <text class="coord" x="284.9" y="366" text-anchor="middle" fill="#a34412">(0, 230.5, 513.5)</text>
+
+  <path d="M484.5 311 V380" stroke="#00786c" stroke-width="1.5"/>
+  <text class="label" x="455" y="412" text-anchor="end" fill="#00675d">S<tspan dy="5" font-size="15">L</tspan><tspan dy="-5">  &#x5B89;&#x88C5;&#x539F;&#x70B9;</tspan></text>
+  <text class="coord" x="455" y="438" text-anchor="end" fill="#00675d">(0, 56, 513.5)</text>
+
+  <path d="M835.1 288 V252" stroke="#c65316" stroke-width="1.5"/>
+  <text class="label" x="835.1" y="244" text-anchor="middle" fill="#a34412">A<tspan dy="5" font-size="15">R</tspan><tspan dy="-5">  J2 &#x80A9;&#x70B9;</tspan></text>
+  <text class="coord" x="835.1" y="366" text-anchor="middle" fill="#a34412">(0, &#x2212;230.5, 513.5)</text>
+
+  <path d="M635.5 311 V386" stroke="#00786c" stroke-width="1.5"/>
+  <text class="label" x="665" y="412" fill="#00675d">S<tspan dy="5" font-size="15">R</tspan><tspan dy="-5">  &#x5B89;&#x88C5;&#x539F;&#x70B9;</tspan></text>
+  <text class="coord" x="665" y="438" fill="#00675d">(0, &#x2212;56, 513.5)</text>
+
+  <circle cx="560" cy="690" r="7" fill="#235db4"/>
+  <path d="M560 690 H650" stroke="#235db4" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <path d="M560 690 V625" stroke="#235db4" stroke-width="3.5" marker-end="url(#arrow-blue)"/>
+  <text class="axis" x="662" y="697" fill="#235db4">&#x2212;Y<tspan dy="5" font-size="14">B</tspan></text>
+  <text class="axis" x="572" y="620" fill="#235db4">+Z<tspan dy="5" font-size="14">B</tspan></text>
+  <text class="label" x="548" y="724" text-anchor="end" fill="#235db4">&#x516C;&#x5171;&#x57FA;&#x5EA7; B</text>
+  <text class="coord" x="548" y="748" text-anchor="end" fill="#235db4">(0, 0, 0)</text>
+  <text class="sub" x="572" y="185">Y = 0</text>
+
+  <text class="sub" x="1060" y="674" text-anchor="end">&#x4ECE;&#x673A;&#x5668;&#x4EBA;&#x524D;&#x65B9;&#x770B;&#xFF0C;+X<tspan dy="4" font-size="13">B</tspan><tspan dy="-4"> &#x671D;&#x5411;&#x89C2;&#x5BDF;&#x8005;</tspan></text>
+
+  <rect x="40" y="770" width="1040" height="34" rx="8" fill="#eef3f8"/>
+  <circle cx="70" cy="787" r="7" fill="#e5f5f1" stroke="#00786c" stroke-width="3"/>
+  <text class="note" x="86" y="793">S&#xFF1A;&#x624B;&#x81C2;&#x5B89;&#x88C5;&#x5750;&#x6807;&#x7CFB;&#x7684;&#x539F;&#x70B9;&#xFF0C;&#x624B;&#x81C2;&#x6B63;&#x9006;&#x89E3;&#x5728;&#x8FD9;&#x4E2A;&#x5750;&#x6807;&#x7CFB;&#x4E2D;&#x8BA1;&#x7B97;</text>
+  <circle cx="610" cy="787" r="7" fill="#fff4eb" stroke="#c65316" stroke-width="3"/>
+  <text class="note" x="626" y="793">A&#xFF1A;J2 &#x80A9;&#x70B9;&#xFF0C;&#x51E0;&#x4F55;&#x9006;&#x89E3;&#x7528;&#x5B83;&#x8BA1;&#x7B97;&#x80A9;&#x8155;&#x8DDD;&#x79BB;</text>
+</svg>

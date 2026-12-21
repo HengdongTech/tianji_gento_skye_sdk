@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="1000" viewBox="0 0 1040 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Skye &#21452;&#33218;&#21442;&#32771;&#23039;&#24577;&#19982;&#34394;&#25311;&#24037;&#20855;</title>
+  <desc id="desc">&#19978;&#22270;&#20026;&#21452;&#33218;&#21021;&#22987;&#23039;&#24577;&#30340;&#20463;&#35270;&#25237;&#24433;&#65292;&#26426;&#22120;&#20154;&#21069;&#26041;&#26397;&#19978;&#65292;&#20004;&#20010;&#32920;&#37096;&#21521;&#22806;&#12290;&#19979;&#22270;&#25353;&#23454;&#38469;&#38271;&#24230;&#27604;&#20363;&#23637;&#31034;&#33109;&#24515; W &#21040;&#27861;&#20848; F &#30340; 95 &#27627;&#31859;&#65292;&#20197;&#21450;&#27839;&#27861;&#20848;&#27491; Z &#36724;&#20174; F &#21040;&#24037;&#20855;&#20013;&#24515; C &#30340; 100 &#27627;&#31859;&#12290;</desc>
+  <style>
+    text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 24px; fill: #192e48 }
+    .heading { font-size: 31px; font-weight: 700 }
+    .sub { font-size: 21px; fill: #50657a }
+    .blue { fill: #2059aa; font-weight: 700 }
+    .purple { fill: #7040af; font-weight: 700 }
+    .arm { fill: none; stroke-linejoin: round; stroke-linecap: round }
+    .joint { fill: #f7fafc; stroke: #405773; stroke-width: 4 }
+    .wrist { fill: #f7fafc; stroke: #2665bc; stroke-width: 5 }
+    .tool { fill: none; stroke: #7947bd; stroke-width: 7; stroke-dasharray: 13 7 }
+    .plate { fill: #f7fafc; stroke: #192e48; stroke-width: 3 }
+    .guide { fill: none; stroke: #8ca0b4; stroke-width: 2 }
+  </style>
+  <defs>
+    <!-- Coordinates in mm: horizontal = Y_B, vertical = X_B. Mirror only this symmetric example. -->
+    <g id="reference-arm">
+      <path id="links" class="arm" d="M56 0H230.5L427.258 198.903 275.444 436.003"/>
+      <use xlink:href="#links" stroke="#405773" stroke-width="26"/>
+      <use xlink:href="#links" stroke="#dce6f1" stroke-width="19"/>
+      <path d="M275.444 436.003L221.943 509.737" stroke="#2665bc" stroke-width="17"/>
+      <path class="tool" d="M221.943 509.737L165.626 587.352"/>
+      <circle cx="56" cy="0" r="9" fill="#405773"/>
+      <circle class="joint" cx="230.5" cy="0" r="21"/>
+      <circle class="joint" cx="427.258" cy="198.903" r="19"/>
+      <circle cx="230.5" cy="0" r="7" fill="#405773"/>
+      <circle cx="427.258" cy="198.903" r="6" fill="#405773"/>
+      <circle class="wrist" cx="275.444" cy="436.003" r="15"/>
+      <rect class="plate" transform="translate(221.943 509.737) rotate(35.965)" x="-22" y="-5" width="44" height="10" rx="2"/>
+      <circle cx="165.626" cy="587.352" r="11" fill="#7947bd"/>
+    </g>
+  </defs>
+  <rect width="1040" height="1000" rx="18" fill="#f7fafc"/>
+  <text class="heading" x="34" y="49">&#21452;&#33218;&#21442;&#32771;&#23039;&#24577; &#183; &#20463;&#35270;</text>
+  <text class="sub" x="1006" y="47" text-anchor="end">&#26426;&#36523;&#29366;&#24577; [80 mm, 0&#176;, 0&#176;]</text>
+  <path d="M34 73H1006M34 720H1006" stroke="#cedae4" stroke-width="2"/>
+
+  <rect x="472.4" y="610" width="95.2" height="56" rx="9" fill="#dce6f1" stroke="#405773" stroke-width="3"/>
+  <use xlink:href="#reference-arm" transform="translate(520 638) scale(-0.85 -0.85)"/>
+  <use xlink:href="#reference-arm" transform="translate(520 638) scale(0.85 -0.85)"/>
+  <g text-anchor="middle">
+    <text x="520" y="646">&#26426;&#36523;</text>
+    <text x="324" y="692">&#32937;&#28857; A</text>
+    <text x="716" y="692">&#32937;&#28857; A</text>
+    <text x="472" y="692">S</text>
+    <text x="568" y="692">S</text>
+    <text class="purple" x="379" y="116">&#24038;&#25163; TCP</text>
+    <text class="purple" x="661" y="116">&#21491;&#25163; TCP</text>
+    <text class="sub" x="520" y="290">&#21069;&#26041; +X</text>
+    <path d="M520 383V310M444 383H520" fill="none" stroke="#50657a" stroke-width="3"/>
+    <path d="M520 302l-7 16h14zM435 383l16 -7v14z" fill="#50657a"/>
+    <text class="sub" x="433" y="417">&#24038;&#20391; +Y</text>
+  </g>
+  <g text-anchor="end">
+    <text x="120" y="477">&#32920; J4</text>
+    <text class="blue" x="253" y="275">&#33109;&#24515; W</text>
+    <text x="299" y="211">&#27861;&#20848; F</text>
+  </g>
+  <text x="920" y="477">&#32920; J4</text>
+  <text class="blue" x="787" y="275">&#33109;&#24515; W</text>
+  <text x="741" y="211">&#27861;&#20848; F</text>
+
+  <text class="heading" x="34" y="767">&#26411;&#31471;&#20391;&#35270; &#183; &#27839;&#27861;&#20848; +Z &#26041;&#21521;&#23637;&#24320;</text>
+  <text class="sub" x="1006" y="766" text-anchor="end">&#20004;&#33218;&#30456;&#21516;</text>
+  <g text-anchor="middle">
+    <text x="130" y="818">&#33109;&#24515; W</text>
+    <text x="510" y="818">&#27861;&#20848; F</text>
+    <text x="910" y="818">TCP C</text>
+    <text class="blue" x="320" y="860">&#26426;&#26800;&#33218;&#33258;&#24102; 95 mm</text>
+    <text class="purple" x="710" y="860">&#34394;&#25311;&#24037;&#20855; 100 mm</text>
+    <path class="guide" d="M130 831V853M510 831V853M910 831V853M130 912V947M910 912V947M130 937H910"/>
+    <path d="M130 887H510" stroke="#2665bc" stroke-width="17"/>
+    <circle class="wrist" cx="130" cy="887" r="16"/>
+    <path class="tool" d="M510 887H910"/>
+    <rect class="plate" x="504" y="864" width="12" height="46" rx="2"/>
+    <circle cx="910" cy="887" r="10" fill="#7947bd"/>
+    <path d="M930 887H994" stroke="#7947bd" stroke-width="3"/>
+    <path d="M1000 887l-16 -7v14z" fill="#7947bd"/>
+    <text class="purple" x="964" y="870">+Z</text>
+    <text x="520" y="975">&#33109;&#24515;&#21040; TCP&#65306;195 mm</text>
+  </g>
+</svg>

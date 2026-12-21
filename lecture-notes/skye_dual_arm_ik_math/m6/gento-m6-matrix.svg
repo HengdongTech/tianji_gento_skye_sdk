@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="340" viewBox="0 0 1080 340" role="img">
+<title>目标矩阵的三列就是工具三轴</title>
+<rect width="1080" height="340" fill="#f4f7fb"/>
+<rect x="560.0" y="70.0" width="150.0" height="210.0" rx="8" fill="#e8f1fa" stroke="none" stroke-width="1"/>
+<text x="250.0" y="58.0" font-size="16" fill="#d64545" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">工具 +X</text>
+<text x="430.0" y="58.0" font-size="16" fill="#1f9d55" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">工具 +Y</text>
+<text x="610.0" y="58.0" font-size="16" fill="#2b6cb0" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">工具 +Z</text>
+<text x="810.0" y="58.0" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">位置 mm</text>
+<text x="40.0" y="120.0" font-size="16" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">基座 +X</text>
+<text x="250.0" y="120.0" font-size="22" fill="#d64545" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">0</text>
+<text x="430.0" y="120.0" font-size="22" fill="#1f9d55" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">0</text>
+<text x="610.0" y="120.0" font-size="22" fill="#2b6cb0" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">1</text>
+<text x="810.0" y="120.0" font-size="22" fill="#1c2b3a" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">595</text>
+<text x="40.0" y="178.0" font-size="16" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">基座 +Y</text>
+<text x="250.0" y="178.0" font-size="22" fill="#d64545" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">0</text>
+<text x="430.0" y="178.0" font-size="22" fill="#1f9d55" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">1</text>
+<text x="610.0" y="178.0" font-size="22" fill="#2b6cb0" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">0</text>
+<text x="810.0" y="178.0" font-size="22" fill="#1c2b3a" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">0</text>
+<text x="40.0" y="236.0" font-size="16" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">基座 +Z</text>
+<text x="250.0" y="236.0" font-size="22" fill="#d64545" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">-1</text>
+<text x="430.0" y="236.0" font-size="22" fill="#1f9d55" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">0</text>
+<text x="610.0" y="236.0" font-size="22" fill="#2b6cb0" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">0</text>
+<text x="810.0" y="236.0" font-size="22" fill="#1c2b3a" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">174.5</text>
+<text x="40.0" y="310.0" font-size="16" fill="#1c2b3a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">第三列 (1, 0, 0) 是工具 +Z，它指向基座 +X。第一列 (0, 0, -1) 是工具 +X，指向基座 −Z。</text>
+</svg>

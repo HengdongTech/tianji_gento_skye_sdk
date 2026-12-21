@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" role="img" aria-labelledby="title desc">
+  <title id="title">左右臂安装系后视示意图</title>
+  <desc id="desc">后视，水平间距已拉开。左臂安装原点在 Y 等于正 56 毫米，局部正 Y 朝下；右臂安装原点在 Y 等于负 56 毫米，局部正 Y 朝上。两边高度都是 513.5 毫米。</desc>
+  <style>
+    .paper { fill: #f7f8fa; }
+    .ink { fill: #1f2933; font: 14px sans-serif; }
+    .muted { fill: #52606d; font: 13px sans-serif; }
+    .body { fill: #e4e7eb; stroke: #1f2933; stroke-width: 1.5; }
+    .guide { fill: none; stroke: #9aa5b1; stroke-width: 1; }
+    .axis { fill: none; stroke: #1f2933; stroke-width: 1.6; }
+    .left { fill: none; stroke: #2563eb; stroke-width: 2.2; }
+    .right { fill: none; stroke: #ea580c; stroke-width: 2.2; }
+    .left-fill { fill: #2563eb; }
+    .right-fill { fill: #ea580c; }
+    .dot { fill: #1f2933; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #1f2933; }
+      .ink, .dot { fill: #f5f7fa; }
+      .muted { fill: #cbd2d9; }
+      .body { fill: #323f4b; stroke: #f5f7fa; }
+      .axis { stroke: #f5f7fa; }
+    }
+  </style>
+  <rect class="paper" width="720" height="400" rx="12"/>
+  <text class="muted" x="24" y="28">沿 +X_B 从后方看，左臂在图左侧。水平间距已拉开，数值仍按讲义。</text>
+
+  <rect class="body" x="324" y="118" width="72" height="168" rx="10"/>
+  <line class="guide" x1="168" y1="150" x2="324" y2="150"/>
+  <line class="guide" x1="396" y1="150" x2="552" y2="150"/>
+
+  <circle class="dot" cx="360" cy="228" r="3.5"/>
+  <line class="axis" x1="360" y1="228" x2="360" y2="182"/>
+  <polyline class="axis" points="354,190 360,182 366,190"/>
+  <line class="axis" x1="360" y1="228" x2="306" y2="228"/>
+  <polyline class="axis" points="314,222 306,228 314,234"/>
+  <text class="ink" x="368" y="180">+Z_B</text>
+  <text class="ink" x="268" y="246">+Y_B</text>
+  <text class="ink" x="368" y="246">B</text>
+
+  <circle class="left-fill" cx="168" cy="150" r="5"/>
+  <circle class="right-fill" cx="552" cy="150" r="5"/>
+  <line class="left" x1="168" y1="150" x2="168" y2="222"/>
+  <polyline class="left" points="162,214 168,222 174,214"/>
+  <line class="right" x1="552" y1="150" x2="552" y2="78"/>
+  <polyline class="right" points="546,86 552,78 558,86"/>
+  <line class="left" x1="168" y1="150" x2="110" y2="150"/>
+  <polyline class="left" points="118,144 110,150 118,156"/>
+  <line class="right" x1="552" y1="150" x2="610" y2="150"/>
+  <polyline class="right" points="602,144 610,150 602,156"/>
+
+  <text class="ink" x="178" y="138">S_L</text>
+  <text class="ink" x="518" y="138">S_R</text>
+  <text class="ink" x="132" y="244">+Y_SL 朝下</text>
+  <text class="ink" x="500" y="68">+Y_SR 朝上</text>
+  <text class="ink" x="48" y="142">+Z_SL</text>
+  <text class="ink" x="618" y="142">+Z_SR</text>
+
+  <line class="guide" x1="168" y1="318" x2="360" y2="318"/>
+  <line class="guide" x1="360" y1="318" x2="552" y2="318"/>
+  <line class="guide" x1="168" y1="312" x2="168" y2="324"/>
+  <line class="guide" x1="360" y1="312" x2="360" y2="324"/>
+  <line class="guide" x1="552" y1="312" x2="552" y2="324"/>
+  <text class="ink" x="214" y="308">Y = +56 mm</text>
+  <text class="ink" x="408" y="308">Y = -56 mm</text>
+  <text class="muted" x="24" y="372">两边高度相同，Z = 513.5 mm</text>
+</svg>

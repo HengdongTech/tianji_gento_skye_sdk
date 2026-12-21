@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360" role="img">
+<title>肩用 ZYZ 解码，腕用 ZYX 解码</title>
+<rect width="1080" height="360" fill="#f4f7fb"/>
+<rect x="40.0" y="50.0" width="470.0" height="230.0" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+<rect x="570.0" y="50.0" width="470.0" height="230.0" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
+<text x="70.0" y="88.0" font-size="20" fill="#1c2b3a" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">肩  J1  J2  J3</text>
+<text x="600.0" y="88.0" font-size="20" fill="#1c2b3a" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">腕  J5  J6  J7</text>
+<circle cx="150.0" cy="160.0" r="28" fill="#ffffff" stroke="#2b6cb0" stroke-width="3"/>
+<text x="150.0" y="168.0" font-size="22" fill="#2b6cb0" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Z</text>
+<text x="150.0" y="214.0" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">J1</text>
+<circle cx="270.0" cy="160.0" r="28" fill="#ffffff" stroke="#1f9d55" stroke-width="3"/>
+<text x="270.0" y="168.0" font-size="22" fill="#1f9d55" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Y</text>
+<text x="270.0" y="214.0" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">J2</text>
+<circle cx="390.0" cy="160.0" r="28" fill="#ffffff" stroke="#2b6cb0" stroke-width="3"/>
+<text x="390.0" y="168.0" font-size="22" fill="#2b6cb0" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Z</text>
+<text x="390.0" y="214.0" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">J3</text>
+<line x1="188.0" y1="160.0" x2="230.0" y2="160.0" stroke="#5c6b7a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="230.0,160.0 223.0,155.8 223.0,164.2" fill="#5c6b7a"/>
+<line x1="308.0" y1="160.0" x2="350.0" y2="160.0" stroke="#5c6b7a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="350.0,160.0 343.0,155.8 343.0,164.2" fill="#5c6b7a"/>
+<circle cx="680.0" cy="160.0" r="28" fill="#ffffff" stroke="#2b6cb0" stroke-width="3"/>
+<text x="680.0" y="168.0" font-size="22" fill="#2b6cb0" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Z</text>
+<text x="680.0" y="214.0" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">J5</text>
+<circle cx="800.0" cy="160.0" r="28" fill="#ffffff" stroke="#1f9d55" stroke-width="3"/>
+<text x="800.0" y="168.0" font-size="22" fill="#1f9d55" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Y</text>
+<text x="800.0" y="214.0" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">J6</text>
+<circle cx="920.0" cy="160.0" r="28" fill="#ffffff" stroke="#d64545" stroke-width="3"/>
+<text x="920.0" y="168.0" font-size="22" fill="#d64545" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">X</text>
+<text x="920.0" y="214.0" font-size="16" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">J7</text>
+<line x1="718.0" y1="160.0" x2="760.0" y2="160.0" stroke="#5c6b7a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="760.0,160.0 753.0,155.8 753.0,164.2" fill="#5c6b7a"/>
+<line x1="838.0" y1="160.0" x2="880.0" y2="160.0" stroke="#5c6b7a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="880.0,160.0 873.0,155.8 873.0,164.2" fill="#5c6b7a"/>
+<text x="70.0" y="320.0" font-size="16" fill="#1c2b3a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">先把上臂方向拆成 J1–J3。再用目标法兰朝向减去这段旋转，剩下的拆成 J5–J7。中间角写进关节时取负号。</text>
+</svg>

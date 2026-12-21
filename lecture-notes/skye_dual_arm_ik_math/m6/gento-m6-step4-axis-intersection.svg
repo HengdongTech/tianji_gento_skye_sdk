@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title detail">
+  <title id="title">第 4.2 节：在肘平面里求两段连杆轴线的交点 Q</title>
+  <desc id="detail">上臂与前臂轴线相交于 Q。Q 正下方是肩腕轴上的 P，沿轴行进 178.169 毫米，再向上 253.597 毫米。实际 J4 原点 E 不等于 Q。</desc>
+  <defs>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#65798c"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="450" rx="14" fill="#f4f7fb"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1c2b3a" font-size="21">
+    <text x="32" y="46" font-size="28" font-weight="700">肘平面侧视：用两条轴线找 Q</text>
+    <path d="M580 75V416" stroke="#d0dbe5" stroke-width="2"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M90 370H530" stroke="#65798c" stroke-width="2" stroke-dasharray="7 7"/>
+      <path d="M90 370L287.69 123.06L530 370" stroke="#9ba9b7" stroke-width="3" stroke-dasharray="7 6"/>
+      <path d="M90 370L285.99 91.04L530 370" stroke="#205691" stroke-width="4"/>
+      <path d="M285.99 370V91.04" stroke="#65798c" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#tip)"/>
+      <path d="M90 407H286 M90 400V414 M286 400V414" stroke="#65798c" stroke-width="1.5"/>
+      <path d="M158 370 A68 68 0 0 0 129.09 314.39 M463 370 A67 67 0 0 1 485.89 319.56" stroke="#205691" stroke-width="2"/>
+      <path d="M296 88L327 76H340 M298 123H340" stroke="#65798c" stroke-width="1.5"/>
+    </g>
+    <circle cx="90" cy="370" r="6" fill="#1c2b3a"/>
+    <circle cx="530" cy="370" r="6" fill="#1c2b3a"/>
+    <circle cx="286" cy="370" r="5" fill="#65798c"/>
+    <circle cx="285.99" cy="91.04" r="6" fill="#205691"/>
+    <circle cx="287.69" cy="123.06" r="5" fill="#f4f7fb" stroke="#65798c" stroke-width="2"/>
+    <g font-size="19">
+      <text x="353" y="82" fill="#205691" font-weight="700">Q：轴线交点</text>
+      <text x="353" y="130" fill="#526477">E：实际 J4 原点</text>
+      <text x="90" y="396" text-anchor="middle">肩 S</text>
+      <text x="530" y="396" text-anchor="middle">腕 W</text>
+      <text x="304" y="363" fill="#526477">P</text>
+      <text x="302" y="303" fill="#526477">h = 253.597 mm</text>
+      <text x="188" y="436" text-anchor="middle">x = 178.169 mm</text>
+      <text x="163" y="348" fill="#205691">a = 54.909°</text>
+      <text x="451" y="348" text-anchor="end" fill="#205691">b = 48.823°</text>
+    </g>
+    <g transform="translate(616 105)">
+      <text font-size="24" font-weight="700">两条线，同一个 (x, h)</text>
+      <text y="47">从肩出发：h = k₁ · x</text>
+      <text y="82">从腕往回：h = k₂ · (x − 400)</text>
+      <path d="M0 113H342" stroke="#d0dbe5" stroke-width="2"/>
+      <text y="156" font-weight="700">把二维交点放回基座系</text>
+      <text y="196">① 从 S 沿 u 向右走 x，到 P</text>
+      <text y="231">② 从 P 沿 −v 向上走 h，到 Q</text>
+      <text y="278" fill="#205691" font-weight="700">Q = S + x·u − h·v</text>
+    </g>
+  </g>
+</svg>

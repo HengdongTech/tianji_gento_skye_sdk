@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img">
+<title>示例姿态：工具 +Z 指向基座 +X</title>
+<rect width="1080" height="500" fill="#f4f7fb"/>
+<text x="36.0" y="36.0" font-size="18" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">同一把工具转到水平。从基座 +Y 侧看</text>
+<line x1="620.0" y1="32.0" x2="648.0" y2="32.0" stroke="#d64545" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="648.0,32.0 640.0,27.8 640.0,36.2" fill="#d64545"/>
+<text x="654.0" y="37.0" font-size="14" fill="#d64545" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">+X</text>
+<line x1="698.0" y1="32.0" x2="698.0" y2="6.0" stroke="#2b6cb0" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="698.0,6.0 693.8,14.0 702.2,14.0" fill="#2b6cb0"/>
+<text x="708.0" y="24.0" font-size="14" fill="#2b6cb0" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">+Z</text>
+<circle cx="770.0" cy="28.0" r="6.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="770.0" cy="28.0" r="2.3" fill="#1f9d55" stroke="none" stroke-width="0"/>
+<text x="784.0" y="33.0" font-size="14" fill="#1f9d55" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">+Y 朝向读者</text>
+<line x1="80.0" y1="400.0" x2="80.0" y2="263.9" stroke="#3d5166" stroke-width="14" stroke-linecap="round"/>
+<line x1="80.0" y1="263.9" x2="220.4" y2="88.8" stroke="#3d5166" stroke-width="14" stroke-linecap="round"/>
+<line x1="220.4" y1="88.8" x2="392.0" y2="263.9" stroke="#3d5166" stroke-width="14" stroke-linecap="round"/>
+<line x1="392.0" y1="263.9" x2="544.1" y2="263.9" stroke="#3d5166" stroke-width="14" stroke-linecap="round"/>
+<line x1="544.1" y1="247.9" x2="598.1" y2="247.9" stroke="#3d5166" stroke-width="5" stroke-linecap="round"/>
+<line x1="544.1" y1="279.9" x2="598.1" y2="279.9" stroke="#3d5166" stroke-width="5" stroke-linecap="round"/>
+<circle cx="80.0" cy="400.0" r="8" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.2"/>
+<circle cx="80.0" cy="263.9" r="8" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.2"/>
+<circle cx="220.4" cy="88.8" r="8" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.2"/>
+<circle cx="392.0" cy="263.9" r="8" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.2"/>
+<circle cx="466.1" cy="263.9" r="8" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.2"/>
+<circle cx="544.1" cy="263.9" r="8" fill="#ffffff" stroke="#1c2b3a" stroke-width="2.2"/>
+<line x1="80.0" y1="400.0" x2="134.0" y2="400.0" stroke="#d64545" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="134.0,400.0 125.0,395.8 125.0,404.2" fill="#d64545"/>
+<line x1="80.0" y1="400.0" x2="80.0" y2="350.0" stroke="#2b6cb0" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="80.0,350.0 75.8,359.0 84.2,359.0" fill="#2b6cb0"/>
+<circle cx="80.0" cy="400.0" r="6.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="80.0" cy="400.0" r="2.3" fill="#1f9d55" stroke="none" stroke-width="0"/>
+<text x="138.0" y="405.0" font-size="14" fill="#d64545" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">基座 +X</text>
+<text x="88.0" y="344.0" font-size="14" fill="#2b6cb0" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">基座 +Z</text>
+<line x1="544.1" y1="263.9" x2="622.1" y2="263.9" stroke="#2b6cb0" stroke-width="3" stroke-linecap="round"/>
+<polygon points="622.1,263.9 613.1,259.7 613.1,268.1" fill="#2b6cb0"/>
+<line x1="544.1" y1="263.9" x2="544.1" y2="315.9" stroke="#d64545" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="544.1,315.9 548.3,306.9 539.9,306.9" fill="#d64545"/>
+<circle cx="544.1" cy="263.9" r="6.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
+<circle cx="544.1" cy="263.9" r="2.3" fill="#1f9d55" stroke="none" stroke-width="0"/>
+<text x="572.1" y="249.9" font-size="16" fill="#2b6cb0" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">工具 +Z</text>
+<text x="552.1" y="333.9" font-size="14" fill="#d64545" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">工具 +X</text>
+<text x="72.0" y="428.0" font-size="15" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">基座</text>
+<text x="72.0" y="291.9" font-size="15" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">肩</text>
+<text x="220.4" y="72.8" font-size="15" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">肘</text>
+<text x="392.0" y="291.9" font-size="15" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">腕</text>
+<text x="466.1" y="247.9" font-size="15" fill="#1c2b3a" text-anchor="middle" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">法兰</text>
+<text x="544.1" y="291.9" font-size="15" fill="#1c2b3a" text-anchor="middle" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">TCP</text>
+<text x="200.0" y="470.0" font-size="16" fill="#1c2b3a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">TCP (595, 0, 174.5) mm    工具 +Z = 基座 +X，所以这一侧看起来水平向右</text>
+</svg>
