@@ -16,6 +16,7 @@ from replay_wholebody_ik_realtime import body_into_action
 
 DT = 0.005
 LOOKAHEAD = 8
+VELOCITY_EPS = 1e-10  # Roundoff when intersecting reachable knot velocities.
 BODY_STEP = np.array([3.0, 1.5, 1.5])  # mm, deg, deg
 FINE = (-0.5, 0.5, -1, 1, -2, 2, -3, 3, -5, 5)
 COARSE = (-10, 10, -20, 20, -45, 45, -90, 90, -135, 135, 180)
@@ -206,33 +207,85 @@ class Planner:
         return cmd, pos, rot
 
 
-def retime(points, ticks, initial_velocity, vel, acc):
-    """C1 monotone Hermite segments. Check analytic extrema, not just keyframes."""
+def _reachable(delta, ticks, boundary, vel, acc):
+    """Project a feasible velocity interval across a cubic, in either direction.
+
+    The quadratic velocity has Bezier controls x, 3s-x-y, y, where x and y
+    are endpoint velocities and s is the secant. Splitting it at 1/2 gives
+    inner controls (3s-y)/2 and (3s-x)/2 and their mean. Bounding these and
+    x,y to the signed speed range ensures monotone travel over the entire tick span.
+    """
+    duration = ticks * DT
+    s = delta / duration
+    h = acc * duration / 2
+    signed_limit = np.sign(s) * vel
+    low, high = np.minimum(0, signed_limit), np.maximum(0, signed_limit)
+    low, high = np.maximum(low, 3 * s - 2 * high), np.minimum(high, 3 * s - 2 * low)
+    xmin = np.maximum(low, boundary[0])
+    xmax = np.minimum(high, boundary[1])
+    # Acceleration is linear: |3s-2x-y| and |3s-x-2y| must both be <= h.
+    # Eliminate x in [xmin,xmax]. The inequalities are symmetric in x,y.
+    ymin = np.maximum(np.maximum(low, s - h), np.maximum((3 * s - h - xmax) / 2, 3 * s - h - 2 * xmax))
+    ymax = np.minimum(np.minimum(high, s + h), np.minimum((3 * s + h - xmin) / 2, 3 * s + h - 2 * xmin))
+    return np.where(xmin > xmax + VELOCITY_EPS, np.inf, ymin), ymax
+
+
+def retime(points, ticks, initial_velocity, vel, acc, previous_ticks):
+    """Shorten a rolling window on ONE clock and commit only its first segment.
+
+    Reuse the uncommitted, feasible suffix. Each newly appended segment can
+    always start and end at rest (peak speed 1.5|s|, acceleration 6|s|/T).
+    """
     delta = np.diff(points, axis=0)
-    ticks = np.maximum(ticks, np.ceil(np.max(abs(delta) / vel, axis=1) / DT)).astype(int)
-    for _ in range(12):
-        t = ticks[:, None] * DT
-        s = delta / t
-        v = np.zeros_like(points)
-        v[0] = initial_velocity
-        # Bound tangents by 1.5 times each adjacent secant for monotonicity.
-        a, b = s[:-1], s[1:]
-        v[1:-1] = np.where(
-            a * b > 0, np.sign(a) * np.minimum((abs(a) + abs(b)) / 2, 1.5 * np.minimum(abs(a), abs(b))), 0
-        )
-        if np.any(abs(v[0]) > 1.5 * abs(s[0]) + 1e-10) or np.any(v[0] * s[0] < -1e-12):
-            return None
-        # v(u) = v0 + B*u + C*u²; acceleration is linear in u.
-        linear = 6 * s - 4 * v[:-1] - 2 * v[1:]
-        quadratic = 3 * (v[:-1] + v[1:] - 2 * s)
-        u = np.clip(np.divide(-linear, 2 * quadratic, out=np.zeros_like(linear), where=quadratic != 0), 0, 1)
-        peak_v = np.maximum(np.maximum(abs(v[:-1]), abs(v[1:])), abs(v[:-1] + u * (linear + u * quadratic)))
-        peak_a = np.maximum(abs(linear), abs(linear + 2 * quadratic)) / t
-        scale = np.max(np.maximum(peak_v / vel, np.sqrt(peak_a / acc)), axis=1)
-        if scale.max() <= 1 + 1e-9:
-            return ticks, v
-        ticks = np.maximum(ticks, np.ceil(ticks * scale).astype(int))
-    return None
+    travel = np.max(abs(delta) / vel, axis=1)
+    minimum = np.maximum(ticks, np.ceil(travel / DT).astype(int))
+    rest_time = np.maximum(1.5 * travel, np.sqrt(6 * np.max(abs(delta) / acc, axis=1)))
+    durations = np.maximum(minimum, np.ceil(rest_time / DT).astype(int))
+    durations[: len(previous_ticks)] = previous_ticks
+
+    # Prefix reachability for the current (unshortened) durations.
+    prefix = [(initial_velocity, initial_velocity)]
+    for j in range(len(delta) - 1):
+        prefix.append(_reachable(delta[j], durations[j], prefix[-1], vel, acc))
+
+    # From a stoppable window end, shorten each segment only if every channel
+    # can still join the prefix. Test all integer tick counts in parallel.
+    zero = np.zeros_like(initial_velocity)
+    suffix = (zero, zero)
+    for j in reversed(range(len(delta))):
+        candidates = np.arange(minimum[j], durations[j] + 1)
+        lo, hi = _reachable(delta[j], candidates[:, None], suffix, vel, acc)
+        feasible = np.all(np.maximum(lo, prefix[j][0]) <= np.minimum(hi, prefix[j][1]) + VELOCITY_EPS, axis=1)
+        if not feasible.any():
+            raise RuntimeError(f"no synchronized timing for window segment {j}")
+        index = int(feasible.argmax())
+        durations[j] = candidates[index]
+        if j:
+            suffix = lo[index], hi[index]
+
+    # The knot must be reachable from the committed velocity AND still allow
+    # the remaining segments to stop. Prefer smooth through-motion on each axis.
+    lo, hi = _reachable(delta[0], durations[0], prefix[0], vel, acc)
+    lo, hi = np.maximum(lo, suffix[0]), np.minimum(hi, suffix[1])
+    if np.any(lo > hi + VELOCITY_EPS):
+        raise RuntimeError("inconsistent boundary velocity")
+    s = delta[0] / (durations[0] * DT)
+    following = delta[1] / (durations[1] * DT) if len(delta) > 1 else zero
+    preferred = np.divide(2 * s * following, s + following, out=zero.copy(), where=s * following > 0)
+    return durations, np.clip(preferred, lo, hi)
+
+
+def verify_motion(delta, ticks, v0, v1, vel, acc):
+    """Independently verify continuous extrema before committing a segment."""
+    duration = ticks * DT
+    s = delta / duration
+    linear = 6 * s - 4 * v0 - 2 * v1
+    quadratic = 3 * (v0 + v1 - 2 * s)
+    u = np.clip(np.divide(-linear, 2 * quadratic, out=np.zeros_like(linear), where=quadratic != 0), 0, 1)
+    peak_v = np.maximum(np.maximum(abs(v0), abs(v1)), abs(v0 + u * (linear + u * quadratic)))
+    peak_a = np.maximum(abs(linear), abs(linear + 2 * quadratic)) / duration
+    if not (np.all(peak_v <= vel + 1e-8) and np.all(peak_a <= acc + 1e-8)):
+        raise RuntimeError("continuous velocity or acceleration bound violated")
 
 
 def interpolate(start, end, v0, v1, ticks):
@@ -251,7 +304,7 @@ def segments(args, initial, actions, deadlines):
     planned_ticks = np.diff(np.rint(deadlines / DT).astype(int), prepend=-1)
     points, info = [initial], []
     velocity = np.zeros(21)
-    previous = None
+    previous_ticks = np.empty(0, dtype=int)
     for i in range(len(actions)):
         while len(info) < LOOKAHEAD and i + len(info) < len(actions):
             j = i + len(info)
@@ -263,24 +316,16 @@ def segments(args, initial, actions, deadlines):
             points.append(cmd)
             info.append(((time.perf_counter() - t0) * 1000, pos, rot))
         ticks = np.maximum(1, planned_ticks[i : i + len(info)])
-        plan = retime(np.stack(points), ticks, velocity, vel, acc)
-        if plan is None:
-            # Previous suffix is feasible and ends at rest. Do not invalidate an
-            # already committed boundary velocity when adding a new waypoint.
-            if previous is None or not len(previous[0]):
-                raise RuntimeError(f"no feasible timing at frame {i}")
-            old_ticks, old_v = previous
-            if len(old_ticks) < len(info):
-                extra = retime(np.stack(points[-2:]), ticks[-1:], old_v[-1], vel, acc)
-                if extra is None:
-                    raise RuntimeError(f"cannot extend trajectory at frame {i}")
-                plan = np.r_[old_ticks, extra[0]], np.vstack((old_v, extra[1][1:]))
-            else:
-                plan = previous
-        durations, v = plan
-        path = interpolate(points[0], points[1], v[0], v[1], durations[0])
-        planner.check_path(path, start=(i == 0))
+        try:
+            durations, v_next = retime(np.stack(points), ticks, velocity, vel, acc, previous_ticks)
+            verify_motion(points[1] - points[0], durations[0], velocity, v_next, vel, acc)
+            path = interpolate(points[0], points[1], velocity, v_next, durations[0])
+            if not np.array_equal(path[-1], points[1]):
+                raise RuntimeError("interpolation missed the shared target")
+            planner.check_path(path, start=(i == 0))
+        except (ValueError, RuntimeError) as exc:
+            raise RuntimeError(f"trajectory frame {i}: {exc}") from exc
         yield i, path, info.pop(0)
-        previous = durations[1:], v[1:]
-        velocity = v[1]
+        previous_ticks = durations[1:]
+        velocity = v_next
         points.pop(0)

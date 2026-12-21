@@ -29,6 +29,7 @@ JOINT_NAMES = [f"Joint{i}_{side}" for side in "LR" for i in range(1, 8)] + [
     "Head_J2_Joint",
 ]
 GRIP = [7, 15]
+PASSTHROUGH = [*GRIP, 19, 20]  # Both grippers and head belong to the same source frame as IK.
 
 
 def parse_args():
@@ -249,6 +250,9 @@ def replay(args, actions, deadlines, node, log):
             idx, path, metrics = pending.popleft() if pending else receive(0 if timed else 5)
             if idx != i:
                 raise RuntimeError("out-of-order plan")
+            # Validate the entire segment's synchronization point before its first tick.
+            if not len(path) or not np.array_equal(path[-1][PASSTHROUGH], actions[i, PASSTHROUGH]):
+                raise RuntimeError(f"head or gripper out of sync at frame {i}")
             for cmd in path:
                 check_worker()
                 v = (cmd - last) / DT
@@ -306,7 +310,7 @@ def main():
     args = parse_args()
     actions, deadlines = load_episode(args)
     log = {k: [] for k in ("sent", "t", "feedback", "feedback_stamp_ns", "end_index", "metrics", "keyframes")}
-    log.update(execute=args.execute, source=actions, deadlines=deadlines, completed=False)
+    log.update(execute=args.execute, source=actions, deadlines=deadlines, tick_s=DT, completed=False)
     node = None
     if args.execute:
         import rclpy  # noqa: PLC0415

@@ -47,4 +47,4 @@ python scripts/tcp_ik/replay_wholebody_ik_v6.py \
     --dry-run --speed 0.5
 ```
 
-真机执行需要 `--execute` 和新的 `--log`。先按方案六文档做离线验证和 Orin 空跑。
+真机执行需要 `--execute` 和新的 `--log`。先按方案六文档做离线验证和 Orin 空跑。当前方案六仍让双臂、躯干、头和夹爪共用同一条时间轴，只缩短每段拍数，不放宽速度和加速度上限。

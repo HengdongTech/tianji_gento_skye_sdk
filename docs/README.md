@@ -29,6 +29,6 @@
 - `replay_tcp_ik_realtime.py`：方案五用到的双臂肘平面跟踪
 - `replay_interp_200hz.py`：把关键帧插值到 200 Hz 下发
 - `replay_collected_hdf5.py`：读取 HDF5，并发布关节、躯干、头和夹爪指令
-- `wholebody_ik_v6.py`：方案六肘平面跟踪、躯干候选和轨迹重定时
+- `wholebody_ik_v6.py`：方案六肘平面跟踪、躯干候选，以及共用时间轴上的双向速度规划
 - `replay_wholebody_ik_v6.py`：方案六回放入口，默认空跑
 - `test_wholebody_ik_v6.py`：方案六离线单元测试
