@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="380" viewBox="0 0 1120 380" role="img" aria-labelledby="title desc">
+  <title id="title">由腕部相对旋转矩阵 D 读出三个关节角</title>
+  <desc id="desc">下标从零开始。第一列前两个元素决定 α，它们的模与第三个元素共同决定 β。第三行后两个元素决定 γ。关节 J6 等于负 β。</desc>
+  <rect width="1120" height="380" rx="12" fill="#f4f7fb"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#172c43">
+    <g font-size="25" font-weight="700">
+      <text x="32" y="45">腕部相对旋转 D</text>
+      <text x="548" y="45">ZYX 分解</text>
+      <text x="901" y="45">CCS 关节角</text>
+    </g>
+    <g font-size="18" fill="#4c6178">
+      <text x="32" y="77">行、列下标从 0 开始</text>
+      <text x="548" y="77">h = hypot(D[0,0], D[1,0])</text>
+      <text x="901" y="77">J6 与 β 符号相反</text>
+    </g>
+    <g stroke="#c9d6e5" fill="none">
+      <path d="M515 26V351 M864 26V351 M546 176H1090 M546 268H1090"/>
+    </g>
+    <g text-anchor="middle" font-size="17" fill="#4c6178">
+      <text x="130" y="117">0</text><text x="266" y="117">1</text><text x="408" y="117">2</text>
+      <text x="33" y="166">0</text><text x="33" y="235">1</text><text x="33" y="304">2</text>
+    </g>
+    <rect x="69" y="130" width="122" height="127" rx="7" fill="#dceafa"/>
+    <rect x="69" y="269" width="122" height="58" rx="7" fill="#ede2fa"/>
+    <rect x="200" y="269" width="269" height="58" rx="7" fill="#d7f1e8"/>
+    <path d="M73 126H58V331H73 M467 126H482V331H467" fill="none" stroke="#324861" stroke-width="2.7"/>
+    <g font-size="21" text-anchor="middle" font-family="DejaVu Sans Mono,monospace">
+      <g fill="#19548d" font-weight="700"><text x="130" y="167">0.658394</text><text x="130" y="236">0</text></g>
+      <text x="266" y="167">0</text><text x="408" y="167">−0.752674</text>
+      <text x="266" y="236">1</text><text x="408" y="236">0</text>
+      <text x="130" y="305" fill="#68389c" font-weight="700">0.752674</text>
+      <g fill="#136447" font-weight="700"><text x="266" y="305">0</text><text x="408" y="305">0.658394</text></g>
+    </g>
+    <g font-size="21">
+      <g fill="#19548d">
+        <text x="548" y="121">α = atan2(D[1,0], D[0,0])</text>
+        <text x="588" y="151">= 0°</text>
+        <text x="901" y="139" font-weight="700">J5 = 0°</text>
+      </g>
+      <g fill="#68389c">
+        <text x="548" y="213">β = atan2(−D[2,0], h)</text>
+        <text x="588" y="243">≈ −48.823°</text>
+        <text x="901" y="231" font-weight="700">J6 ≈ +48.823°</text>
+      </g>
+      <g fill="#136447">
+        <text x="548" y="305">γ = atan2(D[2,1], D[2,2])</text>
+        <text x="588" y="335">= 0°</text>
+        <text x="901" y="323" font-weight="700">J7 = 0°</text>
+      </g>
+    </g>
+  </g>
+</svg>

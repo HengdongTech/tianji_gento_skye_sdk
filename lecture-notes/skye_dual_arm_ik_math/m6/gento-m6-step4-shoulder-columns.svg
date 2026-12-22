@@ -21,7 +21,7 @@
       <path d="M190 237L150 266H133" stroke="#247448" stroke-width="1.5"/>
     </g>
     <circle cx="202" cy="227" r="8" fill="#fff" stroke="#247448" stroke-width="2"/>
-    <circle cx="202" cy="227" r="3" fill="#247448"/>
+    <path d="M-3.3 -3.3L3.3 3.3M-3.3 3.3L3.3 -3.3" transform="translate(202 227)" stroke="#247448" stroke-width="1.7" stroke-linecap="round"/>
     <g font-size="19">
       <text x="183" y="94" text-anchor="end" fill="#205691">基座 +Z</text>
       <text x="303" y="105" fill="#205691" font-weight="700">局部 +Z</text>
@@ -29,7 +29,7 @@
       <text x="247" y="179" fill="#744494">β = 35.091°</text>
       <text x="320" y="315" fill="#b63a3a" font-weight="700">局部 +X</text>
       <text x="57" y="270" fill="#247448" font-weight="700">局部 +Y</text>
-      <text x="50" y="295" fill="#526477">朝向读者</text>
+      <text x="50" y="295" fill="#526477">指入纸面</text>
       <text x="202" y="366" text-anchor="middle" fill="#526477">基座 +Z 向上，上臂朝右倾</text>
     </g>
     <text x="503" y="91" font-size="23" font-weight="700">一列 = 一根局部轴在基座里的方向</text>

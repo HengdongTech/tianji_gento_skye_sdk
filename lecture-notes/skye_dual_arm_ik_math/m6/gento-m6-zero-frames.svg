@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760" role="img">
 <title>GentoSkye M6 零位坐标系，侧视</title>
 <rect width="1080" height="760" fill="#f4f7fb"/>
-<text x="36.0" y="40.0" font-size="18" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">关节角全为 0，从基座 +Y 侧看</text>
+<text x="36.0" y="40.0" font-size="18" fill="#5c6b7a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">关节角全为 0，从基座 −Y 侧看</text>
 <line x1="620.0" y1="36.0" x2="648.0" y2="36.0" stroke="#d64545" stroke-width="2.2" stroke-linecap="round"/>
 <polygon points="648.0,36.0 640.0,31.8 640.0,40.2" fill="#d64545"/>
 <text x="654.0" y="41.0" font-size="14" fill="#d64545" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">+X</text>
@@ -9,8 +9,8 @@
 <polygon points="698.0,10.0 693.8,18.0 702.2,18.0" fill="#2b6cb0"/>
 <text x="708.0" y="28.0" font-size="14" fill="#2b6cb0" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">+Z</text>
 <circle cx="770.0" cy="32.0" r="6.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
-<circle cx="770.0" cy="32.0" r="2.3" fill="#1f9d55" stroke="none" stroke-width="0"/>
-<text x="784.0" y="37.0" font-size="14" fill="#1f9d55" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">+Y 朝向读者</text>
+<path d="M-3.3 -3.3L3.3 3.3M-3.3 3.3L3.3 -3.3" transform="translate(770.0 32.0)" stroke="#1f9d55" stroke-width="1.7" stroke-linecap="round"/>
+<text x="784.0" y="37.0" font-size="14" fill="#1f9d55" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">+Y 指入纸面</text>
 <line x1="300.0" y1="690.0" x2="300.0" y2="602.8" stroke="#3d5166" stroke-width="16" stroke-linecap="round"/>
 <line x1="300.0" y1="602.8" x2="309.0" y2="459.2" stroke="#3d5166" stroke-width="16" stroke-linecap="round"/>
 <line x1="309.0" y1="459.2" x2="300.0" y2="302.2" stroke="#3d5166" stroke-width="16" stroke-linecap="round"/>
@@ -28,7 +28,7 @@
 <line x1="222.0" y1="690.0" x2="222.0" y2="648.0" stroke="#2b6cb0" stroke-width="2.5" stroke-linecap="round"/>
 <polygon points="222.0,648.0 217.8,657.0 226.2,657.0" fill="#2b6cb0"/>
 <circle cx="222.0" cy="690.0" r="6.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
-<circle cx="222.0" cy="690.0" r="2.3" fill="#1f9d55" stroke="none" stroke-width="0"/>
+<path d="M-3.3 -3.3L3.3 3.3M-3.3 3.3L3.3 -3.3" transform="translate(222.0 690.0)" stroke="#1f9d55" stroke-width="1.7" stroke-linecap="round"/>
 <text x="272.0" y="695.0" font-size="13" fill="#d64545" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">X</text>
 <text x="228.0" y="644.0" font-size="13" fill="#2b6cb0" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Z</text>
 <line x1="222.0" y1="602.8" x2="268.0" y2="602.8" stroke="#d64545" stroke-width="2.5" stroke-linecap="round"/>
@@ -36,7 +36,7 @@
 <line x1="222.0" y1="602.8" x2="222.0" y2="560.8" stroke="#2b6cb0" stroke-width="2.5" stroke-linecap="round"/>
 <polygon points="222.0,560.8 217.8,569.8 226.2,569.8" fill="#2b6cb0"/>
 <circle cx="222.0" cy="602.8" r="6.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
-<circle cx="222.0" cy="602.8" r="2.3" fill="#1f9d55" stroke="none" stroke-width="0"/>
+<path d="M-3.3 -3.3L3.3 3.3M-3.3 3.3L3.3 -3.3" transform="translate(222.0 602.8)" stroke="#1f9d55" stroke-width="1.7" stroke-linecap="round"/>
 <text x="272.0" y="607.8" font-size="13" fill="#d64545" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">X</text>
 <text x="228.0" y="556.8" font-size="13" fill="#2b6cb0" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Z</text>
 <line x1="323.0" y1="459.2" x2="367.0" y2="459.2" stroke="#d64545" stroke-width="2.5" stroke-linecap="round"/>
@@ -44,8 +44,7 @@
 <line x1="323.0" y1="459.2" x2="323.0" y2="419.2" stroke="#1f9d55" stroke-width="2.5" stroke-linecap="round"/>
 <polygon points="323.0,419.2 318.8,428.2 327.2,428.2" fill="#1f9d55"/>
 <circle cx="323.0" cy="459.2" r="6.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
-<line x1="319.6" y1="455.9" x2="326.4" y2="462.6" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="round"/>
-<line x1="319.6" y1="462.6" x2="326.4" y2="455.9" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="323.0" cy="459.2" r="2.3" fill="#1f9d55"/>
 <text x="371.0" y="464.2" font-size="13" fill="#d64545" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">X</text>
 <text x="331.0" y="415.2" font-size="13" fill="#1f9d55" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Y</text>
 <line x1="222.0" y1="302.2" x2="268.0" y2="302.2" stroke="#d64545" stroke-width="2.5" stroke-linecap="round"/>
@@ -53,7 +52,7 @@
 <line x1="222.0" y1="302.2" x2="222.0" y2="260.2" stroke="#2b6cb0" stroke-width="2.5" stroke-linecap="round"/>
 <polygon points="222.0,260.2 217.8,269.2 226.2,269.2" fill="#2b6cb0"/>
 <circle cx="222.0" cy="302.2" r="6.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
-<circle cx="222.0" cy="302.2" r="2.3" fill="#1f9d55" stroke="none" stroke-width="0"/>
+<path d="M-3.3 -3.3L3.3 3.3M-3.3 3.3L3.3 -3.3" transform="translate(222.0 302.2)" stroke="#1f9d55" stroke-width="1.7" stroke-linecap="round"/>
 <text x="272.0" y="307.2" font-size="13" fill="#d64545" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">X</text>
 <text x="228.0" y="256.2" font-size="13" fill="#2b6cb0" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Z</text>
 <line x1="328.0" y1="204.8" x2="374.0" y2="204.8" stroke="#d64545" stroke-width="2.5" stroke-linecap="round"/>
@@ -61,7 +60,7 @@
 <line x1="328.0" y1="204.8" x2="328.0" y2="162.8" stroke="#2b6cb0" stroke-width="2.5" stroke-linecap="round"/>
 <polygon points="328.0,162.8 323.8,171.8 332.2,171.8" fill="#2b6cb0"/>
 <circle cx="328.0" cy="204.8" r="6.5" fill="#ffffff" stroke="#1f9d55" stroke-width="2"/>
-<circle cx="328.0" cy="204.8" r="2.3" fill="#1f9d55" stroke="none" stroke-width="0"/>
+<path d="M-3.3 -3.3L3.3 3.3M-3.3 3.3L3.3 -3.3" transform="translate(328.0 204.8)" stroke="#1f9d55" stroke-width="1.7" stroke-linecap="round"/>
 <text x="378.0" y="209.8" font-size="13" fill="#d64545" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">X</text>
 <text x="334.0" y="158.8" font-size="13" fill="#2b6cb0" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Z</text>
 <text x="378.0" y="168.8" font-size="14" fill="#2b6cb0" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">工具 +Z</text>
@@ -105,7 +104,7 @@
 <rect x="700.0" y="90.0" width="340.0" height="180.0" rx="10" fill="#ffffff" stroke="#d5e0ea" stroke-width="1.4"/>
 <text x="724.0" y="124.0" font-size="18" fill="#1c2b3a" text-anchor="start" font-weight="500" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">零位时三根轴</text>
 <text x="724.0" y="160.0" font-size="15" fill="#1c2b3a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">基座、肩 J1、腕 J5、法兰、TCP</text>
-<text x="724.0" y="186.0" font-size="15" fill="#1c2b3a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">X 向右，Y 朝向读者，Z 朝上</text>
+<text x="724.0" y="186.0" font-size="15" fill="#1c2b3a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">X 向右，Y 指入纸面，Z 朝上</text>
 <text x="724.0" y="224.0" font-size="15" fill="#1c2b3a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">肘 J4 不同：Y 沿手臂向上，</text>
-<text x="724.0" y="250.0" font-size="15" fill="#1c2b3a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Z 背离读者</text>
+<text x="724.0" y="250.0" font-size="15" fill="#1c2b3a" text-anchor="start" font-weight="400" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">Z 朝向读者</text>
 </svg>
