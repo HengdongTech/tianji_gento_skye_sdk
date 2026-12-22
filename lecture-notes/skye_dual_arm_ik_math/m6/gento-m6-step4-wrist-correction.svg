@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title detail">
-  <title id="title">第 4.4 节：从前臂朝向转到目标法兰朝向</title>
+  <title id="title">第 8.5 节：从前臂朝向转到目标法兰朝向</title>
   <desc id="detail">本例前臂 Z 轴向右下，已经从竖直转了 138.823 度。目标法兰 Z 轴水平向右，腕需要反向补 48.823 度。数学上的 Y 转角为负，SDK 的 J6 为正。</desc>
   <defs>
     <marker id="tip-z" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
@@ -32,8 +32,8 @@
     <g transform="translate(572 106)">
       <text font-weight="700" font-size="24">目标朝向要换到前臂坐标系里</text>
       <text y="46">N：前臂朝向　F：目标法兰朝向</text>
-      <text y="81">R：腕部要补的相对旋转</text>
-      <text y="131" font-weight="700" fill="#205691">N @ R = F　⇒　R = Nᵀ @ F</text>
+      <text y="81">D：腕部要补的相对旋转</text>
+      <text y="131" font-weight="700" fill="#205691">N @ D = F　⇒　D = Nᵀ @ F</text>
       <path d="M0 157H385" stroke="#d0dbe5" stroke-width="2"/>
       <text y="193">本例恰好绕同一根 Y 轴：</text>
       <text y="231">90° − 138.823° = −48.823°</text>
