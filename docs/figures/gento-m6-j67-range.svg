@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="730" viewBox="0 0 1160 730" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>M6 腕部联合限位及 J6 为 50° 时的局部放大</title><rect width="1160" height="730" fill="#f8fafc"/>
+<text x="38" y="48" fill="#17344f" font-size="30" font-weight="700" text-anchor="start">M6 腕部联合限位   |   J6 弯折后，J7 还能转多少？</text>
+<text x="38" y="89" fill="#526c83" font-size="21" font-weight="400" text-anchor="start">左图每个点代表一对关节角。右图放大 J6 为 50° 时，J7 正方向的两条边界。</text>
+<rect x="90" y="148" width="540" height="468" fill="#ffded5"/>
+<path d="M90.0 254.59999999999997L270.0 148.0L450.0 148.0L630.0 254.59999999999997L630.0 509.40000000000003L450.0 616.0L270.0 616.0L90.0 509.40000000000003Z" fill="#c5defa" stroke="#235aa3" stroke-width="3" stroke-dasharray="none"/>
+<path d="M105.75 249.17249999999999L270.0 151.9L450.0 151.9L614.25 249.17249999999999L614.25 514.8275L450.0 612.1L270.0 612.1L105.75 514.8275Z" fill="#d7f4ec" stroke="#087265" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M90.0 148V616" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="90.0" y="644" fill="#526c83" font-size="18" font-weight="400" text-anchor="middle">-60</text>
+<path d="M180.0 148V616" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="180.0" y="644" fill="#526c83" font-size="18" font-weight="400" text-anchor="middle">-40</text>
+<path d="M270.0 148V616" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="270.0" y="644" fill="#526c83" font-size="18" font-weight="400" text-anchor="middle">-20</text>
+<path d="M360.0 148V616" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="none"/>
+<text x="360.0" y="644" fill="#526c83" font-size="18" font-weight="400" text-anchor="middle">0</text>
+<path d="M450.0 148V616" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="450.0" y="644" fill="#526c83" font-size="18" font-weight="400" text-anchor="middle">20</text>
+<path d="M540.0 148V616" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="540.0" y="644" fill="#526c83" font-size="18" font-weight="400" text-anchor="middle">40</text>
+<path d="M630.0 148V616" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="630.0" y="644" fill="#526c83" font-size="18" font-weight="400" text-anchor="middle">60</text>
+<path d="M90 616.0H630" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="75" y="622.0" fill="#526c83" font-size="18" font-weight="400" text-anchor="end">-90</text>
+<path d="M90 538.0H630" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="75" y="544.0" fill="#526c83" font-size="18" font-weight="400" text-anchor="end">-60</text>
+<path d="M90 460.0H630" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="75" y="466.0" fill="#526c83" font-size="18" font-weight="400" text-anchor="end">-30</text>
+<path d="M90 382.0H630" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="none"/>
+<text x="75" y="388.0" fill="#526c83" font-size="18" font-weight="400" text-anchor="end">0</text>
+<path d="M90 304.0H630" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="75" y="310.0" fill="#526c83" font-size="18" font-weight="400" text-anchor="end">30</text>
+<path d="M90 226.0H630" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="75" y="232.0" fill="#526c83" font-size="18" font-weight="400" text-anchor="end">60</text>
+<path d="M90 148.0H630" fill="none" stroke="#72899d" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="75" y="154.0" fill="#526c83" font-size="18" font-weight="400" text-anchor="end">90</text>
+<path d="M90 148H630V616H90Z" fill="none" stroke="#17344f" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="90" y="132" fill="#17344f" font-size="20" font-weight="400" text-anchor="middle">J7 (°)</text>
+<text x="360" y="676" fill="#17344f" font-size="20" font-weight="400" text-anchor="middle">J6 (°)</text>
+<text x="360" y="331" fill="#087265" font-size="23" font-weight="700" text-anchor="middle">两套腕部检查均通过</text>
+<text x="360" y="427" fill="#17344f" font-size="20" font-weight="400" text-anchor="middle">黑色竖虚线对应 J6 = 50°</text>
+<text x="130.5" y="593.4" fill="#b03925" font-size="18" font-weight="400" text-anchor="middle">禁区</text>
+<text x="130.5" y="182.6" fill="#b03925" font-size="18" font-weight="400" text-anchor="middle">禁区</text>
+<text x="589.5" y="593.4" fill="#b03925" font-size="18" font-weight="400" text-anchor="middle">禁区</text>
+<text x="589.5" y="182.6" fill="#b03925" font-size="18" font-weight="400" text-anchor="middle">禁区</text>
+<path d="M585 148V616" fill="none" stroke="#17344f" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M574 217H596V240H574Z" fill="none" stroke="#17344f" stroke-width="2" stroke-dasharray="none"/>
+<path d="M596 228H665V175H717" fill="none" stroke="#17344f" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="903" y="148" fill="#17344f" font-size="24" font-weight="700" text-anchor="middle">固定 J6 = 50°，只改变 J7</text>
+<rect x="720" y="190" width="400" height="127" fill="#ffded5"/>
+<rect x="720" y="317" width="400" height="126" fill="#c5defa"/>
+<rect x="720" y="443" width="400" height="127" fill="#d7f4ec"/>
+<path d="M720 317H1120" fill="none" stroke="#235aa3" stroke-width="3" stroke-dasharray="none"/>
+<text x="1106" y="306" fill="#235aa3" font-size="19" font-weight="700" text-anchor="end">59.25°  厂家上限</text>
+<path d="M720 443H1120" fill="none" stroke="#087265" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="1106" y="432" fill="#087265" font-size="19" font-weight="700" text-anchor="end">57.75°  方案五上限</text>
+<circle cx="748" cy="254" r="7" fill="#b03925"/>
+<text x="770" y="261" fill="#b03925" font-size="21" font-weight="700" text-anchor="start">60°   厂家 H4 已拒绝</text>
+<circle cx="748" cy="380" r="7" fill="#235aa3"/>
+<text x="770" y="387" fill="#235aa3" font-size="21" font-weight="700" text-anchor="start">58.5°   通过 H4，未通过 H5</text>
+<circle cx="748" cy="506" r="7" fill="#087265"/>
+<text x="770" y="513" fill="#087265" font-size="21" font-weight="700" text-anchor="start">57°   两套腕部检查均通过</text>
+<text x="920" y="615" fill="#17344f" font-size="19" font-weight="400" text-anchor="middle">蓝实线为厂家边界，绿虚线为方案五边界。</text>
+<text x="920" y="652" fill="#b03925" font-size="19" font-weight="400" text-anchor="middle">红色区内，两轴单独合格，组合超限。</text>
+<text x="580" y="712" fill="#526c83" font-size="18" font-weight="400" text-anchor="middle">仅展示腕部角度限制。点在允许区内，仍须通过其余 IK 检查。</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="640" viewBox="0 0 1160 640" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc"><title id="title">为什么条件更严格，却能找到解？</title><desc id="desc">固定躯干和单臂 TCP，横轴只画肘平面偏移的一小段。色带是假设的可行区间，圆点是实际尝试。</desc>
+<marker id="a163149" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#163149"/></marker>
+<marker id="a235f9a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#235f9a"/></marker>
+<marker id="a06786e" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#06786e"/></marker>
+<marker id="ab03c26" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#b03c26"/></marker>
+<marker id="a9c590d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#9c590d"/></marker>
+<marker id="a506a80" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#506a80"/></marker>
+<rect x="0" y="0" width="1160" height="640" rx="0" fill="#fafcfe" stroke="none" stroke-width="1.6"/>
+<text x="32" y="48" fill="#163149" text-anchor="start" font-size="31" font-weight="700">为什么条件更严格，却能找到解？</text>
+<text x="32" y="87" fill="#506a80" text-anchor="start" font-size="20" font-weight="400">固定躯干和单臂 TCP，横轴只画肘平面偏移的一小段。色带是假设的可行区间，圆点是实际尝试。</text>
+<rect x="23" y="128" width="1114" height="182" rx="14" fill="white" stroke="#d8e3ef" stroke-width="1.6"/>
+<text x="103" y="187" fill="#163149" text-anchor="middle" font-size="22" font-weight="700">默认 SDK</text>
+<text x="103" y="220" fill="#506a80" text-anchor="middle" font-size="18" font-weight="400">单个方向</text>
+<rect x="204" y="176" width="880" height="36" rx="6" fill="#e6ebf1" stroke="none" stroke-width="1.6"/>
+<rect x="248" y="176" width="330" height="36" rx="5" fill="#9dded1" stroke="none" stroke-width="1.6"/>
+<rect x="710" y="176" width="330" height="36" rx="5" fill="#9dded1" stroke="none" stroke-width="1.6"/>
+<path d="M204 212v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="204" y="245" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">-20°</text>
+<path d="M314 212v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="314" y="245" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">-15°</text>
+<path d="M424 212v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="424" y="245" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">-10°</text>
+<path d="M534 212v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="534" y="245" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">-5°</text>
+<path d="M644 212v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="644" y="245" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">0°</text>
+<path d="M754 212v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="754" y="245" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">+5°</text>
+<path d="M864 212v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="864" y="245" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">+10°</text>
+<path d="M974 212v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="974" y="245" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">+15°</text>
+<path d="M1084 212v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="1084" y="245" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">+20°</text>
+<circle cx="644" cy="194" r="12" fill="#b03c26" stroke="white" stroke-width="3"/>
+<path d="M640 190l8 8m0 -8l-8 8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<text x="644" y="162" fill="#b03c26" text-anchor="middle" font-size="19" font-weight="600">未命中</text>
+<text x="644" y="288" fill="#163149" text-anchor="middle" font-size="20" font-weight="500">有合法方向，但这次只试了 0°，没有找到可用的关节角。</text>
+<rect x="23" y="327" width="1114" height="182" rx="14" fill="white" stroke="#d8e3ef" stroke-width="1.6"/>
+<text x="103" y="386" fill="#163149" text-anchor="middle" font-size="22" font-weight="700">方案五</text>
+<text x="103" y="419" fill="#506a80" text-anchor="middle" font-size="18" font-weight="400">前五次尝试</text>
+<rect x="204" y="375" width="880" height="36" rx="6" fill="#e6ebf1" stroke="none" stroke-width="1.6"/>
+<rect x="292" y="375" width="176" height="36" rx="5" fill="#9dded1" stroke="none" stroke-width="1.6"/>
+<rect x="820" y="375" width="176" height="36" rx="5" fill="#9dded1" stroke="none" stroke-width="1.6"/>
+<path d="M204 411v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="204" y="444" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">-20°</text>
+<path d="M314 411v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="314" y="444" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">-15°</text>
+<path d="M424 411v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="424" y="444" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">-10°</text>
+<path d="M534 411v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="534" y="444" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">-5°</text>
+<path d="M644 411v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="644" y="444" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">0°</text>
+<path d="M754 411v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="754" y="444" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">+5°</text>
+<path d="M864 411v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="864" y="444" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">+10°</text>
+<path d="M974 411v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="974" y="444" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">+15°</text>
+<path d="M1084 411v7" fill="none" stroke="#506a80" stroke-width="3" stroke-linejoin="round"/>
+<text x="1084" y="444" fill="#506a80" text-anchor="middle" font-size="17" font-weight="400">+20°</text>
+<circle cx="644" cy="393" r="12" fill="#b03c26" stroke="white" stroke-width="3"/>
+<path d="M640 389l8 8m0 -8l-8 8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="424" cy="393" r="12" fill="#06786e" stroke="white" stroke-width="3"/>
+<path d="M419 393l4 4l7 -8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<text x="424" y="362" fill="#06786e" text-anchor="middle" font-size="19" font-weight="700">C</text>
+<circle cx="534" cy="393" r="12" fill="#b03c26" stroke="white" stroke-width="3"/>
+<path d="M530 389l8 8m0 -8l-8 8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<text x="534" y="362" fill="#b03c26" text-anchor="middle" font-size="19" font-weight="700">A</text>
+<circle cx="644" cy="393" r="12" fill="#b03c26" stroke="white" stroke-width="3"/>
+<path d="M640 389l8 8m0 -8l-8 8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<text x="644" y="362" fill="#b03c26" text-anchor="middle" font-size="19" font-weight="700">拒绝</text>
+<circle cx="754" cy="393" r="12" fill="#b03c26" stroke="white" stroke-width="3"/>
+<path d="M750 389l8 8m0 -8l-8 8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<text x="754" y="362" fill="#b03c26" text-anchor="middle" font-size="19" font-weight="700">B</text>
+<circle cx="864" cy="393" r="12" fill="#06786e" stroke="white" stroke-width="3"/>
+<path d="M859 393l4 4l7 -8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<text x="864" y="362" fill="#06786e" text-anchor="middle" font-size="19" font-weight="700">D</text>
+<text x="644" y="487" fill="#163149" text-anchor="middle" font-size="20" font-weight="500">可行区间缩小了，但在 −10° 和 +10° 找到了两组合法候选 C、D。</text>
+<rect x="52" y="539" width="49" height="19" rx="5" fill="#9dded1" stroke="none" stroke-width="1.6"/>
+<text x="115" y="556" fill="#163149" text-anchor="start" font-size="19" font-weight="500">满足硬约束的方向</text>
+<circle cx="402" cy="548" r="12" fill="#06786e" stroke="white" stroke-width="3"/>
+<path d="M397 548l4 4l7 -8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<text x="424" y="556" fill="#163149" text-anchor="start" font-size="19" font-weight="500">通过检查</text>
+<circle cx="622" cy="548" r="12" fill="#b03c26" stroke="white" stroke-width="3"/>
+<path d="M618 544l8 8m0 -8l-8 8" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<text x="644" y="556" fill="#163149" text-anchor="start" font-size="19" font-weight="500">未通过检查</text>
+<rect x="855" y="539" width="49" height="19" rx="5" fill="#e6ebf1" stroke="none" stroke-width="1.6"/>
+<text x="920" y="556" fill="#163149" text-anchor="start" font-size="19" font-weight="500">不可行方向</text>
+<text x="580" y="609" fill="#506a80" text-anchor="middle" font-size="18" font-weight="400">示意图假设两种方法的起始方向重合。实际运行时，厂家默认方向和方案五的 0° 偏移可能不同。</text>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="798" viewBox="0 0 1350 798" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc"><title id="title">左肩的虚拟力怎样影响躯干</title><desc id="desc">直立时，左肩受向前10、向上6的虚拟力。升降取竖直力6，俯仰取绕世界Y轴力矩4.335，转腰取绕局部Z轴力矩负2.305。</desc>
+<rect x="0" y="0" width="1350" height="798" rx="0" fill="#f3f7fb" stroke="none"/>
+<text x="36" y="55" font-size="34" font-weight="700" fill="#162e46" text-anchor="start">左肩受到一股虚拟力，躯干会怎样动？</text>
+<text x="36" y="98" font-size="21" font-weight="400" fill="#45617b" text-anchor="start">躯干直立，左肩 S 在腰部原点 O 上方 0.4335 m、左侧 0.2305 m。力 F 向前 10、向上 6。</text>
+<path d="M970 43L998 43" stroke="#d24a1b" stroke-width="4" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1010 43) rotate(0)" d="M0 0 L-15 7.35 L-15 -7.35Z" fill="#d24a1b"/>
+<text x="1020" y="50" font-size="19" font-weight="600" fill="#d24a1b" text-anchor="start">虚拟力</text>
+<path d="M1125 43L1153 43" stroke="#007f77" stroke-width="4" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1165 43) rotate(0)" d="M0 0 L-15 7.35 L-15 -7.35Z" fill="#007f77"/>
+<text x="1175" y="50" font-size="19" font-weight="600" fill="#007f77" text-anchor="start">运动趋势</text>
+<g transform="translate(30 124)">
+<rect x="0" y="0" width="424" height="557" rx="18" fill="white" stroke="#d4e1eb"/>
+<text x="22" y="44" font-size="26" font-weight="700" fill="#162e46" text-anchor="start">①  升降</text>
+<text x="401" y="42" font-size="17" font-weight="400" fill="#45617b" text-anchor="end">侧视 · 前方朝右</text>
+<path d="M22 61L402 61" stroke="#e1e8ee" stroke-width="1.5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="109" y="383" width="78" height="48" rx="8" fill="#c3d1de" stroke="#a2b6ca"/>
+<rect x="91" y="419" width="114" height="18" rx="6" fill="#c3d1de" stroke="#a2b6ca"/>
+<path d="M126 401 l-27 -157 q-7 -64 30 -82 l44 0 q33 3 28 63 l-29 176 Z" stroke="#a2b6ca" stroke-width="2" fill="#e2eaf1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148 182L148 403" stroke="#2458ac" stroke-width="3" fill="none" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148 92L298 92" stroke="#a2b6ca" stroke-width="2" fill="none" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M298 92L298 182" stroke="#a2b6ca" stroke-width="2" fill="none" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148 182L286.3380962103094 98.99714227381436" stroke="#d24a1b" stroke-width="5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(298 92) rotate(-30.96375653207352)" d="M0 0 L-17 8.33 L-17 -8.33Z" fill="#d24a1b"/>
+<text x="310" y="100" font-size="23" font-weight="700" fill="#d24a1b" text-anchor="start">F</text>
+<path d="M148 182L148 103.2" stroke="#d24a1b" stroke-width="4" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(148 92) rotate(-90)" d="M0 0 L-14 6.859999999999999 L-14 -6.859999999999999Z" fill="#d24a1b"/>
+<text x="135" y="98" font-size="18" font-weight="600" fill="#d24a1b" text-anchor="end">向上 6</text>
+<path d="M148 182L287.6 182" stroke="#d24a1b" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(298 182) rotate(0)" d="M0 0 L-13 6.37 L-13 -6.37Z" fill="#d24a1b"/>
+<text x="242" y="208" font-size="18" font-weight="600" fill="#d24a1b" text-anchor="start">向前 10</text>
+<path d="M52 360L52 253.6" stroke="#007f77" stroke-width="5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(52 240) rotate(-90)" d="M0 0 L-17 8.33 L-17 -8.33Z" fill="#007f77"/>
+<text x="66" y="298" font-size="19" font-weight="600" fill="#007f77" text-anchor="start">升高</text>
+<circle cx="148" cy="182" r="9" fill="#162e46" stroke="white" stroke-width="3"/>
+<text x="114" y="190" font-size="19" font-weight="700" fill="#162e46" text-anchor="start">S</text>
+<circle cx="148" cy="403" r="9" fill="#2458ac" stroke="white" stroke-width="3"/>
+<text x="114" y="409" font-size="19" font-weight="700" fill="#2458ac" text-anchor="start">O</text>
+<text x="227" y="306" font-size="19" font-weight="600" fill="#007f77" text-anchor="start">竖直分量</text>
+<text x="227" y="334" font-size="19" font-weight="600" fill="#007f77" text-anchor="start">直接影响升降</text>
+<rect x="15" y="450" width="394" height="91" rx="10" fill="#eef8f6" stroke="none"/>
+<text x="212" y="485" font-size="21" font-weight="600" fill="#162e46" text-anchor="middle">竖直力 = +6</text>
+<text x="212" y="522" font-size="19" font-weight="600" fill="#007f77" text-anchor="middle">取力沿世界 Z 轴的分量</text>
+</g>
+<g transform="translate(463 124)">
+<rect x="0" y="0" width="424" height="557" rx="18" fill="white" stroke="#d4e1eb"/>
+<text x="22" y="44" font-size="26" font-weight="700" fill="#162e46" text-anchor="start">②  腰俯仰</text>
+<text x="401" y="42" font-size="17" font-weight="400" fill="#45617b" text-anchor="end">侧视 · 前方朝右</text>
+<path d="M22 61L402 61" stroke="#e1e8ee" stroke-width="1.5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="145" y="383" width="78" height="48" rx="8" fill="#c3d1de" stroke="#a2b6ca"/>
+<rect x="127" y="419" width="114" height="18" rx="6" fill="#c3d1de" stroke="#a2b6ca"/>
+<path d="M162 401 l-27 -157 q-7 -64 30 -82 l44 0 q33 3 28 63 l-29 176 Z" stroke="#a2b6ca" stroke-width="2" fill="#e2eaf1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="172" y="130" width="24" height="32" rx="5" fill="#cad7e3" stroke="#a2b6ca"/>
+<rect x="156" y="88" width="66" height="51" rx="17" fill="#e2eaf1" stroke="#a2b6ca"/>
+<rect x="197" y="100" width="30" height="23" rx="8" fill="#8fa8bc" stroke="none"/>
+<path d="M184 182L184 403" stroke="#2458ac" stroke-width="3" fill="none" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 182L143 182" stroke="#a2b6ca" stroke-width="2" fill="none" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 403L143 403" stroke="#a2b6ca" stroke-width="2" fill="none" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 182L112 403" stroke="#2458ac" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 182L118 182" stroke="#2458ac" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 403L118 403" stroke="#2458ac" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="101" y="298.5" font-size="18" font-weight="600" fill="#2458ac" text-anchor="end">0.4335 m</text>
+<path d="M184 182L356.4 182" stroke="#d24a1b" stroke-width="5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(370 182) rotate(0)" d="M0 0 L-17 8.33 L-17 -8.33Z" fill="#d24a1b"/>
+<text x="258" y="167" font-size="20" font-weight="700" fill="#d24a1b" text-anchor="start">向前 10</text>
+<path d="M184 268 A135 135 0 0 1 308 350" stroke="#007f77" stroke-width="5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(311 357) rotate(69)" d="M0 0 L-16 7.84 L-16 -7.84Z" fill="#007f77"/>
+<text x="303" y="293" font-size="20" font-weight="600" fill="#007f77" text-anchor="start">前倾</text>
+<circle cx="184" cy="182" r="9" fill="#162e46" stroke="white" stroke-width="3"/>
+<text x="153" y="190" font-size="19" font-weight="700" fill="#162e46" text-anchor="start">S</text>
+<circle cx="184" cy="403" r="9" fill="#2458ac" stroke="white" stroke-width="3"/>
+<text x="151" y="409" font-size="19" font-weight="700" fill="#2458ac" text-anchor="start">O</text>
+<text x="249" y="411" font-size="18" font-weight="600" fill="#2458ac" text-anchor="start">绕世界 Y 轴</text>
+<rect x="15" y="450" width="394" height="91" rx="10" fill="#eef8f6" stroke="none"/>
+<text x="212" y="485" font-size="21" font-weight="600" fill="#162e46" text-anchor="middle">俯仰力矩 = 0.4335 × 10</text>
+<text x="212" y="522" font-size="19" font-weight="600" fill="#007f77" text-anchor="middle">+4.335   ·   肩点在轴上方</text>
+</g>
+<g transform="translate(896 124)">
+<rect x="0" y="0" width="424" height="557" rx="18" fill="white" stroke="#d4e1eb"/>
+<text x="22" y="44" font-size="26" font-weight="700" fill="#162e46" text-anchor="start">③  腰旋转</text>
+<text x="401" y="42" font-size="17" font-weight="400" fill="#45617b" text-anchor="end">俯视 · 前方朝右</text>
+<path d="M22 61L402 61" stroke="#e1e8ee" stroke-width="1.5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="145" y="113" width="80" height="308" rx="37" fill="#e2eaf1" stroke="#a2b6ca"/>
+<rect x="129" y="207" width="126" height="120" rx="41" fill="#cfdeea" stroke="#a2b6ca"/>
+<rect x="170" y="233" width="88" height="68" rx="23" fill="#b6cbdc" stroke="#a2b6ca"/>
+<rect x="242" y="243" width="19" height="48" rx="6" fill="#829eb4" stroke="none"/>
+<path d="M185 138L185 396" stroke="#2458ac" stroke-width="3" fill="none" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="185" cy="396" r="8" fill="#45617b" stroke="white" stroke-width="2"/>
+<text x="89" y="403" font-size="18" font-weight="400" fill="#45617b" text-anchor="start">右肩</text>
+<path d="M65 138L174 138" stroke="#a2b6ca" stroke-width="2" fill="none" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65 267L145 267" stroke="#a2b6ca" stroke-width="2" fill="none" stroke-dasharray="5 6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 138L112 267" stroke="#2458ac" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 138L118 138" stroke="#2458ac" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 267L118 267" stroke="#2458ac" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="101" y="208.5" font-size="18" font-weight="600" fill="#2458ac" text-anchor="end">0.2305 m</text>
+<path d="M185 138L357.4 138" stroke="#d24a1b" stroke-width="5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(371 138) rotate(0)" d="M0 0 L-17 8.33 L-17 -8.33Z" fill="#d24a1b"/>
+<text x="265" y="124" font-size="20" font-weight="700" fill="#d24a1b" text-anchor="start">向前 10</text>
+<circle cx="185" cy="138" r="9" fill="#162e46" stroke="white" stroke-width="3"/>
+<text x="83" y="123" font-size="19" font-weight="700" fill="#162e46" text-anchor="start">左肩 S</text>
+<circle cx="185" cy="267" r="9" fill="#2458ac" stroke="white" stroke-width="3"/>
+<text x="154" y="273" font-size="19" font-weight="700" fill="#2458ac" text-anchor="start">O</text>
+<path d="M185 180 A87 87 0 0 1 268 241" stroke="#007f77" stroke-width="5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(270 249) rotate(75)" d="M0 0 L-16 7.84 L-16 -7.84Z" fill="#007f77"/>
+<text x="284" y="211" font-size="19" font-weight="600" fill="#007f77" text-anchor="start">顺时针</text>
+<text x="267" y="321" font-size="18" font-weight="600" fill="#2458ac" text-anchor="start">绕躯干</text>
+<text x="267" y="347" font-size="18" font-weight="600" fill="#2458ac" text-anchor="start">局部 Z 轴</text>
+<rect x="15" y="450" width="394" height="91" rx="10" fill="#eef8f6" stroke="none"/>
+<text x="212" y="485" font-size="21" font-weight="600" fill="#162e46" text-anchor="middle">旋转力矩 = −0.2305 × 10</text>
+<text x="212" y="522" font-size="19" font-weight="600" fill="#007f77" text-anchor="middle">−2.305   ·   左肩在轴左侧</text>
+</g>
+<rect x="30" y="701" width="1290" height="74" rx="14" fill="#17334b" stroke="none"/>
+<text x="675" y="748" font-size="23" font-weight="600" fill="white" text-anchor="middle">左肩贡献   G_L = [ +6，+4.335，−2.305 ]      右肩同样计算，再与躯干回复项相加。</text>
+</svg>

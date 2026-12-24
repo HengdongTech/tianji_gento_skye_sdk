@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="878" viewBox="0 0 1040 878" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif"><title>M6 肘部偏置与 J4 伸直角</title><rect width="100%" height="100%" fill="#f6f9fc"/>
+<text x="38" y="46" fill="#18334c" font-size="29" text-anchor="start">①  J4 为 0° 时，肘点 E 偏离肩腕连线</text>
+<text x="38" y="84" fill="#64798c" font-size="20" text-anchor="start">侧视示意图，偏置和角度均已放大。P 是肘点到肩腕连线的垂足。</text>
+<path d="M140 290H831" fill="none" stroke="#64798c" stroke-width="3" stroke-dasharray="none"/>
+<path d="M470 170V290" fill="none" stroke="#b74610" stroke-width="4" stroke-dasharray="none"/>
+<path d="M453 290V273H470" fill="none" stroke="#64798c" stroke-width="2" stroke-dasharray="none"/>
+<path d="M140 290L470 170" fill="none" stroke="#1666b0" stroke-width="6" stroke-dasharray="none"/>
+<path d="M470 170L831 290" fill="none" stroke="#007869" stroke-width="6" stroke-dasharray="none"/>
+<path d="M235 290 A95 95 0 0 0 229.3 257.5" fill="none" stroke="#1666b0" stroke-width="4" stroke-dasharray="none"/>
+<path d="M736 290 A95 95 0 0 1 740.85 260" fill="none" stroke="#007869" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="140" cy="290" r="7" stroke="#18334c" stroke-width="4" fill="white"/>
+<circle cx="470" cy="170" r="7" stroke="#18334c" stroke-width="4" fill="white"/>
+<circle cx="831" cy="290" r="7" stroke="#18334c" stroke-width="4" fill="white"/>
+<text x="95" y="299" fill="#18334c" font-size="23" text-anchor="middle">肩 S</text>
+<text x="470" y="144" fill="#18334c" font-size="23" text-anchor="middle">肘 E</text>
+<text x="882" y="299" fill="#18334c" font-size="23" text-anchor="middle">腕 W</text>
+<text x="470" y="321" fill="#18334c" font-size="23" text-anchor="middle">P</text>
+<text x="294" y="326" fill="#1666b0" font-size="23" text-anchor="middle">287 mm</text>
+<text x="657" y="326" fill="#007869" font-size="23" text-anchor="middle">314 mm</text>
+<text x="531" y="248" fill="#b74610" font-size="23" text-anchor="middle">18 mm</text>
+<text x="271" y="279" fill="#1666b0" font-size="23" text-anchor="middle">α₁</text>
+<text x="702" y="279" fill="#007869" font-size="23" text-anchor="middle">α₂</text>
+<text x="299" y="382" fill="#1666b0" font-size="23" text-anchor="middle">tan α₁ = 18 / 287</text>
+<text x="680" y="382" fill="#007869" font-size="23" text-anchor="middle">tan α₂ = 18 / 314</text>
+<path d="M38 412H1002" fill="none" stroke="#cdd9e2" stroke-width="2" stroke-dasharray="none"/>
+<text x="38" y="460" fill="#18334c" font-size="29" text-anchor="start">②  固定上臂，前臂还要转多少才能伸直？</text>
+<path d="M140 760L470 640L828 510" fill="none" stroke="#1666b0" stroke-width="5" stroke-dasharray="none"/>
+<path d="M470 640H925" fill="none" stroke="#64798c" stroke-width="2" stroke-dasharray="9 6"/>
+<path d="M470 640L831 760" fill="none" stroke="#007869" stroke-width="5" stroke-dasharray="none"/>
+<path d="M573.4 602.4 A110 110 0 0 1 580 640" fill="none" stroke="#1666b0" stroke-width="4" stroke-dasharray="none"/>
+<path d="M580 640 A110 110 0 0 1 574.4 674.7" fill="none" stroke="#007869" stroke-width="4" stroke-dasharray="none"/>
+<path d="M678.76 709.4 A220 220 0 0 0 676.75 564.8" fill="none" stroke="#b74610" stroke-width="4" stroke-dasharray="none"/>
+<path d="M675 587L676.75 564.8L692 580" fill="none" stroke="#b74610" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="140" cy="760" r="7" stroke="#18334c" stroke-width="4" fill="white"/>
+<circle cx="470" cy="640" r="7" stroke="#18334c" stroke-width="4" fill="white"/>
+<circle cx="831" cy="760" r="7" stroke="#18334c" stroke-width="4" fill="white"/>
+<circle cx="828" cy="510" r="7" stroke="#18334c" stroke-width="4" fill="white"/>
+<text x="96" y="769" fill="#18334c" font-size="23" text-anchor="middle">肩 S</text>
+<text x="448" y="610" fill="#18334c" font-size="23" text-anchor="middle">肘 E</text>
+<text x="918" y="518" fill="#1666b0" font-size="23" text-anchor="middle">伸直后的腕</text>
+<text x="912" y="769" fill="#007869" font-size="23" text-anchor="middle">零位的腕</text>
+<text x="611" y="624" fill="#1666b0" font-size="23" text-anchor="middle">α₁</text>
+<text x="611" y="681" fill="#007869" font-size="23" text-anchor="middle">α₂</text>
+<text x="847" y="626" fill="#64798c" font-size="23" text-anchor="middle">平行于原肩腕连线</text>
+<text x="832" y="580" fill="#b74610" font-size="23" text-anchor="middle">转过 α₂ + α₁</text>
+<text x="282" y="673" fill="#1666b0" font-size="23" text-anchor="middle">上臂方向</text>
+<text x="520" y="839" fill="#b74610" font-size="25" text-anchor="middle">从下方转到虚线要 3.28088°，再转到上臂延长线要 3.58876°。</text>
+</svg>

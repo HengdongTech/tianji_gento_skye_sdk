@@ -1,6 +1,6 @@
 # Gento 方案五的软硬约束、优缺点与选用建议
 
-2026-12-23 · 适用于 [replay_wholebody_ik_realtime.py](../vla_client/replay_wholebody_ik_realtime.py#L39) 的 `--body-mode sdk`，双臂调用 [ArmIK](../vla_client/replay_tcp_ik_realtime.py#L117)。这里讨论的是双手 TCP 实时全身逆解，不涉及 `numeric` 分支或整段轨迹联合优化。
+2026-12-23 · 适用于 [replay_wholebody_ik_realtime.py](../scripts/tcp_ik/replay_wholebody_ik_realtime.py#L39) 的 `--body-mode sdk`，双臂调用 [ArmIK](../scripts/tcp_ik/replay_tcp_ik_realtime.py#L117)。这里讨论的是双手 TCP 实时全身逆解，不涉及 `numeric` 分支或整段轨迹联合优化。
 
 **建议保留五项躯干求解参数、关节连续性、肘平面搜索和跳变惩罚。** 只输入 TCP 的 VLA 或 UMI 任务，建议保持 `--dev-weight 0`。如果希望减少无解帧，优先检查躯干滤波、限步后还有哪些姿态可用，以及肘平面搜索有没有覆盖合法解。仅增加评分项，找不回已经被过滤或根本没有搜索的解。
 
@@ -30,7 +30,7 @@
 
 ### 一帧内的执行顺序
 
-[逐帧循环](../vla_client/replay_wholebody_ik_realtime.py#L305)的实际顺序如下。
+[逐帧循环](../scripts/tcp_ik/replay_wholebody_ik_realtime.py#L305)的实际顺序如下。
 
 ```text
 当前双手 TCP → SDK 求躯干 → 范围裁剪 → 低通 → 每帧限步
@@ -48,7 +48,7 @@
 
 ## 2. 第一层的五项软约束
 
-方案五沿用 SDK 的虚拟力平衡。相对于厂家示例，躯干刚度从 `[10, 10, 10]` 改为 `[1, 1, 1]`，左右臂刚度仍各为 1。三项躯干刚度由 `--sdk-k-body` 传入，两项臂刚度在 [set_condition](../vla_client/replay_wholebody_ik_realtime.py#L141) 中固定。五项共同决定躯干姿态，单臂解析求解时不会再次使用这些刚度。
+方案五沿用 SDK 的虚拟力平衡。相对于厂家示例，躯干刚度从 `[10, 10, 10]` 改为 `[1, 1, 1]`，左右臂刚度仍各为 1。三项躯干刚度由 `--sdk-k-body` 传入，两项臂刚度在 [set_condition](../scripts/tcp_ik/replay_wholebody_ik_realtime.py#L141) 中固定。五项共同决定躯干姿态，单臂解析求解时不会再次使用这些刚度。
 
 | 项目 | 优点 | 代价和风险 | 必要性与建议 |
 |---|---|---|---|
@@ -62,7 +62,7 @@
 
 - **躯干刚度要取正值。** SDK 每个方向的更新量都要除以该轴刚度。降低刚度会增强双手对该轴的影响，设为零会触发除零。五个刚度同时乘同一个正数，理论上更新方向和步长都不变。
 - **臂刚度控制伸展偏差对躯干的影响。** 提高左臂刚度不等于提高左手 TCP 精度。两侧臂刚度都设为零，双手就无法通过距离偏差驱动躯干。
-- **初始姿态可能不适合整段动作。** 方案五用[裁剪后的起始躯干和第一帧目标](../vla_client/replay_wholebody_ik_realtime.py#L248)计算参考距离。若等待时肩到手只有 300 mm，抓取时自然伸展到 500 mm，固定参考值会产生 200 mm 的距离偏差，即使手臂仍有充足余量。
+- **初始姿态可能不适合整段动作。** 方案五用[裁剪后的起始躯干和第一帧目标](../scripts/tcp_ik/replay_wholebody_ik_realtime.py#L248)计算参考距离。若等待时肩到手只有 300 mm，抓取时自然伸展到 500 mm，固定参考值会产生 200 mm 的距离偏差，即使手臂仍有充足余量。
 
 如果这类偏差持续造成多余的躯干运动，可以研究把单点参考改为舒适区间。令 `e = d − clip(d, d_min, d_max)`，用 `k_arm × e` 计算带符号的虚拟力大小。区间内为零，超过边界才补偿。代价是躯干可能更晚开始跟随。区间需要按实际任务和工具偏置确定，现有 SDK 的参考长度接口不能直接传入上下界。
 
@@ -70,7 +70,7 @@
 
 ## 3. 第二层的选解代价
 
-[第一帧](../vla_client/replay_tcp_ik_realtime.py#L136)每臂按 1° 扫描一圈，在合法解中选择与起始关节最大偏差最小的一组。后续帧从上一帧的肘平面角开始。[track 函数](../vla_client/replay_tcp_ik_realtime.py#L146)对通过检查的候选计算以下代价，角度均用度。
+[第一帧](../scripts/tcp_ik/replay_tcp_ik_realtime.py#L136)每臂按 1° 扫描一圈，在合法解中选择与起始关节最大偏差最小的一组。后续帧从上一帧的肘平面角开始。[track 函数](../scripts/tcp_ik/replay_tcp_ik_realtime.py#L146)对通过检查的候选计算以下代价，角度均用度。
 
 ```text
 step = 七个关节相对上一帧的最大绝对角度变化
@@ -95,7 +95,7 @@ cost = step + 0.02 × abs(off) + 1000 × I(step > 6°) + dev_weight × dev
 
 ### 为什么开一个小权重也可能改变成功率
 
-查看[搜索偏移表](../vla_client/replay_tcp_ik_realtime.py#L30)和[提前结束条件](../vla_client/replay_tcp_ik_realtime.py#L153)，可以看到两个参数同时控制评分和搜索。
+查看[搜索偏移表](../scripts/tcp_ik/replay_tcp_ik_realtime.py#L30)和[提前结束条件](../scripts/tcp_ik/replay_tcp_ik_realtime.py#L153)，可以看到两个参数同时控制评分和搜索。
 
 | 设置 | 每臂每个躯干最多尝试 | 最大肘角偏移 | 提前结束 |
 |---|---:|---:|---|
@@ -108,7 +108,7 @@ cost = step + 0.02 × abs(off) + 1000 × I(step > 6°) + dev_weight × dev
 
 ### 躯干范围、低通与每帧限步
 
-[躯干后处理](../vla_client/replay_wholebody_ik_realtime.py#L315)先把 SDK 结果限制在升降 430～665 mm、俯仰 −50°～0°、旋转 ±24°，再低通和限步。这些是脚本的工作范围设置，不能直接当作厂家机械极限。
+[躯干后处理](../scripts/tcp_ik/replay_wholebody_ik_realtime.py#L315)先把 SDK 结果限制在升降 430～665 mm、俯仰 −50°～0°、旋转 ±24°，再低通和限步。这些是脚本的工作范围设置，不能直接当作厂家机械极限。
 
 | 处理 | 收益 | 风险和建议 |
 |---|---|---|
@@ -120,7 +120,7 @@ cost = step + 0.02 × abs(off) + 1000 × I(step > 6°) + dev_weight × dev
 
 ### 单轴余量、腕部联合限位与 TCP 复核
 
-[ArmIK 初始化和合法性检查](../vla_client/replay_tcp_ik_realtime.py#L87)先把 J6 收到 ±58°，再对所有轴内收 1.5°。按随包 M6 INI 计算，**J6 的有效范围为 ±56.5°**。
+[ArmIK 初始化和合法性检查](../scripts/tcp_ik/replay_tcp_ik_realtime.py#L87)先把 J6 收到 ±58°，再对所有轴内收 1.5°。按随包 M6 INI 计算，**J6 的有效范围为 ±56.5°**。
 
 | 关节 | M6 INI | 方案五脚本允许范围 |
 |---|---:|---:|
@@ -131,7 +131,7 @@ cost = step + 0.02 × abs(off) + 1000 × I(step > 6°) + dev_weight × dev
 | J7 | ±90° | ±88.5°，另受联合限位约束 |
 
 - **限位余量建议保留。** 脚本还要求 `abs(J7) + 1.025 × abs(J6) ≤ 109°`。这些检查给边界留下余量，也会直接减少合法候选。评估余量前应区分 SDK 已拒绝的解和脚本额外拒绝的解。
-- **正解复核建议保留。** [solve 函数](../vla_client/replay_tcp_ik_realtime.py#L117)拒绝位置误差超过 1 mm 或朝向误差超过 0.5° 的候选。代价是增加正解计算，收益是避免把不满足目标的关节解交给后续评分。模型内复核通过不能保证真机跟踪精度。
+- **正解复核建议保留。** [solve 函数](../scripts/tcp_ik/replay_tcp_ik_realtime.py#L117)拒绝位置误差超过 1 mm 或朝向误差超过 0.5° 的候选。代价是增加正解计算，收益是避免把不满足目标的关节解交给后续评分。模型内复核通过不能保证真机跟踪精度。
 
 ## 5. 已有测试支持哪些判断
 

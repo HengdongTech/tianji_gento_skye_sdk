@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="664" viewBox="0 0 1160 664" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc"><title id="title">03   多解出的 229 帧，原先在哪一步失败？</title><desc id="desc">episode 71  ·  两次回放的 469 帧目标相同，每个关键帧只计一次。</desc>
+<marker id="a163149" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#163149"/></marker>
+<marker id="a235f9a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#235f9a"/></marker>
+<marker id="a06786e" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#06786e"/></marker>
+<marker id="ab03c26" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#b03c26"/></marker>
+<marker id="a9c590d" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#9c590d"/></marker>
+<marker id="a506a80" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#506a80"/></marker>
+<rect x="0" y="0" width="1160" height="664" rx="0" fill="#fafcfe" stroke="none" stroke-width="1.6"/>
+<text x="32" y="48" fill="#163149" text-anchor="start" font-size="31" font-weight="700">03   多解出的 229 帧，原先在哪一步失败？</text>
+<text x="32" y="87" fill="#506a80" text-anchor="start" font-size="20" font-weight="400">episode 71  ·  两次回放的 469 帧目标相同，每个关键帧只计一次。</text>
+<text x="163" y="185" fill="#163149" text-anchor="end" font-size="23" font-weight="700">默认 SDK</text>
+<rect x="190" y="143" width="480" height="64" rx="0" fill="#06786e" stroke="none" stroke-width="1.6"/>
+<text x="430" y="184" fill="white" text-anchor="middle" font-size="22" font-weight="700">240</text>
+<rect x="670" y="143" width="414" height="64" rx="0" fill="#c47116" stroke="none" stroke-width="1.6"/>
+<text x="877" y="184" fill="white" text-anchor="middle" font-size="22" font-weight="700">207</text>
+<rect x="1084" y="143" width="44" height="64" rx="0" fill="#ab3e30" stroke="none" stroke-width="1.6"/>
+<text x="1106" y="184" fill="white" text-anchor="middle" font-size="22" font-weight="700">22</text>
+<text x="163" y="289" fill="#163149" text-anchor="end" font-size="23" font-weight="700">方案五</text>
+<rect x="190" y="247" width="938" height="64" rx="0" fill="#06786e" stroke="none" stroke-width="1.6"/>
+<text x="659" y="288" fill="white" text-anchor="middle" font-size="22" font-weight="700">469</text>
+<rect x="190" y="343" width="22" height="22" rx="4" fill="#06786e" stroke="none" stroke-width="1.6"/>
+<text x="226" y="362" fill="#163149" text-anchor="start" font-size="20" font-weight="500">双臂都成功</text>
+<rect x="447" y="343" width="22" height="22" rx="4" fill="#c47116" stroke="none" stroke-width="1.6"/>
+<text x="483" y="362" fill="#163149" text-anchor="start" font-size="20" font-weight="500">06  H1 或 H2 几何失败</text>
+<rect x="795" y="343" width="22" height="22" rx="4" fill="#ab3e30" stroke="none" stroke-width="1.6"/>
+<text x="831" y="362" fill="#163149" text-anchor="start" font-size="20" font-weight="500">08  H3 或 H4 限位失败</text>
+<rect x="33" y="403" width="534" height="121" rx="14" fill="#fff4d9" stroke="#9c590d" stroke-width="1.6"/>
+<text x="300" y="458.5" fill="#9c590d" text-anchor="middle" font-size="23" font-weight="700">207 帧   ·   原报 −1010</text>
+<text x="300" y="488.5" fill="#163149" text-anchor="middle" font-size="19" font-weight="400">02～04 改变肩腕相对位置，换肘方向无效</text>
+<rect x="593" y="403" width="534" height="121" rx="14" fill="#fff0ea" stroke="#b03c26" stroke-width="1.6"/>
+<text x="860" y="458.5" fill="#b03c26" text-anchor="middle" font-size="23" font-weight="700">22 帧   ·   原报 −1011</text>
+<text x="860" y="488.5" fill="#163149" text-anchor="middle" font-size="19" font-weight="400">02～04 换躯干或 05 换肘方向都可能改善</text>
+<rect x="32" y="554" width="1096" height="83" rx="14" fill="#163149" stroke="none" stroke-width="1.6"/>
+<text x="580" y="588" fill="white" text-anchor="middle" font-size="22" font-weight="700">方案五这次全部通过，旧躯干重试成功记录为 0 帧。</text>
+<text x="580" y="619" fill="white" text-anchor="middle" font-size="19" font-weight="400">207 和 22 按默认流程的失败位置分组，不能据此拆出每个参数独立挽回的帧数。</text>
+</svg>
