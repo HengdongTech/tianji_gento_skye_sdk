@@ -1,5 +1,7 @@
 # Gento Skye 双臂与腰部 MuJoCo 对照
 
+[IK 失败轨迹索引、逐条明细与复跑方法](../docs/mujoco/ik_replay.md)
+
 [两天的 MuJoCo 测试结论](../docs/MuJoCo_20261223_20261224.md) · [16 组结果](../docs/IK_MuJoCo_pilot.csv) · [Apex 先导实验与复跑方法](../docs/Gento全身IK_MuJoCo探索与选型方案.md#复跑先导实验)
 
 ## 旧版 URDF 对照实验（12 月 23 日）
