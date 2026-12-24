@@ -1,0 +1,56 @@
+{
+  "episode": "MoveParcel_20260928_1550/raw_episode_000031.hdf5",
+  "runs": [
+    {
+      "k_body": [
+        0.5,
+        3,
+        1
+      ],
+      "retry": false,
+      "frames": 3297,
+      "retries": 0,
+      "failed": 0,
+      "first_failed_s": null,
+      "max_step_deg": 1.0645170863252815,
+      "timeouts": 0,
+      "p99_ms": 0.25510768100502873,
+      "peak_ms": 2.414115002466133,
+      "over_interval": 0
+    },
+    {
+      "k_body": [
+        0.5,
+        3,
+        1.5
+      ],
+      "retry": false,
+      "frames": 3297,
+      "retries": 0,
+      "failed": 169,
+      "first_failed_s": 17.725986688000003,
+      "max_step_deg": 1.604951542995309,
+      "timeouts": 0,
+      "p99_ms": 0.8745793197886087,
+      "peak_ms": 1.2834160006605089,
+      "over_interval": 0
+    },
+    {
+      "k_body": [
+        0.5,
+        3,
+        1.5
+      ],
+      "retry": true,
+      "frames": 3297,
+      "retries": 21,
+      "failed": 0,
+      "first_failed_s": null,
+      "max_step_deg": 5.700296880769031,
+      "timeouts": 0,
+      "p99_ms": 0.9023151220753787,
+      "peak_ms": 4.468077000638004,
+      "over_interval": 0
+    }
+  ]
+}

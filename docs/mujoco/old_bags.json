@@ -1,0 +1,96 @@
+{
+  "delay_ms": {
+    "waist_jiont_1_prismatic": 48,
+    "waist_joint_2": 176,
+    "waist_joint_3": 176,
+    "Joint1_L": 87,
+    "Joint2_L": 87,
+    "Joint3_L": 87,
+    "Joint4_L": 87,
+    "Joint5_L": 87,
+    "Joint6_L": 87,
+    "Joint7_L": 87,
+    "Joint1_R": 91,
+    "Joint2_R": 91,
+    "Joint3_R": 91,
+    "Joint4_R": 91,
+    "Joint5_R": 91,
+    "Joint6_R": 91,
+    "Joint7_R": 91
+  },
+  "v5_1": {
+    "duration_s": 16.636308023,
+    "commands": 3398,
+    "feedback": 1637,
+    "baseline": {
+      "mean_mm": [
+        22.1,
+        21.43
+      ],
+      "p95_mm": [
+        51.76,
+        46.27
+      ]
+    },
+    "delayed": {
+      "mean_mm": [
+        11.43,
+        8.28
+      ],
+      "p95_mm": [
+        25.95,
+        20.28
+      ]
+    }
+  },
+  "v5_2": {
+    "duration_s": 16.632478421000002,
+    "commands": 3394,
+    "feedback": 1633,
+    "baseline": {
+      "mean_mm": [
+        21.88,
+        21.35
+      ],
+      "p95_mm": [
+        51.28,
+        48.16
+      ]
+    },
+    "delayed": {
+      "mean_mm": [
+        11.36,
+        8.06
+      ],
+      "p95_mm": [
+        25.15,
+        19.85
+      ]
+    }
+  },
+  "sdk_1": {
+    "duration_s": 16.605757161,
+    "commands": 3388,
+    "feedback": 1634,
+    "baseline": {
+      "mean_mm": [
+        20.1,
+        20.1
+      ],
+      "p95_mm": [
+        49.49,
+        49.29
+      ]
+    },
+    "delayed": {
+      "mean_mm": [
+        14.34,
+        10.18
+      ],
+      "p95_mm": [
+        34.03,
+        27.29
+      ]
+    }
+  }
+}

@@ -22,9 +22,9 @@ GRID += [p for p in itertools.product([480,510,540,570],[-5,0],[-5,0,5]) if p no
 GRID += list(itertools.product([430,455],[-5,0],[-5,0,5]))
 
 
-def response():
+def response(bag_root=IK/'remote', report=OUT/'bags/report.json', names=NAMES):
     # Header-to-recorder time is only a proxy for the command transport path.
-    path = next((IK/'remote').rglob('bag_wbrt_sdk_1_0.db3'))
+    path = next(bag_root.rglob('bag_wbrt_sdk_1_0.db3'))
     offsets = {}
     with sqlite3.connect(path.as_uri()+'?mode=ro&immutable=1',uri=True) as db:
         for suffix in ['body','A','B']:
@@ -39,8 +39,8 @@ def response():
                 last = stamp
             offsets[suffix] = np.array(samples)
     comm = np.column_stack([offsets['body']]*3+[offsets['A']]*7+[offsets['B']]*7)
-    model = json.loads((OUT/'bags/report.json').read_text())['delay_ms']
-    residual = np.array([model[n] for n in NAMES])-np.median(comm,axis=0)
+    model = json.loads(report.read_text())['delay_ms']
+    residual = np.array([model[n] for n in names])-np.median(comm,axis=0)
     if np.any(residual<0) or np.any(comm<0):
         raise ValueError('Check timestamp synchronization')
     return comm,residual

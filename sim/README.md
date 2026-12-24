@@ -1,5 +1,9 @@
 # Gento Skye 双臂与腰部 MuJoCo 对照
 
+[两天的 MuJoCo 测试结论](../docs/MuJoCo_20261223_20261224.md) · [16 组结果](../docs/IK_MuJoCo_pilot.csv) · [Apex 先导实验与复跑方法](../docs/Gento全身IK_MuJoCo探索与选型方案.md#复跑先导实验)
+
+## 旧版 URDF 对照实验（12 月 23 日）
+
 在项目根目录执行。Linux x86-64，使用仓库的原生 SDK。使用完整克隆的 `ik-test` 分支，脚本从历史提交 [ace541e](https://github.com/HengdongTech/tianji_gento_skye_sdk/tree/ace541eaefffb393a8a5345612b4a9c8d0953ee8) 提取求解器。首次运行时从 `main` 的固定提交提取 URDF 和网格，无需切换分支。已有模型可跳过这一步。
 
 ```bash

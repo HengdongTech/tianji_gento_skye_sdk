@@ -4,6 +4,7 @@
 
 - SDK：`SDK/00040701`
 - 默认配置：`控制器/00040701/cfg_default_040701`
+- [两天的 MuJoCo 测试结论](docs/MuJoCo_20261223_20261224.md) · [16 组结果](docs/IK_MuJoCo_pilot.csv) · [Apex 先导实验与复跑方法](docs/Gento全身IK_MuJoCo探索与选型方案.md#复跑先导实验)
 - 讲解和测试文档：[docs/README.md](docs/README.md)
 - 真机回放和全身实时逆解脚本：[scripts/tcp_ik/](scripts/tcp_ik/)
 - 其他讲义：[lecture-notes/](lecture-notes/)

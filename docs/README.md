@@ -2,6 +2,8 @@
 
 这里集中放 M6 单臂 TCP 逆解的讲解、离线测试和 2026-12-21 的真机回放、全身实时逆解记录。图在 [figures/](figures/)。
 
+[两天的 MuJoCo 测试结论](MuJoCo_20261223_20261224.md) · [16 组结果](IK_MuJoCo_pilot.csv) · [Apex 先导实验与复跑方法](Gento全身IK_MuJoCo探索与选型方案.md#复跑先导实验)
+
 ## 建议阅读顺序
 
 1. [GentoSkye M6：从夹爪 TCP 求七个关节角](GentoSkye_M6_TCP逆运动学讲解.md)：带数字的完整例子。
