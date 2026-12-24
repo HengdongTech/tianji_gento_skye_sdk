@@ -2,6 +2,7 @@
 
 天机 GentoSkye SDK `00040701`，以及 M6 TCP 逆解讲解和测试记录。
 
+- [下载完整 Skye M6 修正模型包（18 MB）](models/Gento_Skye_M6_SDK_00040701.zip) · [URDF](Gento_Skye_v1_mj_sdk.urdf) · [配套网格](sim/apex/meshes/)。请完整解压，保留目录结构。左右 TCP 已补偿 7 mm。
 - SDK：`SDK/00040701`
 - 默认配置：`控制器/00040701/cfg_default_040701`
 - [两天的 MuJoCo 测试结论](docs/MuJoCo_20261223_20261224.md) · [16 组结果](docs/IK_MuJoCo_pilot.csv) · [Apex 先导实验与复跑方法](docs/Gento全身IK_MuJoCo探索与选型方案.md#复跑先导实验)
