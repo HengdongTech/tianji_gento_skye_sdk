@@ -14,6 +14,7 @@ import h5py
 import numpy as np
 from scipy.spatial.transform import Rotation, Slerp
 from robot import OFFSET, Robot
+from collision import SelfCollision
 from scheme5_reach import Scheme5
 from target_filter import TargetFilter
 
@@ -24,13 +25,73 @@ def recorded_q(x):
     return np.r_[x[16], x[18], x[17], x[:7], x[8:15]]
 
 
+def stress_targets(case, initial, robot, hz):
+    q = np.asarray(initial, float).copy()
+    q[:3] = np.clip(q[:3], robot.lo[:3], robot.hi[:3])
+    start = robot.kinematics(q)[0]
+    collision = SelfCollision()
+    collision.query(q, .08)
+    def centre(name):
+        return collision.data.geom_xpos[collision.model.geom(name).id].copy()
+    goal = start.copy()
+    if case == 'right_hand_to_chest': goal[1, :3, 3] = centre('torso3')
+    elif case == 'left_hand_to_chest': goal[0, :3, 3] = centre('torso3')
+    elif case == 'right_hand_to_head': goal[1, :3, 3] = centre('head2')
+    elif case == 'left_hand_to_column':
+        goal[0, :3, 3] = centre('column'); goal[0, 2, 3] = start[0, 2, 3]
+    elif case == 'hands_together': goal[:, :3, 3] = start[:, :3, 3].mean(axis=0)
+    elif case == 'arms_cross':
+        goal[0, 1, 3] = start[1, 1, 3] - .25
+        goal[1, 1, 3] = start[0, 1, 3] + .25
+    t = np.linspace(0, 5, int(5 * (hz or 200)) + 1)
+    u = np.where(t < 2, t / 2, np.where(t <= 3, 1, (5-t)/2))
+    u = np.clip(u, 0, 1); u = u**3 * (10 - 15*u + 6*u*u)
+    targets = np.repeat(start[None], len(t), axis=0)
+    targets[:, :, :3, 3] = start[None, :, :3, 3] + u[:, None, None] * (goal - start)[None, :, :3, 3]
+    return t, targets, q
+
+
+def random_targets(episode, initial, robot, hz):
+    q = np.asarray(initial, float).copy()
+    q[:3] = np.clip(q[:3], robot.lo[:3], robot.hi[:3])
+    start = robot.kinematics(q)[0]
+    rng = np.random.default_rng(0)
+    for _ in range(int(episode) + 1):
+        positions = rng.uniform([0., -.5, .5], [.8, .5, 1.6], (4, 2, 3))
+        axes = rng.normal(size=(4, 2, 3)); axes /= np.linalg.norm(axes, axis=2, keepdims=True)
+        angles = rng.uniform(0, np.pi / 3, (4, 2))
+        durations = rng.uniform(.6, 2., 5)
+    goals = np.repeat(start[None], 5, axis=0)
+    goals[:4, :, :3, 3] = positions
+    goals[:4, :, :3, :3] = Rotation.from_rotvec((axes * angles[..., None]).reshape(-1, 3)).as_matrix().reshape(4, 2, 3, 3) @ start[None, :, :3, :3]
+    frequency = hz or 200
+    durations = np.maximum(1, np.rint(durations * frequency)) / frequency
+    ends = np.cumsum(durations)
+    t = np.arange(int(round(ends[-1] * frequency)) + 1) / frequency
+    targets = np.repeat(start[None], len(t), axis=0)
+    previous = start
+    begin = 0.
+    for goal, end in zip(goals, ends):
+        mask = (t >= begin) & (t <= end)
+        u = np.clip((t[mask] - begin) / (end - begin), 0, 1); u = np.clip(u**3 * (10 - 15*u + 6*u*u), 0, 1)
+        targets[mask, :, :3, 3] = previous[None, :, :3, 3] + u[:, None, None] * (goal - previous)[None, :, :3, 3]
+        for h in range(2):
+            targets[mask, h, :3, :3] = Slerp([0, 1], Rotation.from_matrix([previous[h, :3, :3], goal[h, :3, :3]]))(u).as_matrix()
+        previous = goal; begin = end
+    return t, targets, q
+
+
 def process(job):
     mode, path, initial, settings, out, method, reach, hz, cutoff = job
     devnull = os.open(os.devnull, os.O_WRONLY)
     os.dup2(devnull, 1)
     os.close(devnull)
     w = Robot()
-    if mode == 'hard':
+    if mode == 'stress':
+        t, targets, q0 = stress_targets(path, initial, w, hz)
+    elif mode == 'random':
+        t, targets, q0 = random_targets(path, initial, w, hz)
+    elif mode == 'hard':
         data = np.load(path, allow_pickle=False)
         t = np.asarray(data['t'], float)
         targets = np.array(data['tcp_mm'], dtype=float)
@@ -46,7 +107,7 @@ def process(job):
     if np.any(np.diff(t) <= 0):
         raise ValueError(f'{path}: nonpositive timestep')
     t = t - t[0]
-    if hz:
+    if hz and mode not in ('stress', 'random'):
         grid = np.arange(0, t[-1], 1 / hz)
         interpolated = np.tile(np.eye(4), (len(grid), 2, 1, 1))
         for h in range(2):
@@ -70,6 +131,8 @@ def process(job):
 
 def evaluate(path, out, t, targets, w, controller, hz, cutoff):
     n = len(t)
+    collision = SelfCollision()
+    clearance = np.empty((n, 2)); step_clearance = []
     q = np.empty((n, 17)); qd = np.zeros((n, 17)); errors = np.empty((n, 2, 2))
     errors_total = np.empty_like(errors); hands = np.empty_like(targets)
     filt = TargetFilter(targets[0], cutoff) if cutoff else None
@@ -84,6 +147,7 @@ def evaluate(path, out, t, targets, w, controller, hz, cutoff):
         D[i] = w.distances() * 1000
         m[i] = w.manipulability(J)[0]
         q[i] = controller.q
+        clearance[i] = step_clearance[-1] if step_clearance else collision.minimum(controller.q)
     start_index = 0 if hz or isinstance(controller, Scheme5) else 1
     if start_index:
         measure(0)
@@ -107,6 +171,7 @@ def evaluate(path, out, t, targets, w, controller, hz, cutoff):
             v = controller.step(filtered, prev, dt)
             timings.append((time.perf_counter() - start) * 1000)
             acc.append((v - old) / dt); velocities.append(v.copy()); changes.append(v * dt); prev = filtered
+            step_clearance.append(collision.minimum(controller.q))
         qd[i] = v
         measure(i)
     a = np.asarray(acc).reshape(-1, 17)
@@ -124,20 +189,20 @@ def evaluate(path, out, t, targets, w, controller, hz, cutoff):
         delay_ms = float(np.median(t[delay:] - t[:n-delay]) * 1000) if delay else 0.
     else:
         aligned_p99 = float(np.percentile(errors_total[:, :, 0], 99)); delay_ms = 0.
-    np.savez_compressed(Path(out) / (name + '.npz'), t=t, q=q, qd=qd, errors=errors, errors_total=errors_total, D=D, m=m)
-    return {'episode': name, 'frames': n, 'failed_frames': int(np.sum(np.any((errors[:,:,0] > 1) | (errors[:,:,1] > .5), axis=1))), 'segments': segments,
+    np.savez_compressed(Path(out) / (name + '.npz'), t=t, q=q, qd=qd, errors=errors, errors_total=errors_total, D=D, m=m, clearance=clearance)
+    return {'body_clearance_min_mm': float(min(clearance[:, 0].min(), np.asarray(step_clearance).reshape(-1, 2)[:, 0].min(initial=.3))*1000), 'hand_clearance_min_mm': float(min(clearance[:, 1].min(), np.asarray(step_clearance).reshape(-1, 2)[:, 1].min(initial=.3))*1000), 'body_below_20mm': int(np.sum(np.asarray(step_clearance).reshape(-1, 2)[:, 0] < .020)), 'body_below_0': int(np.sum(np.asarray(step_clearance).reshape(-1, 2)[:, 0] < 0)), 'hand_below_0': int(np.sum(np.asarray(step_clearance).reshape(-1, 2)[:, 1] < 0)), 'col_active': getattr(controller, 'col_active', 0), 'col_stop': getattr(controller, 'col_stop', 0), 'goal_distance_mm': float(np.max(errors_total[np.argmin(abs(t-3)), :, 0])), 'return_error_mm': float(np.max(errors_total[-1, :, 0])), 'return_error_deg': float(np.max(errors_total[-1, :, 1])), 'episode': name, 'frames': n, 'failed_frames': int(np.sum(np.any((errors[:,:,0] > 1) | (errors[:,:,1] > .5), axis=1))), 'segments': segments,
             'filter_cutoff_hz': cutoff, 'filter_delay_ms': delay_ms, 'filter_aligned_p99_mm': aligned_p99,
             'position_error_total_mm': stats(errors_total[:,:,0]), 'rotation_error_total_deg': stats(errors_total[:,:,1]),
             'position_error_mm': stats(errors[:,:,0]), 'rotation_error_deg': stats(errors[:,:,1]), 'shoulder_wrist_max_mm': float(np.max(D)), 'manipulability_min': float(np.min(m)),
             'arm_frame_change_max_deg': float(np.max(np.abs(np.diff(q[:, 3:], axis=0))) * 180/np.pi) if n > 1 else 0., 'arm_step_change_max_deg': float(np.max(np.abs(np.asarray(changes)[:, 3:])) * 180/np.pi) if changes else 0., 'qd_max': group_max(np.asarray(velocities).reshape(-1, 17)), 'qdd_max': qdd_max, 'qdd_p99': qdd_p99,
-            'arm_accel_over_limit_fraction': over['arms'], 'accel_over_limit_fraction': over,
+            'steps_over_acceleration': int(np.sum(np.any(np.abs(a) > limits * (1 + 1e-6), axis=1))), 'arm_accel_over_limit_fraction': over['arms'], 'accel_over_limit_fraction': over,
             'joint_margin_min_deg': float(np.min(np.minimum(q[:,3:] - w.lo[3:], w.hi[3:] - q[:,3:])) * 180/np.pi),
             'torso_min': q[:,:3].min(axis=0).tolist(), 'torso_max': q[:,:3].max(axis=0).tolist(), 'acc_relaxed': getattr(controller, 'acc_relaxed', 0), 'level1_failures': controller.fail1, 'level2_failures': controller.fail2,
             'step_time_ms': {'mean': float(np.mean(timings)) if timings else 0., 'p99': float(np.percentile(timings, 99)) if timings else 0., 'max': float(np.max(timings)) if timings else 0.}}
 
 
 def compare(out):
-    for mode in ('hard', 'regression'):
+    for mode in ('hard', 'regression', 'stress', 'random'):
         files = sorted(out.glob(f'{mode}_*_summary.json'))
         if not files: continue
         print(f'\n{mode}')
@@ -145,6 +210,7 @@ def compare(out):
         for path in files:
             rows = json.loads(path.read_text())
             if not rows: continue
+            print('  clearance body/hand mm:', min(r.get('body_clearance_min_mm', float('nan')) for r in rows), min(r.get('hand_clearance_min_mm', float('nan')) for r in rows), 'below 20/body 0/hand 0:', *(sum(r.get(k, 0) for r in rows) for k in ('body_below_20mm', 'body_below_0', 'hand_below_0')), 'active/stop:', *(sum(r.get(k, 0) for r in rows) for k in ('col_active', 'col_stop')), 'steps over acceleration:', sum(r.get('steps_over_acceleration', 0) for r in rows))
             mx = lambda f: max(f(r) for r in rows)
             total_steps = sum(r['segments'] for r in rows)
             frac = '/'.join(f"{sum(r.get('accel_over_limit_fraction', {}).get(k, r.get('arm_accel_over_limit_fraction', float('nan')) if k == 'arms' else float('nan')) * r['segments'] for r in rows) / total_steps:.4f}" for k in ('lift', 'pitch', 'yaw', 'arms')) if total_steps else '0/0/0/0'
@@ -163,9 +229,10 @@ def compare(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('mode', choices=['hard', 'regression', 'compare'])
+    ap.add_argument('mode', choices=['hard', 'regression', 'stress', 'random', 'compare'])
     ap.add_argument('--method', choices=['wbc-qp', 'reach', 'scheme5'], default='wbc-qp')
     ap.add_argument('--tag', default=None)
+    ap.add_argument('--collision', action='store_true')
     ap.add_argument('--reach', type=float, default=570.)
     ap.add_argument('--filter', type=float, default=10.)
     ap.add_argument('--hz', type=float, default=200.)
@@ -190,6 +257,9 @@ def main():
         key, value = item.split('=', 1)
         if key not in allowed: ap.error(f'unknown or non-scalar parameter: {key}')
         settings[key] = type(getattr(Params(), key))(float(value))
+    if args.collision:
+        if args.method != 'wbc-qp': ap.error('--collision requires wbc-qp')
+        settings['collision'] = True
     if args.no_pref: settings['k_pref'] = 0.
     if args.no_manip: settings['k_m'] = 0.
     if args.no_smooth: settings.update(w1=0., w2=0.)
@@ -199,11 +269,16 @@ def main():
     if args.tag and (Path(args.tag).name != args.tag or args.tag in ('.', '..')): ap.error('--tag must be a name')
     episode_out = out / name
     episode_out.mkdir(exist_ok=True)
-    if args.mode == 'hard':
+    if args.mode in ('hard', 'stress', 'random'):
         base = Path(args.data) if args.data else ROOT.parent / 'ik_replay_specified'
         with (base / 'initial.csv').open(encoding='utf-8-sig', newline='') as f:
             rows = list(csv.reader(f))[1:]
-        jobs = [(args.mode, str(base / row[0]), list(map(float, row[3:20])), settings, str(episode_out), args.method, args.reach, args.hz, args.filter) for row in rows]
+        if args.mode == 'random':
+            jobs = [(args.mode, str(i), list(map(float, rows[0][3:20])), settings, str(episode_out), args.method, args.reach, args.hz, args.filter) for i in range(40)]
+        elif args.mode == 'stress':
+            jobs = [(args.mode, case, list(map(float, rows[0][3:20])), settings, str(episode_out), args.method, args.reach, args.hz, args.filter) for case in ('right_hand_to_chest', 'left_hand_to_chest', 'arms_cross', 'hands_together', 'right_hand_to_head', 'left_hand_to_column')]
+        else:
+            jobs = [(args.mode, str(base / row[0]), list(map(float, row[3:20])), settings, str(episode_out), args.method, args.reach, args.hz, args.filter) for row in rows]
     else:
         pattern = args.data or str(ROOT.parent / 'regression_trajectories/*/raw_episode_*.hdf5')
         jobs = [(args.mode, path, None, settings, str(episode_out), args.method, args.reach, args.hz, args.filter) for path in sorted(glob.glob(pattern))]
@@ -216,6 +291,8 @@ def main():
     for r in results:
         p, rot = r['position_error_total_mm'], r['rotation_error_total_deg']
         print(f'{r["episode"]:55} {r["frames"]:8d} {r["failed_frames"]:8d} {r["position_error_mm"]["max"]:.3f}/{r["rotation_error_deg"]["max"]:.3f} {p["p50"]:.3f}/{p["p99"]:.3f}/{p["max"]:.3f} {rot["p99"]:.3f}/{rot["max"]:.3f} {r["filter_delay_ms"]:.3f}/{r["filter_aligned_p99_mm"]:.3f} {r["level1_failures"]:4d}/{r["level2_failures"]:<4d}')
+    if args.mode == 'stress':
+        for r in results: print(f"{r['episode']}: goal distance {r['goal_distance_mm']:.3f} mm, return error {r['return_error_mm']:.3f} mm, orientation {r['return_error_deg']:.3f} deg, returned {r['return_error_mm'] <= 1.0 and r['return_error_deg'] <= .5}")
     print(f'{"TOTAL":55} {sum(r["frames"] for r in results):8d} {sum(r["failed_frames"] for r in results):8d}')
 
 if __name__ == '__main__': main()
