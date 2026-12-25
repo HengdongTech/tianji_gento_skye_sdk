@@ -29,7 +29,7 @@ def distance(a, b):
             np.linalg.norm(Rotation.from_matrix(b[:, :3, :3] @ a[:, :3, :3].transpose(0,2,1)).as_rotvec(), axis=1).max())
 
 class Controller:
-    def __init__(self, q_measured17, collision=False, cutoff=10.0):
+    def __init__(self, q_measured17, collision=False, cutoff=0.):  # cutoff in Hz; 0 is raw, no input filter
         q = np.asarray(q_measured17, dtype=float)
         if q.shape != (17,) or not np.isfinite(q).all(): raise ValueError('invalid measured joints')
         p = Params(collision=collision)
@@ -42,7 +42,7 @@ class Controller:
         self.acc = np.r_[p.lift_acc, np.deg2rad([p.pitch_acc_deg,p.yaw_acc_deg]), np.tile(np.deg2rad(p.arm_acc_deg),2)]
         self.speed = np.r_[p.lift_speed, np.deg2rad([p.pitch_speed_deg,p.yaw_speed_deg]), np.full(14,np.deg2rad(p.arm_speed_deg))]
         self.start = Robot().kinematics(q)[0]
-        self.filtered = self.start.copy(); self.filter = TargetFilter(self.start, cutoff)
+        self.filtered = self.start.copy(); self.filter = TargetFilter(self.start, cutoff) if cutoff else None
         self.accepted = self.start.copy(); self.a = self.start.copy(); self.b = self.start.copy()
         self.arrival = None; self.begin = 0.; self.duration = .005
         self.stale = self.expired = False
@@ -77,7 +77,7 @@ class Controller:
         if self.arrival is not None:
             self.stale = now-self.arrival > .2; self.expired = now-self.arrival > 2.
         target = self.interpolated(now)
-        previous = self.filtered.copy(); self.filtered = self.filter.step(target, DT)
+        previous = self.filtered.copy(); self.filtered = self.filter.step(target, DT) if self.filter else target
         before = self.w.q.copy(); velocity = self.w.qd_prev.copy()
         try:
             self.w.step(self.filtered, previous, DT)

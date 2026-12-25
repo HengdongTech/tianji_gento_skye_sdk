@@ -151,11 +151,12 @@ def loop(node, clock, source, controller, start=None, log=None, stop=None):
 
 
 def main(argv=None):
-    p=argparse.ArgumentParser(); p.add_argument('episode'); p.add_argument('--execute',action='store_true'); p.add_argument('--log',type=Path); p.add_argument('--speed',type=float,default=.5); p.add_argument('--seconds',type=float); p.add_argument('--source-hz',type=float,default=30); p.add_argument('--collision',action='store_true'); p.add_argument('--simulate-lag-ms',type=float,default=0)
+    p=argparse.ArgumentParser(); p.add_argument('episode'); p.add_argument('--execute',action='store_true'); p.add_argument('--log',type=Path); p.add_argument('--speed',type=float,default=.5); p.add_argument('--seconds',type=float); p.add_argument('--source-hz',type=float,default=30); p.add_argument('--filter',type=float,nargs='?',const=10.,default=0.,metavar='HZ',help='smooth hand targets (10 Hz when no value is given); off by default'); p.add_argument('--collision',action='store_true'); p.add_argument('--simulate-lag-ms',type=float,default=0)
     args=p.parse_args(argv)
     if args.execute and not args.log: p.error('--execute requires --log')
     if args.log and (args.log.suffix!='.npz' or args.log.exists() or not args.log.parent.is_dir()): p.error('--log must be a new .npz in an existing directory')
-    if not 0<args.speed<=1 or not 0<args.source_hz<=200 or (args.seconds is not None and args.seconds<=0) or args.simulate_lag_ms<0: p.error('invalid speed, source rate, duration or lag')
+    if not 0<args.speed<=1 or not 0<args.source_hz<=200 or (args.seconds is not None and args.seconds<=0) or args.simulate_lag_ms<0 or not 0<=args.filter<=30: p.error('invalid speed, source rate, duration, lag or filter')
+    print('Input filter:', f'{args.filter:g} Hz' if args.filter else 'OFF (raw targets)')
     print('Collision avoidance:', 'ON' if args.collision else 'OFF — WARNING: no self-collision avoidance',flush=True)
     source=EpisodeSource(args.episode,args.source_hz,args.speed,args.seconds)
     node=None; rclpy=None
@@ -171,7 +172,7 @@ def main(argv=None):
     log={k:[] for k in ('t','target','command','feedback','stamps','step_time','flags','lateness','source_target')}
     failure=None; controller=None
     try:
-        start=node.feedback(wait=True); controller=Controller(recorded_q(start),args.collision)
+        start=node.feedback(wait=True); controller=Controller(recorded_q(start),args.collision,args.filter)
         loop(node,Clock(),source,controller,start,log,stop)
     except (Exception, KeyboardInterrupt) as exc:
         failure=f'{type(exc).__name__}: {exc}'

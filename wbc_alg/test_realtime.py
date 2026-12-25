@@ -59,6 +59,13 @@ class Tests(unittest.TestCase):
                     c.set_target(target,now); due=now+(1/hz)*(1.1 if i%2 else .9)
                 c.step(now)
                 self.assertTrue(np.all(np.abs(c.w.qd_prev-before)<=c.acc*DT+1e-6)); before=c.w.qd_prev.copy()
+    def test_filter_is_optional(self):
+        lag=[]
+        for cutoff in (0.,10.):
+            c=Controller(Q,cutoff=cutoff); target=c.start.copy(); target[:,2,3]+=.02; c.set_target(target,0)
+            for i in range(4): c.step(i*DT)
+            lag.append(np.abs(c.filtered-c.interpolated(3*DT)).max())
+        self.assertEqual(lag[0],0); self.assertGreater(lag[1],.001)
     def test_sensor_noise_at_start(self):
         clock=FakeTime(); node=Node(clock); c=Controller(Q); rng=np.random.default_rng(0); original=node.feedback
         node.feedback=lambda wait=False: original(wait)+rng.normal(0,3e-4,21)
@@ -129,7 +136,7 @@ class Tests(unittest.TestCase):
         with patch('run_robot.time.monotonic',clock.now): log=loop(node,clock,Source(c.start,True),c,START)
         self.assertIn('ValueError',log['reason']); self.assertEqual(node.modes,[3,0]); self.assertIsNone(c.brake())
     def test_regression_dry_run(self):
-        episode=Path('/home/yu/yuchen/gento_wbc/regression_trajectories/FlipMoveLeft_20261029_1520/raw_episode_000005.hdf5')
+        episode=Path(__file__).resolve().parents[2]/'regression_trajectories/FlipMoveLeft_20261029_1520/raw_episode_000005.hdf5'
         if not episode.exists(): self.skipTest('regression episode not installed')
         result=subprocess.run([sys.executable,str(Path(__file__).with_name('run_robot.py')),str(episode),'--seconds','3'],capture_output=True,text=True,timeout=20)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
