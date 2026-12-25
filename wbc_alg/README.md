@@ -1,19 +1,18 @@
-# 方案五＋手臂長度限制
+# 雙手全身運動控制
 
-每一步只用目前和過去的目標求解。目前只用錄製資料離線測試，尚未在機器人上測試。
+這裡有兩種方法：WBC-QP，以及方案五加手臂長度限制。兩者每一步只用目前和過去的目標求解。到目前為止只用錄製資料離線測試，尚未在機器人上測試。
 
 | 檔案 | 用途 |
 |---|---|
-| `robot.py` | 機器人模型、運動學與評分限制 |
-| `make_urdf.py` | 產生評分用的 URDF |
-| `urdf/Gento_Skye_wbc.urdf` | 評分用的模型 |
+| `robot.py` | 共用機器人模型、運動學與評分限制 |
+| `target_filter.py` | 雙手目標的因果輸入濾波 |
+| `solver.py` | WBC-QP 求解 |
 | `scheme5_reach.py` | 方案五及手臂長度限制 |
+| `make_urdf.py` | 產生求解與評分用的 URDF |
 | `run.py` | 執行資料、評分及比較 |
-| `test_scheme5.py`、`test_robot.py` | 方法與模型測試 |
+| `test_robot.py`、`test_solver.py`、`test_scheme5.py`、`test_target_filter.py` | 測試模型、控制器及濾波器 |
 
 ## 共用部分
-
-執行時需保留 repo 中的 `scripts/tcp_ik`、`SDK/00040701`、`控制器/00040701/cfg_default_040701`、根目錄原始 URDF，以及對應的軌跡資料與 Python 環境。
 
 輸入是雙手 TCP 的位置與旋轉目標，以及第一幀的關節位置。每一步輸出 17 個關節速度並更新關節位置。順序為升降、pitch、yaw、左手 J1～J7、右手 J1～J7。升降以 m、m/s 表示；其他關節以 rad、rad/s 表示。頭部固定為零。
 
@@ -22,7 +21,7 @@ SDK 的位置以 mm 表示。轉成模型座標時，位置為 `p / 1000 + [0.18
 | URDF | 內容與用途 |
 |---|---|
 | 原始 `Gento_Skye_v1_mj_sdk.urdf` | 位於 repo 根目錄，來自合作者的 commit `ac90932`。由 `sim/apex_urdf.py` 從 Apex 模型產生：加入 SDK INI 的關節限位與速度、設定 mesh 路徑，並在法蘭外 7 mm 加入 `TCP_Link_L/R`。這裡不修改原檔。 |
-| 修改後 `wbc_alg/urdf/Gento_Skye_wbc.urdf` | 只移除 `<visual>` 和 `<collision>`；關節、尺寸、限制與慣性不變。評分載入此檔。 |
+| 修改後 `wbc_alg/urdf/Gento_Skye_wbc.urdf` | 只移除 `<visual>` 和 `<collision>`；關節、尺寸、限制與慣性不變。WBC-QP 與評分都載入此檔。 |
 
 Apex 來源模型 `sim/apex/Gento_Skye_v1_mj.urdf` 不在此 repo。方案五求解時不使用 URDF，而是使用 SDK 與手臂 INI。根目錄 URDF 更新後，重新產生並測試：
 
@@ -31,7 +30,96 @@ Apex 來源模型 `sim/apex/Gento_Skye_v1_mj.urdf` 不在此 repo。方案五求
 .venv/bin/python wbc_alg/test_robot.py
 ```
 
-## 方法（`scheme5_reach.py`）
+## 輸入濾波（`target_filter.py`）
+
+濾波器在控制器之前處理雙手目標，是輸入訊號處理而非 WBC 的一部分。它只使用目前及過去的目標，從第一個目標靜止開始。令 $`w=2\pi f_c`$、$`\zeta=1/\sqrt2`$，每個時間步依序更新：
+
+```math
+v\mathrel{+}=dt\,[w^2(p_t-p)-2\zeta wv],\quad p\mathrel{+}=dt\,v,
+```
+```math
+\omega\mathrel{+}=dt\,[w^2\mathrm{rotvec}(R_tR^T)-2\zeta w\omega],\quad R\leftarrow\exp(dt\,\omega)R.
+```
+
+預設截止頻率為 10 Hz；`--filter 0` 關閉濾波。以下為連續系統對恆速輸入的理論延遲 $`2\zeta/w`$：
+
+| 截止頻率 | 理論延遲 |
+|---|---:|
+| 5 Hz | 45 ms |
+| 7 Hz | 32 ms |
+| 10 Hz | 22.5 ms |
+
+`wbc` 誤差比較手部與濾波後目標，失敗幀由此判定；`total` 比較手部與原始目標，包含濾波引入的偏差，因此兩者都需要。摘要也記錄使位置誤差 p99 最小的整數樣本延遲（0～20 個樣本）及對齊後 p99；非等間隔資料以對齊時間差的中位數換算毫秒。NPZ 的 `errors` 和 `errors_total` 分別保存兩種誤差。
+
+## 方法一：WBC-QP（`solver.py`）
+
+第一層先讓雙手追蹤目標。第二層只在不改變第一層任務速度的方向，調整姿態並平滑速度。兩層都考慮關節限制。
+
+令 $`q`$ 是 17 個關節位置，$`\dot q`$ 是要求的速度，$`\dot q_{prev}`$ 是上一步速度。$`J`$ 是雙手 TCP 的雅可比，$`v`$ 是目標前饋速度與姿態誤差回授之和。位置與旋轉列分別乘 `pos_scale` 和 `rot_scale`；以下用 $`A`$、$`v_s`$ 表示縮放後的雅可比和速度。
+
+第一層求 $`\dot q_1`$：
+
+```math
+\min_{\dot q}\; \tfrac12\|A\dot q-v_s\|^2+\tfrac{\epsilon}{2}\|\dot q\|^2+\tfrac{w_1}{2}\|\dot q-\dot q_{prev}\|^2.
+```
+
+第一項追蹤雙手，第二項是正則化，第三項減少速度變化。回授增益為 `kp`，實際增益不超過 $`1/dt`$。
+
+第二層令 $`\dot q=\dot q_1+Nz`$，其中 $`N`$ 是 $`A`$ 的零空間，求：
+
+```math
+\min_z\; \tfrac12\|\dot q-v_{pref}\|_D^2+\tfrac{w_2}{2}\|\dot q-\dot q_{prev}\|_D^2-g^T\dot q,\qquad
+v_{pref}=k_{pref}(q_{pref}-q).
+```
+
+$`D`$ 是關節權重。$`q_{pref}`$ 是該軌跡第一幀的關節位置，軀幹先裁到允許範圍，之後固定。$`g`$ 是可操作度梯度；只計算各手臂自身的雅可比，低可操作度時才推動手臂。第二項平滑速度；另外以加速度盒約束限制速度變化。第一層平滑權重較小，主要平滑放在第二層。
+
+| 限制 | 值與來源 |
+|---|---|
+| 手臂位置 | J1/3/5 ±170°、J2 ±98°、J4 −145°～60°、J6 ±60°、J7 ±90°；各端縮 1.5°。來源是 SDK 手臂 INI 與 URDF。 |
+| 手腕耦合 | $`1.025\lvert J6\rvert+\lvert J7\rvert\le109°`$；原限制 110.5°，縮 1.5°。 |
+| 升降 | 0.430～0.665 m，來自方案五。 |
+| pitch、yaw | −60°～0°、±28°；由方案五的 −50°、±24° 放寬；URDF 為 −90°、±30°。 |
+| 速度 | 手臂 144°/s；升降 0.25 m/s；pitch 75°/s；yaw 55°/s。 |
+| 加速度 | 手臂 J1–J7 為 450、450、900、900、900、900、900°/s²；升降 1.5 m/s²；pitch、yaw 各 400°/s²。來源：SDK 手臂與軀幹 INI 的 AccMax。 |
+| 位置與手腕 CBF | $`\gamma=20/s`$，要求 $`\gamma dt\le1`$。 |
+
+距離邊界 $`h`$、最大減速度 $`a`$ 時，朝邊界的速度上限在 $`h\le a/\gamma^2`$ 為 $`\gamma h`$，更遠時為 $`\sqrt{2a(h-a/(2\gamma^2))}`$，再與速度上限取較小值；$`h\le0`$ 時 $`\gamma h`$ 會拉回範圍。公式使用 $`a=\mathrm{brake\_scale}\,(0.9)`$ 乘以硬體加速度限制，因為離散的 5 ms 步進比連續公式最多需要多 5% 的減速度。手腕耦合列也使用此公式，$`a=0.9\times900°/s²`$。加速度限制開啟時，兩式在接點的值與斜率相同，並為煞車保留距離。`acc_scale` 同時縮放關節及手腕的加速度，設為 0 停用並恢復原本的線性位置界限。
+
+限制優先順序為位置、速度 > 加速度 > 雙手追蹤。若某關節的加速度區間與位置／速度區間不相交，取後者中最接近上一步速度的值；若手腕列使第一層無解，該步重試時移除加速度盒。這些情況記入 `acc_relaxed`。每隻手的位置與旋轉回授分別限制在 $`\min(k_p\|e\|,\sqrt{2a_{fb}\|e\|})`$，預設線性 $`a_{fb}=2`$ m/s²、旋轉 $`a_{fb}=6`$ rad/s²，讓回授有空間煞車。
+
+每步最多求解兩次（`passes=2`）。第一次用目前姿態的雅可比；第二次用預測姿態的雅可比修正線性化誤差，保留實際回授所要求的剩餘誤差。修正誤差小於 `pass_tol` 時可提早結束。
+
+主要參數來自 `Params`：
+
+| 名稱 | 預設值 | 意義 |
+|---|---:|---|
+| `kp`, `gamma` | 40, 20 | 姿態回授與限制增益（1/s） |
+| `pos_scale`, `rot_scale` | 10, 1 | 位置與旋轉任務列的縮放 |
+| `passes`, `pass_tol` | 2, 1e-6 | 每步最多求解次數、提早結束誤差（m 或 rad） |
+| `eps`, `w1`, `w2` | 1e-6, 0.01, 1 | 第一層正則化、兩層平滑權重 |
+| `k_pref`, `k_m` | 2, 1 | 姿態偏好增益（1/s）、可操作度增益 |
+| `m_ref`, `m_low`, `m_high` | 0.04, 0.015, 0.030 | 可操作度梯度正規化及作用範圍 |
+| `svd_tol`, `relax`, `det_guard` | 1e-6, 1e-7, 1e-16 | 零空間相對截斷、第二層限制鬆弛、梯度行列式下限 |
+| `lift_weight`, `torso_weight`, `arm_weight` | 12, 1, 0.1 | 升降、pitch/yaw、手臂的姿態權重 |
+| `brake_scale` | 0.9 | 煞車規劃使用的硬體加速度限制比例 |
+| `acc_scale`, `a_fb_lin`, `a_fb_rot` | 1, 2, 6 | 加速度縮放、位置與旋轉回授煞車上限 |
+| `arm_acc_deg`, `lift_acc`, `pitch_acc_deg`, `yaw_acc_deg` | (450, 450, 900, 900, 900, 900, 900), 1.5, 400, 400 | 上表加速度限制 |
+| `arm_speed_deg`, `lift_speed`, `pitch_speed_deg`, `yaw_speed_deg` | 144, 0.25, 75, 55 | 上表速度限制 |
+| `arm_margin_deg`, `wrist_limit_deg`, `wrist_margin_deg`, `wrist_ratio` | 1.5, 110.5, 1.5, 1.025 | 手臂邊界及手腕耦合限制 |
+| `lift_min/max`, `pitch_min/max_deg`, `yaw_min/max_deg` | 0.430/0.665, −60/0, −28/28 | 軀幹位置限制 |
+| `arm_min_deg`, `arm_max_deg` | (−170, −98, −170, −145, −170, −60, −90), (170, 98, 170, 60, 170, 60, 90) | 手臂原始位置上下限 |
+
+執行 WBC-QP：
+
+```bash
+.venv/bin/python wbc_alg/run.py hard --method wbc-qp
+.venv/bin/python wbc_alg/run.py regression --method wbc-qp
+```
+
+尚未實作自碰撞、動力學或硬體控制。
+
+## 方法二：方案五＋手臂長度限制（`scheme5_reach.py`）
 
 方案五是合作者的方法，本身沒有修改。這裡在外層加入軀幹投影，讓雙手目標盡量保持在手臂可達距離內，再由方案五追蹤雙臂。
 
@@ -44,11 +132,11 @@ Apex 來源模型 `sim/apex/Gento_Skye_v1_mj.urdf` 不在此 repo。方案五求
 
 投影的目標與限制為：
 
-$$
+```math
 \min_b\;\|S^{-1}(b-\hat b)\|^2,\qquad D_L(b),D_R(b)\le 570\ \mathrm{mm}.
-$$
+```
 
-$b$ 是軀幹位置，$\hat b$ 是低通後的期望，$S=\operatorname{diag}(10,2,2)$ 是軀幹尺度；$D_L,D_R$ 是左右手由目標推算的肩腕距離。投影也受軀幹範圍和單步限制約束。距離限制允許鬆弛，但有很重的懲罰，並以局部線性化迭代求解。
+$`b`$ 是軀幹位置，$`\hat b`$ 是低通後的期望，$`S=\mathrm{diag}(10,2,2)`$ 是軀幹尺度；$`D_L,D_R`$ 是左右手由目標推算的肩腕距離。投影也受軀幹範圍和單步限制約束。距離限制允許鬆弛，但有很重的懲罰，並以局部線性化迭代求解。
 
 預設 570 mm 小於完整伸長的 602.08 mm，依七個失敗資料集選定。以下是既有測試：570、575、595 為 200 Hz，共 61,789 步；580、585 為原始時間，共 56,557 幀；僅運動學。
 
@@ -71,13 +159,15 @@ $b$ 是軀幹位置，$\hat b$ 是低通後的期望，$S=\operatorname{diag}(10
 
 ```bash
 .venv/bin/python wbc_alg/test_robot.py
+.venv/bin/python wbc_alg/test_solver.py
 .venv/bin/python wbc_alg/test_scheme5.py
+.venv/bin/python wbc_alg/test_target_filter.py
 .venv/bin/python wbc_alg/run.py hard --jobs 7
 .venv/bin/python wbc_alg/run.py compare --out wbc_alg/out
 ```
 
-`hard` 使用指定的困難資料，`regression` 使用回歸資料。`--method` 可選 `reach`（預設）或 `scheme5`；`--data` 指定 hard 資料目錄或 regression 的 HDF5 glob；`--jobs` 指定進程數；`--out` 指定輸出目錄；`--tag NAME` 在摘要與 NPZ 目錄名稱後加入標籤。
+`hard` 使用指定的困難資料，`regression` 使用回歸資料。`--method` 可選 `wbc-qp`（預設）、`reach`、`scheme5`。`--data` 指定 hard 資料目錄或 regression 的 HDF5 glob；`--jobs` 指定進程數；`--out` 指定輸出目錄；`--tag NAME` 在摘要與 NPZ 目錄名稱後加入標籤，方便並列比較。`--set kp=40` 等可覆寫 WBC-QP 的數值參數；`--no-pref`、`--no-manip`、`--no-smooth` 分別停用姿態偏好、可操作度項與平滑項。
 
-`--hz` 預設 200：位置線性插值、旋轉球面插值至固定時間網格，每點執行一步。設為 0 使用原始時間，每幀一步。
+`--hz` 預設 200：位置線性插值、旋轉球面插值至固定時間網格，每點執行一步。設為 0 使用原始時間；WBC-QP 保留子步，方案五每幀一步。
 
-任一手的位置誤差超過 1 mm 或旋轉誤差超過 0.5°，該幀計為失敗。位置誤差、失敗幀與關節餘量用同一模型及限制衡量；加速度超限比例分別以升降、pitch、yaw 與手臂硬體加速度計算，相對容差為 1e-6。摘要存為 `{mode}_{method}_summary.json`，每集 NPZ 存於 `{mode}_{method}/`，包含時間、關節、速度、誤差、肩腕距離及可操作度。`compare` 印出輸出目錄中已有摘要的比較。
+任一手的位置誤差超過 1 mm 或旋轉誤差超過 0.5°，該幀計為失敗。位置誤差、失敗幀與關節餘量用同一機器人模型及限制衡量；加速度超限比例分別以升降、pitch、yaw 與手臂硬體加速度計算，相對容差為 1e-6。摘要存為 `{mode}_{method}_summary.json`，每集 NPZ 存於 `{mode}_{method}/`，包含時間、關節、速度、誤差、肩腕距離及可操作度。`compare` 印出輸出目錄中已有摘要的比較。
