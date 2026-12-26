@@ -1,0 +1,13 @@
+{
+  "n": 781,
+  "projected_vs_off": {
+    "lift_mm": 0.0,
+    "angle_deg": 0.0,
+    "frames_above_1e_8": 0
+  },
+  "projected_vs_live": {
+    "lift_mm": 3.6492089350304013e-06,
+    "angle_deg": 3.3375863286797095e-05,
+    "frames_above_1e_8": 781
+  }
+}

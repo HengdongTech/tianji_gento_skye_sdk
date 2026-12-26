@@ -1,0 +1,3 @@
+name=000049 mode=--execute speed=1 reason=completed
+online_ik=1306/1306 solve_ms_mean_max=9.58949/33.5549 raw_max_mm_deg=0.00663433/0.0017377 correction_max_deg=0.406308
+sent=6162 playback_ticks=5455 waits=30 max_arm_step_deg=0.4176 max_acc_ratio=0.625095 playback_s=27.7226 mean_publish_hz=196.771 gap_max_ms=17.7662 max_local_delay_ms=730.704 input_span_s=26.6803

@@ -1,0 +1,37 @@
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=interrupted
+online_ik=501/1306 solve_ms_mean_max=1.51178/2.68183 raw_max_mm_deg=0.00626321/0.00149711 correction_max_deg=0
+sent=2548 playback_ticks=2004 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=139.008
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=invalid IK sequence or data
+online_ik=500/1306 solve_ms_mean_max=1.53569/2.6549 raw_max_mm_deg=0.00626321/0.00149711 correction_max_deg=0
+sent=2544 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=139.008
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=invalid IK sequence or data
+online_ik=500/1306 solve_ms_mean_max=1.49045/2.60892 raw_max_mm_deg=0.00626321/0.00149711 correction_max_deg=0
+sent=2544 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=139.008
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=injected feedback failure
+online_ik=50/1306 solve_ms_mean_max=1.45782/1.94133 raw_max_mm_deg=0.00626321/0.00127742 correction_max_deg=0
+sent=700 playback_ticks=199 waits=0 max_arm_step_deg=0.0775661 max_acc_ratio=0.0693498 max_local_delay_ms=0
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=IK worker EOF or invalid frame length
+online_ik=500/1306 solve_ms_mean_max=1.52809/3.0071 raw_max_mm_deg=0.00626321/0.00149711 correction_max_deg=0
+sent=2544 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=139.008
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --clock
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--clock speed=1 reason=online IK timeout
+online_ik=12/1306 solve_ms_mean_max=1.78541/2.54109 raw_max_mm_deg=0.00626321/0.00127742 correction_max_deg=0
+sent=598 playback_ticks=56 waits=8 max_arm_step_deg=0.00274672 max_acc_ratio=0.122076 playback_s=0.280123 mean_publish_hz=199.913 gap_max_ms=6.93094 max_local_delay_ms=0
+
+All producer, interruption and feedback failure tests passed

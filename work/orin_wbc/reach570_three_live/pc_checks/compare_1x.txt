@@ -1,0 +1,12 @@
+flip71 sent.csv old (3914, 44) new (3914, 44)
+Ignored wall-clock/compute times at zero-based columns [0, 1] max |delta| = 0.0
+flip71 ik.csv old (781, 71) new (781, 71)
+Ignored wall-clock/compute times at zero-based columns [1, 2] max |delta| = 0.0
+000049 sent.csv old (6128, 44) new (6128, 44)
+Ignored wall-clock/compute times at zero-based columns [0, 1] max |delta| = 0.0
+000049 ik.csv old (1306, 71) new (1306, 71)
+Ignored wall-clock/compute times at zero-based columns [1, 2] max |delta| = 0.0
+000001 sent.csv old (4397, 44) new (4397, 44)
+Ignored wall-clock/compute times at zero-based columns [0, 1] max |delta| = 0.0
+000001 ik.csv old (897, 71) new (897, 71)
+Ignored wall-clock/compute times at zero-based columns [1, 2] max |delta| = 0.0

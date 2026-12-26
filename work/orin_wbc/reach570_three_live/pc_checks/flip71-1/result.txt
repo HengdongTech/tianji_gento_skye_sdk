@@ -1,0 +1,3 @@
+name=flip71 mode=--verify speed=1 reason=completed
+online_ik=781/781 solve_ms_mean_max=1.43771/5.25036 raw_max_mm_deg=0.00626705/0.00159769 correction_max_deg=0.20162
+sent=3914 playback_ticks=3212 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.418197 max_local_delay_ms=373.699

@@ -1,0 +1,167 @@
+Joint tracking checks passed (19 axes, hold and run)
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | flip71 --verify
+Home offset (lift mm / angle deg) 0 / 0.0880929
+name=flip71 mode=--verify speed=1 reason=completed
+online_ik=781/781 solve_ms_mean_max=1.27085/2.6715 raw_max_mm_deg=0.00626705/0.00159769 correction_max_deg=0.20162
+sent=3914 playback_ticks=3212 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.418197 max_local_delay_ms=373.699
+在线原解对滤波目标，最大 0.006 mm / 0.002°，超过 1 mm 或 0.5° 共 0/781 步
+下发指令对滤波目标（按输入时刻，包含平滑和局部限速延迟），最大 141.241 mm / 55.741°，超过 1 mm 或 0.5° 共 763/781 步
+下发指令对滤波目标（按下发路径进度对齐），最大 8.435 mm / 2.724°，超过 1 mm 或 0.5° 共 697/781 步
+目标进度与下发进度最大差 581.0 ms，按录制时间轴计算
+本次使用模拟接口。
+ONLINE Scheme5 + 570 mm | 0.25x | 50 Hz IK / 200 Hz output | gripper I/O OFF | flip71 --verify
+Home offset (lift mm / angle deg) 0 / 0.0880929
+name=flip71 mode=--verify speed=0.25 reason=completed
+online_ik=3121/3121 solve_ms_mean_max=0.627159/3.00368 raw_max_mm_deg=0.00626694/0.00155161 correction_max_deg=0.231251
+sent=13254 playback_ticks=12552 waits=0 max_arm_step_deg=0.302436 max_acc_ratio=0.236531
+在线原解对滤波目标，最大 0.006 mm / 0.002°，超过 1 mm 或 0.5° 共 0/3121 步
+下发指令对滤波目标（按平滑延迟 33 拍对齐），最大 3.340 mm / 0.482°，超过 1 mm 或 0.5° 共 100/3121 步
+本次使用模拟接口。
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | flip71 --verify
+Home offset (lift mm / angle deg) 0 / 0.0880929
+name=flip71 mode=--verify speed=1 reason=interrupted
+online_ik=501/781 solve_ms_mean_max=1.22353/2.18892 raw_max_mm_deg=0.00626705/0.00159769 correction_max_deg=0.20162
+sent=2555 playback_ticks=2004 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=373.699
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | flip71 --verify
+Home offset (lift mm / angle deg) 0 / 0.0880929
+name=flip71 mode=--verify speed=1 reason=invalid IK sequence or data
+online_ik=500/781 solve_ms_mean_max=1.22166/2.41573 raw_max_mm_deg=0.00626705/0.00159769 correction_max_deg=0.20162
+sent=2550 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=373.699
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | flip71 --verify
+Home offset (lift mm / angle deg) 0 / 0.0880929
+name=flip71 mode=--verify speed=1 reason=invalid IK sequence or data
+online_ik=500/781 solve_ms_mean_max=1.24339/3.68791 raw_max_mm_deg=0.00626705/0.00159769 correction_max_deg=0.20162
+sent=2550 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=373.699
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | flip71 --verify
+Home offset (lift mm / angle deg) 0 / 0.0880929
+name=flip71 mode=--verify speed=1 reason=injected feedback failure
+online_ik=50/781 solve_ms_mean_max=1.29002/1.74036 raw_max_mm_deg=0.00626705/0.00128041 correction_max_deg=0
+sent=700 playback_ticks=199 waits=0 max_arm_step_deg=0.0585176 max_acc_ratio=0.066482 max_local_delay_ms=0
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | flip71 --verify
+Home offset (lift mm / angle deg) 0 / 0.0880929
+name=flip71 mode=--verify speed=1 reason=IK worker EOF or invalid frame length
+online_ik=500/781 solve_ms_mean_max=1.31647/4.9966 raw_max_mm_deg=0.00626705/0.00159769 correction_max_deg=0.20162
+sent=2550 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=373.699
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | flip71 --clock
+Home offset (lift mm / angle deg) 0 / 0.0880929
+name=flip71 mode=--clock speed=1 reason=online IK timeout
+online_ik=12/781 solve_ms_mean_max=1.74/2.08276 raw_max_mm_deg=0.00626388/0.00128041 correction_max_deg=0
+sent=599 playback_ticks=57 waits=9 max_arm_step_deg=0.00144891 max_acc_ratio=0.0643961 playback_s=0.28505 mean_publish_hz=199.965 gap_max_ms=7.54786 max_local_delay_ms=0
+
+All producer, interruption and feedback failure tests passed
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=completed
+online_ik=1306/1306 solve_ms_mean_max=1.52013/4.11567 raw_max_mm_deg=0.00663459/0.00173776 correction_max_deg=0.406295
+sent=6128 playback_ticks=5426 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.627074 max_local_delay_ms=733.176
+在线原解对滤波目标，最大 0.007 mm / 0.002°，超过 1 mm 或 0.5° 共 0/1306 步
+下发指令对滤波目标（按输入时刻，包含平滑和局部限速延迟），最大 326.653 mm / 93.185°，超过 1 mm 或 0.5° 共 1290/1306 步
+下发指令对滤波目标（按下发路径进度对齐），最大 9.566 mm / 2.677°，超过 1 mm 或 0.5° 共 1113/1306 步
+目标进度与下发进度最大差 943.3 ms，按录制时间轴计算
+本次使用模拟接口。
+ONLINE Scheme5 + 570 mm | 0.25x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=0.25 reason=completed
+online_ik=5221/5221 solve_ms_mean_max=0.729467/4.60071 raw_max_mm_deg=0.00663172/0.00173658 correction_max_deg=0.406546
+sent=21654 playback_ticks=20952 waits=0 max_arm_step_deg=0.211548 max_acc_ratio=0.289997
+在线原解对滤波目标，最大 0.007 mm / 0.002°，超过 1 mm 或 0.5° 共 0/5221 步
+下发指令对滤波目标（按平滑延迟 33 拍对齐），最大 6.741 mm / 0.721°，超过 1 mm 或 0.5° 共 117/5221 步
+本次使用模拟接口。
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=interrupted
+online_ik=501/1306 solve_ms_mean_max=1.52218/4.76363 raw_max_mm_deg=0.00626321/0.00149711 correction_max_deg=0
+sent=2548 playback_ticks=2004 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=139.008
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=invalid IK sequence or data
+online_ik=500/1306 solve_ms_mean_max=1.4705/2.09177 raw_max_mm_deg=0.00626321/0.00149711 correction_max_deg=0
+sent=2544 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=139.008
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=invalid IK sequence or data
+online_ik=500/1306 solve_ms_mean_max=1.55659/2.21282 raw_max_mm_deg=0.00626321/0.00149711 correction_max_deg=0
+sent=2544 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=139.008
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=injected feedback failure
+online_ik=50/1306 solve_ms_mean_max=1.45336/1.88818 raw_max_mm_deg=0.00626321/0.00127742 correction_max_deg=0
+sent=700 playback_ticks=199 waits=0 max_arm_step_deg=0.0775661 max_acc_ratio=0.0693498 max_local_delay_ms=0
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --verify
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--verify speed=1 reason=IK worker EOF or invalid frame length
+online_ik=500/1306 solve_ms_mean_max=1.51144/2.04557 raw_max_mm_deg=0.00626321/0.00149711 correction_max_deg=0
+sent=2544 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=139.008
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000049 --clock
+Home offset (lift mm / angle deg) 0 / 0.181597
+name=000049 mode=--clock speed=1 reason=online IK timeout
+online_ik=12/1306 solve_ms_mean_max=1.88512/2.38452 raw_max_mm_deg=0.00626321/0.00127742 correction_max_deg=0
+sent=599 playback_ticks=57 waits=9 max_arm_step_deg=0.00282724 max_acc_ratio=0.125655 playback_s=0.285066 mean_publish_hz=199.953 gap_max_ms=5.42673 max_local_delay_ms=0
+
+All producer, interruption and feedback failure tests passed
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000001 --verify
+Home offset (lift mm / angle deg) 0 / 0.212464
+name=000001 mode=--verify speed=1 reason=completed
+online_ik=897/897 solve_ms_mean_max=1.52407/3.81914 raw_max_mm_deg=0.00675404/0.00153881 correction_max_deg=0.732132
+sent=4397 playback_ticks=3695 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.521962 max_local_delay_ms=318.321
+在线原解对滤波目标，最大 0.007 mm / 0.002°，超过 1 mm 或 0.5° 共 0/897 步
+下发指令对滤波目标（按输入时刻，包含平滑和局部限速延迟），最大 222.867 mm / 61.734°，超过 1 mm 或 0.5° 共 868/897 步
+下发指令对滤波目标（按下发路径进度对齐），最大 12.927 mm / 2.752°，超过 1 mm 或 0.5° 共 798/897 步
+目标进度与下发进度最大差 526.8 ms，按录制时间轴计算
+本次使用模拟接口。
+ONLINE Scheme5 + 570 mm | 0.25x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000001 --verify
+Home offset (lift mm / angle deg) 0 / 0.212464
+name=000001 mode=--verify speed=0.25 reason=completed
+online_ik=3585/3585 solve_ms_mean_max=0.748377/3.83946 raw_max_mm_deg=0.00675345/0.00150467 correction_max_deg=0.730606
+sent=15110 playback_ticks=14408 waits=0 max_arm_step_deg=0.39533 max_acc_ratio=0.542204
+在线原解对滤波目标，最大 0.007 mm / 0.002°，超过 1 mm 或 0.5° 共 0/3585 步
+下发指令对滤波目标（按平滑延迟 33 拍对齐），最大 9.066 mm / 1.178°，超过 1 mm 或 0.5° 共 200/3585 步
+本次使用模拟接口。
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000001 --verify
+Home offset (lift mm / angle deg) 0 / 0.212464
+name=000001 mode=--verify speed=1 reason=interrupted
+online_ik=501/897 solve_ms_mean_max=1.60213/4.68703 raw_max_mm_deg=0.00625725/0.00142119 correction_max_deg=0.357322
+sent=2557 playback_ticks=2004 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=294.67
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000001 --verify
+Home offset (lift mm / angle deg) 0 / 0.212464
+name=000001 mode=--verify speed=1 reason=invalid IK sequence or data
+online_ik=500/897 solve_ms_mean_max=1.58914/3.17732 raw_max_mm_deg=0.00625725/0.00142119 correction_max_deg=0.357322
+sent=2553 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=294.67
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000001 --verify
+Home offset (lift mm / angle deg) 0 / 0.212464
+name=000001 mode=--verify speed=1 reason=invalid IK sequence or data
+online_ik=500/897 solve_ms_mean_max=1.57191/2.64571 raw_max_mm_deg=0.00625725/0.00142119 correction_max_deg=0.357322
+sent=2553 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=294.67
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000001 --verify
+Home offset (lift mm / angle deg) 0 / 0.212464
+name=000001 mode=--verify speed=1 reason=injected feedback failure
+online_ik=50/897 solve_ms_mean_max=1.64174/2.84413 raw_max_mm_deg=0.00625725/0.00128111 correction_max_deg=0
+sent=700 playback_ticks=199 waits=0 max_arm_step_deg=0.0132082 max_acc_ratio=0.0252331 max_local_delay_ms=0
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000001 --verify
+Home offset (lift mm / angle deg) 0 / 0.212464
+name=000001 mode=--verify speed=1 reason=IK worker EOF or invalid frame length
+online_ik=500/897 solve_ms_mean_max=1.61537/2.7701 raw_max_mm_deg=0.00625725/0.00142119 correction_max_deg=0.357322
+sent=2553 playback_ticks=2000 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.9 max_local_delay_ms=294.67
+
+ONLINE Scheme5 + 570 mm | 1x | 50 Hz IK / 200 Hz output | gripper I/O OFF | 000001 --clock
+Home offset (lift mm / angle deg) 0 / 0.212464
+name=000001 mode=--clock speed=1 reason=online IK timeout
+online_ik=12/897 solve_ms_mean_max=1.94369/3.02491 raw_max_mm_deg=0.00625725/0.00127751 correction_max_deg=0
+sent=598 playback_ticks=56 waits=8 max_arm_step_deg=0.00273016 max_acc_ratio=0.16226 playback_s=0.280029 mean_publish_hz=199.979 gap_max_ms=6.11045 max_local_delay_ms=0
+
+All producer, interruption and feedback failure tests passed
+Passed 6 simulated replays and 18 fault cases. Logs  <temporary workspace>/output

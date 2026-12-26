@@ -1,0 +1,29 @@
+online_tests/000001-1x-clock.j8B2G94q/result.txt
+name=000001 mode=--clock speed=1 reason=completed
+online_ik=897/897 solve_ms_mean_max=9.02699/41.7065 raw_max_mm_deg=0.00678184/0.00156876 correction_max_deg=0.714424
+sent=4393 playback_ticks=3691 waits=8 max_arm_step_deg=0.4176 max_acc_ratio=0.51462 playback_s=18.52 mean_publish_hz=199.298 gap_max_ms=17.8341 max_local_delay_ms=294.059 input_span_s=18.0225
+
+online_tests/000049-1x-clock.ZjeASEL4/result.txt
+name=000049 mode=--clock speed=1 reason=completed
+online_ik=1306/1306 solve_ms_mean_max=8.91602/21.9372 raw_max_mm_deg=0.0066644/0.00173772 correction_max_deg=0.405899
+sent=6132 playback_ticks=5430 waits=4 max_arm_step_deg=0.4176 max_acc_ratio=0.619969 playback_s=27.1981 mean_publish_hz=199.646 gap_max_ms=14.9598 max_local_delay_ms=733.464 input_span_s=26.168
+
+online_tests/flip71-1x-clock.89oIMQFw/result.txt
+name=flip71 mode=--clock speed=1 reason=completed
+online_ik=781/781 solve_ms_mean_max=7.96226/25.0295 raw_max_mm_deg=0.00629996/0.00159704 correction_max_deg=0.201784
+sent=3925 playback_ticks=3223 waits=11 max_arm_step_deg=0.4176 max_acc_ratio=0.422529 playback_s=16.1749 mean_publish_hz=199.26 gap_max_ms=14.8413 max_local_delay_ms=374.662 input_span_s=15.7069
+
+online_tests/clock.YypLAzBt/000001/result.txt
+name=000001 mode=--clock reason=completed
+online_ik=3585/3585 solve_ms_mean_max=6.0093/28.165 raw_max_mm_deg=0.00678138/0.001505 correction_max_deg=0.712095
+sent=15115 playback_ticks=14413 waits=5 max_arm_step_deg=0.395031 max_acc_ratio=0.541705 playback_s=72.1816 mean_publish_hz=199.677 gap_max_ms=15.929
+
+online_tests/clock.YypLAzBt/000049/result.txt
+name=000049 mode=--clock reason=completed
+online_ik=5221/5221 solve_ms_mean_max=6.09032/40.7717 raw_max_mm_deg=0.00666164/0.00173701 correction_max_deg=0.406145
+sent=21685 playback_ticks=20983 waits=31 max_arm_step_deg=0.211442 max_acc_ratio=0.290283 playback_s=105.158 mean_publish_hz=199.539 gap_max_ms=19.0344
+
+online_tests/clock.YypLAzBt/flip71/result.txt
+name=flip71 mode=--clock reason=completed
+online_ik=3121/3121 solve_ms_mean_max=5.48268/27.2246 raw_max_mm_deg=0.00629931/0.00155396 correction_max_deg=0.230447
+sent=13260 playback_ticks=12558 waits=6 max_arm_step_deg=0.302792 max_acc_ratio=0.237011 playback_s=63.046 mean_publish_hz=199.188 gap_max_ms=16.7675

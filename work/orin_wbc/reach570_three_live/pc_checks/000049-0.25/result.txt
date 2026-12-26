@@ -1,0 +1,3 @@
+name=000049 mode=--verify speed=0.25 reason=completed
+online_ik=5221/5221 solve_ms_mean_max=0.793492/3.42024 raw_max_mm_deg=0.00663172/0.00173658 correction_max_deg=0.406546
+sent=21654 playback_ticks=20952 waits=0 max_arm_step_deg=0.211548 max_acc_ratio=0.289997

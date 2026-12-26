@@ -1,0 +1,205 @@
+{
+  "version": "3.17.0",
+  "assets": {
+    "collision.mjb": "208dae242d3e19ddbb369409370b3b7414d242fc03b261c3656895f1bc2b14f1",
+    "collision_pairs.txt": "4247cb82b718c3549f672bcac767bb2446b96d444dea6ada38961a958aa59f1a"
+  },
+  "flip71": {
+    "raw": {
+      "body": {
+        "mm": 31.25411867824326,
+        "t_s": 10.28,
+        "index": 514,
+        "pair": "L3 torso3",
+        "under": 0
+      },
+      "hand": {
+        "mm": 3.6670376673252068,
+        "t_s": 9.44,
+        "index": 472,
+        "pair": "Lfinger Rmount",
+        "under": 7
+      }
+    },
+    "corrected": {
+      "body": {
+        "mm": 31.25411867824326,
+        "t_s": 10.28,
+        "index": 514,
+        "pair": "L3 torso3",
+        "under": 0
+      },
+      "hand": {
+        "mm": 11.000138907924642,
+        "t_s": 9.26,
+        "index": 463,
+        "pair": "Lgrip Rmount",
+        "under": 0
+      }
+    },
+    "sent": {
+      "body": {
+        "mm": 33.67103992555794,
+        "t_s": 8.851586398999999,
+        "index": 1753,
+        "pair": "L3 torso3",
+        "under": 0
+      },
+      "hand": {
+        "mm": 11.591832199380049,
+        "t_s": 9.908346984000001,
+        "index": 1963,
+        "pair": "Lfinger Rmount",
+        "under": 0
+      }
+    },
+    "feedback": {
+      "body": {
+        "mm": 34.1622666673748,
+        "t_s": 8.921615908,
+        "index": 1767,
+        "pair": "L3 torso3",
+        "under": 0
+      },
+      "hand": {
+        "mm": 14.352612244556553,
+        "t_s": 9.958385806999999,
+        "index": 1973,
+        "pair": "Lfinger Rmount",
+        "under": 0
+      }
+    }
+  },
+  "000049": {
+    "raw": {
+      "body": {
+        "mm": 31.393188259089147,
+        "t_s": 24.32,
+        "index": 1216,
+        "pair": "torso3 mast",
+        "under": 0
+      },
+      "hand": {
+        "mm": -0.049871837848944306,
+        "t_s": 18.04,
+        "index": 902,
+        "pair": "Lfinger Rfinger",
+        "under": 14
+      }
+    },
+    "corrected": {
+      "body": {
+        "mm": 31.393188259089147,
+        "t_s": 24.32,
+        "index": 1216,
+        "pair": "torso3 mast",
+        "under": 0
+      },
+      "hand": {
+        "mm": 10.999976644870706,
+        "t_s": 18.5,
+        "index": 925,
+        "pair": "Lfinger Rfinger",
+        "under": 0
+      }
+    },
+    "sent": {
+      "body": {
+        "mm": 32.572202080367866,
+        "t_s": 25.880177762,
+        "index": 5092,
+        "pair": "torso3 mast",
+        "under": 0
+      },
+      "hand": {
+        "mm": 10.755895410099217,
+        "t_s": 18.646186652,
+        "index": 3674,
+        "pair": "Lfinger Rfinger",
+        "under": 0
+      }
+    },
+    "feedback": {
+      "body": {
+        "mm": 33.21492401199379,
+        "t_s": 26.091594181999998,
+        "index": 5133,
+        "pair": "torso3 mast",
+        "under": 0
+      },
+      "hand": {
+        "mm": 13.375594918207891,
+        "t_s": 19.02823462,
+        "index": 3749,
+        "pair": "Lfinger Rfinger",
+        "under": 0
+      }
+    }
+  },
+  "000001": {
+    "raw": {
+      "body": {
+        "mm": 17.38041341017848,
+        "t_s": 17.36,
+        "index": 868,
+        "pair": "L5 torso2",
+        "under": 28
+      },
+      "hand": {
+        "mm": 5.17100587683376,
+        "t_s": 9.14,
+        "index": 457,
+        "pair": "Lfinger Rfinger",
+        "under": 0
+      }
+    },
+    "corrected": {
+      "body": {
+        "mm": 24.999999978255808,
+        "t_s": 17.32,
+        "index": 866,
+        "pair": "L5 torso2",
+        "under": 0
+      },
+      "hand": {
+        "mm": 10.99996888895492,
+        "t_s": 9.02,
+        "index": 451,
+        "pair": "Lfinger Rfinger",
+        "under": 0
+      }
+    },
+    "sent": {
+      "body": {
+        "mm": 24.64238684126396,
+        "t_s": 18.528913946,
+        "index": 3629,
+        "pair": "L5 torso2",
+        "under": 0
+      },
+      "hand": {
+        "mm": 11.684982841519718,
+        "t_s": 9.990446654,
+        "index": 1964,
+        "pair": "Lfinger Rfinger",
+        "under": 0
+      }
+    },
+    "feedback": {
+      "body": {
+        "mm": 20.577308269278543,
+        "t_s": 18.339628454,
+        "index": 3597,
+        "pair": "L5 torso2",
+        "under": 0
+      },
+      "hand": {
+        "mm": 12.750678999579277,
+        "t_s": 10.115519942,
+        "index": 1989,
+        "pair": "Lfinger Rgrip",
+        "under": 0
+      }
+    }
+  }
+}

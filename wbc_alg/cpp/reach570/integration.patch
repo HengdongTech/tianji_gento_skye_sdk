@@ -1,0 +1,110 @@
+diff --git a/wbc_alg/cpp/CMakeLists.txt b/wbc_alg/cpp/CMakeLists.txt
+index 4f392d2f60542166103e350292d237a2b43aedfd..0bcf132792e459b4df099b3cbd722648f3dacfc2 100644
+--- a/wbc_alg/cpp/CMakeLists.txt
++++ b/wbc_alg/cpp/CMakeLists.txt
+@@ -57,6 +57,8 @@ foreach(tool wbc_replay collision_probe solver_probe)
+   endif()
+   target_link_libraries(${tool} PRIVATE skye)
+ endforeach()
++add_executable(reach570_check reach570.cpp)
++target_link_libraries(reach570_check PRIVATE skye)
+ if(WBC_ROS2)
+   find_package(ament_cmake REQUIRED)
+   find_package(rclcpp REQUIRED)
+@@ -67,6 +69,19 @@ if(WBC_ROS2)
+   target_compile_definitions(wbc_ros PRIVATE WBC_ROS2)
+   target_link_libraries(wbc_ros skye)
+   ament_target_dependencies(wbc_ros rclcpp sensor_msgs std_msgs marvin_msgs)
++  add_executable(reach570_ros reach570.cpp ros_transport.cpp)
++  target_compile_definitions(reach570_ros PRIVATE WBC_ROS2)
++  target_link_libraries(reach570_ros skye)
++  ament_target_dependencies(reach570_ros rclcpp sensor_msgs std_msgs marvin_msgs)
+ endif()
+ add_executable(test_control test_control.cpp)
+ target_link_libraries(test_control PRIVATE skye)
++
++add_executable(reach_online_check reach_online.cpp)
++target_link_libraries(reach_online_check PRIVATE skye)
++if(WBC_ROS2)
++  add_executable(reach_online_ros reach_online.cpp ros_transport.cpp)
++  target_compile_definitions(reach_online_ros PRIVATE WBC_ROS2)
++  target_link_libraries(reach_online_ros skye)
++  ament_target_dependencies(reach_online_ros rclcpp sensor_msgs std_msgs marvin_msgs)
++endif()
+diff --git a/wbc_alg/cpp/collision.cpp b/wbc_alg/cpp/collision.cpp
+index 465a47e95fbe5858e74c6d1a5ba8c2b21b1d11f6..4a7db032dac6342736cfc66522fb6ff856dc9e45 100644
+--- a/wbc_alg/cpp/collision.cpp
++++ b/wbc_alg/cpp/collision.cpp
+@@ -218,7 +218,10 @@ Query Collision::query(const Vec& q, double distmax) {
+     return out;
+ }
+
+-bool Collision::stop_safe(const Vec& q, const Vec& qd, const Limits& l, const Query& current) {
++bool Collision::stop_safe(const Vec& q, const Vec& qd, const Limits& l, const Query& current,
++                          double body_min, double hand_min) {
++    if (!(body_min>=d_stop && body_min<=max_distance &&
++          hand_min>=d_stop_hand && hand_min<=max_distance)) return false;
+     if (!q.allFinite() || !qd.allFinite() || !l.acc.allFinite() || l.acc.minCoeff() <= 0 ||
+         !(l.brake_scale > 0) || !std::isfinite(l.brake_scale) ||
+         l.C.rows() != n_wrist || l.C.cols() != n_joints ||
+@@ -227,7 +230,7 @@ bool Collision::stop_safe(const Vec& q, const Vec& qd, const Limits& l, const Qu
+
+     auto& c = *impl_;
+     for (int i = 0; i < n_pairs; ++i)
+-        c.threshold[i] = c.pairs[i].hand ? d_stop_hand : d_stop;
++        c.threshold[i] = c.pairs[i].hand ? hand_min : body_min;
+     for (std::size_t j = 0; j < current.ids.size(); ++j) {
+         auto& d = c.threshold.at(current.ids[j]);
+         d = std::min(d, current.distances[j]);
+diff --git a/wbc_alg/cpp/collision.hpp b/wbc_alg/cpp/collision.hpp
+index 4130ce2cadab2a3bb0d489276cb9e8adce209701..0eb974a9fbe192dce948a027f03916dff11f04f8 100644
+--- a/wbc_alg/cpp/collision.hpp
++++ b/wbc_alg/cpp/collision.hpp
+@@ -22,7 +22,8 @@ public:
+
+     Query query(const Vec& q, double distmax);
+     bool hand(int id) const;
+-    bool stop_safe(const Vec& q, const Vec& qd, const Limits& limits, const Query& current);
++    bool stop_safe(const Vec& q, const Vec& qd, const Limits& limits, const Query& current,
++                   double body_min=.010, double hand_min=.003);
+
+ private:
+     struct Impl;
+diff --git a/wbc_alg/cpp/ros_transport.cpp b/wbc_alg/cpp/ros_transport.cpp
+index 2cef219f61479259de4b673ab89b51d0cad0eae6..f263dd122eae2b4f7de5e3dcc8b39a953abd30ad 100644
+--- a/wbc_alg/cpp/ros_transport.cpp
++++ b/wbc_alg/cpp/ros_transport.cpp
+@@ -37,6 +37,7 @@ class RosTransport final : public Transport {
+     JointState::ConstSharedPtr last;
+     std::vector<std::string> expected;
+     const bool guarded;
++    bool takeover_requested=false;
+     int source=-1, required_source=0;
+     bool state_ok=false;
+     std::chrono::steady_clock::time_point last_status{};
+@@ -136,6 +137,9 @@ public:
+         throw std::runtime_error("missing/stale joint feedback");
+     }
+     bool set_input(int mode) override {
++        // A failed ownership/publisher preflight never requested control.
++        // In that case a cleanup call must not release another operator's input.
++        if (guarded && mode==0 && !takeover_requested) return true;
+         if(!service || !service->wait_for_service(5s) || (mode!=0 && stop_requests)) return false;
+         if (guarded) {
+             executor.spin_some();
+@@ -149,6 +153,7 @@ public:
+         auto req=std::make_shared<Input::Request>();
+         req->data=mode;
+         auto response=service->async_send_request(req);
++        if (mode==3) takeover_requested=true; // also restore on an ambiguous timeout
+         if(executor.spin_until_future_complete(response,5s)!=rclcpp::FutureReturnCode::SUCCESS) return false;
+         if (!response.get()->success) return false;
+         if (guarded) {
+@@ -159,6 +164,7 @@ public:
+             }
+             if (source!=mode) return false;
+             required_source=mode;
++            if (mode==0) takeover_requested=false;
+         }
+         return true;
+     }

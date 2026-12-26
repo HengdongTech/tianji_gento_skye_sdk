@@ -1,0 +1,3 @@
+name=000001 mode=--verify speed=1 reason=completed
+online_ik=897/897 solve_ms_mean_max=1.70029/5.44649 raw_max_mm_deg=0.00675404/0.00153881 correction_max_deg=0.732132
+sent=4397 playback_ticks=3695 waits=0 max_arm_step_deg=0.4176 max_acc_ratio=0.521962 max_local_delay_ms=318.321

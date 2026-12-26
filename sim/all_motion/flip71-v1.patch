@@ -1,0 +1,40 @@
+--- a/reach_online.cpp
++++ b/reach_online.cpp
+@@ -237,6 +237,7 @@
+     if(full) argc-=2;
+     require(argc>=5 && argc<=7,"usage: reach_online ROOT NAME MODE MODELS [fake-seed] [fault] [--speed 1]");
+     std::string root=argv[1], name=argv[2], mode=argv[3];
++    require(!full || name=="flip71","1x supported on flip71 only");
+     bool live=mode=="--execute", observe=mode=="--observe";
+     require(mode=="--verify" || mode=="--clock" || live || observe,"unknown mode");
+     require(name=="flip71" || name=="000049" || name=="000001","unknown episode");
+--- a/reach_worker.hpp
++++ b/reach_worker.hpp
+@@ -76,11 +76,8 @@
+     void open(const std::string& name) {
+         wait_packet(20000);
+         const auto a=packet<18>();
+-        const int samples=name=="flip71"?3121:name=="000049"?5221:name=="000001"?3585:0;
+-        const int stride=full?4:1;
+-        require(samples>0 && (samples-1)%stride==0,"invalid episode length");
+-        count=1+(samples-1)/stride;
+-        require(a[0]==count,"episode/worker mismatch");
++        count=name=="flip71"?(full?781:3121):name=="000049"?5221:name=="000001"?3585:0;
++        require(count>0 && a[0]==count,"episode/worker mismatch");
+         recorded=Eigen::Map<const Vec>(a.data()+1);
+     }
+     void seed(const Vec& q) {
+--- a/online_reach570.py
++++ b/online_reach570.py
+@@ -55,9 +55,8 @@
+
+ def serve(sock, folder, name, stride=1):
+     src = Source(folder, name)
+-    # Require an exact endpoint on the IK grid. Never drop a partial last step.
+-    if stride not in (1, 4) or (src.n-1) % stride:
+-        raise ValueError('invalid IK stride or recording duration')
++    if stride != 1 and (stride != 4 or name != 'flip71' or src.n != 3121):
++        raise ValueError('1x is only supported for the original Flip 71')
+     count = 1 + (src.n-1)//stride
+     sock.sendall(np.r_[count, recorded_q(src.rows[0])].astype('<f8').tobytes())
+     seed = np.frombuffer(sock.recv(1024), dtype='<f8')

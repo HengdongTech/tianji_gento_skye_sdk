@@ -1,0 +1,320 @@
+{
+  "flip71": {
+    "run": "flip71-1x.ezENY2XX",
+    "frames": 781,
+    "projected": {
+      "solved": 781,
+      "failure": null,
+      "peak_tcp_mm_deg": [
+        0.006266835661674329,
+        0.001597680604723892
+      ],
+      "tcp_over_1mm_or_half_deg": 0,
+      "project_calls": 781,
+      "unprojected_candidate_peak_mm": [
+        529.7681917020823,
+        503.5446382523803
+      ],
+      "above_reach": 0,
+      "changed_candidates": 0,
+      "changed_and_accepted": 0,
+      "changed_ranges_inclusive": [],
+      "peak_projection_mm_deg_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "off": {
+      "solved": 781,
+      "failure": null,
+      "peak_tcp_mm_deg": [
+        0.006266835661674329,
+        0.001597680604723892
+      ],
+      "tcp_over_1mm_or_half_deg": 0
+    },
+    "on_vs_raw": {
+      "common": 781,
+      "lift_mm": 3.6492089350304013e-06,
+      "angle_deg": 3.3375863286797095e-05,
+      "different_frames_above_1e_8": 781
+    },
+    "live_raw_right_j2_min_deg": -75.60684925522484,
+    "live_raw_right_j2_min_index": 463,
+    "on_vs_off": {
+      "common": 781,
+      "lift_mm": 0.0,
+      "angle_deg": 0.0,
+      "different_frames_above_1e_8": 0
+    },
+    "live_raw_peak_mm": [
+      529.7686425992681,
+      503.5439733855737
+    ],
+    "off_peak_mm": [
+      529.7687258163726,
+      503.5440282619503
+    ]
+  },
+  "000049": {
+    "run": "000049-1x.8OLLJbpu",
+    "frames": 1306,
+    "projected": {
+      "solved": 1306,
+      "failure": null,
+      "peak_tcp_mm_deg": [
+        0.00663432605747414,
+        0.0017377041043419566
+      ],
+      "tcp_over_1mm_or_half_deg": 0,
+      "project_calls": 1306,
+      "unprojected_candidate_peak_mm": [
+        515.6713451202506,
+        576.5033203741863
+      ],
+      "above_reach": 89,
+      "changed_candidates": 89,
+      "changed_and_accepted": 89,
+      "changed_ranges_inclusive": [
+        [
+          865,
+          953
+        ]
+      ],
+      "peak_projection_mm_deg_deg": [
+        2.5279237685958833,
+        1.0342284057633115,
+        0.0002357245013371312
+      ]
+    },
+    "off": {
+      "solved": 893,
+      "failure": {
+        "index": 893,
+        "recorded_s": 17.86,
+        "reason": "no valid IK candidate",
+        "attempts": [
+          {
+            "side": "left",
+            "success": true,
+            "attempted_offsets": 1,
+            "sdk_candidates": 1
+          },
+          {
+            "side": "right",
+            "success": false,
+            "attempted_offsets": 22,
+            "sdk_candidates": 9,
+            "joint_min_deg": [
+              -26.807598109488268,
+              -97.78998883599809,
+              -21.23801161678317,
+              -31.969589736022627,
+              -23.511633122067167,
+              -20.182688483185004,
+              -46.608183047435745
+            ],
+            "joint_max_deg": [
+              -14.057316584747028,
+              -96.58682653701345,
+              20.316767805782618,
+              -31.969589736022627,
+              15.885091955904556,
+              -18.759781855446008,
+              -34.34513685830839
+            ],
+            "software_lower_deg": [
+              -168.5,
+              -96.5,
+              -168.5,
+              -143.5,
+              -168.5,
+              -56.5,
+              -88.5
+            ],
+            "software_upper_deg": [
+              168.5,
+              96.5,
+              168.5,
+              58.5,
+              168.5,
+              56.5,
+              88.5
+            ],
+            "below_lower_counts": [
+              0,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "above_upper_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "side": "left",
+            "success": true,
+            "attempted_offsets": 1,
+            "sdk_candidates": 1
+          },
+          {
+            "side": "right",
+            "success": false,
+            "attempted_offsets": 22,
+            "sdk_candidates": 9,
+            "joint_min_deg": [
+              -26.792222108927163,
+              -97.91996895182797,
+              -21.249735076791794,
+              -31.645304417141418,
+              -23.489671974565567,
+              -20.360018048561003,
+              -46.564661308087324
+            ],
+            "joint_max_deg": [
+              -14.164393090851846,
+              -96.72807350776048,
+              20.327897599452015,
+              -31.645304417141418,
+              15.935605767828406,
+              -18.954540726741058,
+              -34.408614366459375
+            ],
+            "software_lower_deg": [
+              -168.5,
+              -96.5,
+              -168.5,
+              -143.5,
+              -168.5,
+              -56.5,
+              -88.5
+            ],
+            "software_upper_deg": [
+              168.5,
+              96.5,
+              168.5,
+              58.5,
+              168.5,
+              56.5,
+              88.5
+            ],
+            "below_lower_counts": [
+              0,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "above_upper_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "live_raw_right_j2_deg": -95.60557854252782
+      },
+      "peak_tcp_mm_deg": [
+        0.006262776516596208,
+        0.00150214414146959
+      ],
+      "tcp_over_1mm_or_half_deg": 0
+    },
+    "on_vs_raw": {
+      "common": 1306,
+      "lift_mm": 1.5006325404520737e-05,
+      "angle_deg": 0.00019641560683221067,
+      "different_frames_above_1e_8": 1306
+    },
+    "live_raw_right_j2_min_deg": -96.467388421171,
+    "live_raw_right_j2_min_index": 900,
+    "on_vs_off": {
+      "common": 893,
+      "lift_mm": 6.6682838159309865,
+      "angle_deg": 26.88824437782756,
+      "different_frames_above_1e_8": 28
+    },
+    "live_raw_peak_mm": [
+      515.6719941904835,
+      570.0003162774809
+    ],
+    "off_peak_mm": [
+      515.6719611179028,
+      587.1972053593429
+    ]
+  },
+  "000001": {
+    "run": "000001-1x.gCZb7Itv",
+    "frames": 897,
+    "projected": {
+      "solved": 897,
+      "failure": null,
+      "peak_tcp_mm_deg": [
+        0.006753941506775894,
+        0.0015368664483555612
+      ],
+      "tcp_over_1mm_or_half_deg": 0,
+      "project_calls": 897,
+      "unprojected_candidate_peak_mm": [
+        537.1595779875508,
+        569.7720704102753
+      ],
+      "above_reach": 0,
+      "changed_candidates": 0,
+      "changed_and_accepted": 0,
+      "changed_ranges_inclusive": [],
+      "peak_projection_mm_deg_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "off": {
+      "solved": 897,
+      "failure": null,
+      "peak_tcp_mm_deg": [
+        0.006753941506775894,
+        0.0015368664483555612
+      ],
+      "tcp_over_1mm_or_half_deg": 0
+    },
+    "on_vs_raw": {
+      "common": 897,
+      "lift_mm": 3.1279565604336312e-06,
+      "angle_deg": 8.135997640239984e-05,
+      "different_frames_above_1e_8": 897
+    },
+    "live_raw_right_j2_min_deg": -87.7184770693079,
+    "live_raw_right_j2_min_index": 427,
+    "on_vs_off": {
+      "common": 897,
+      "lift_mm": 0.0,
+      "angle_deg": 0.0,
+      "different_frames_above_1e_8": 0
+    },
+    "live_raw_peak_mm": [
+      537.1600804552244,
+      569.597560477057
+    ],
+    "off_peak_mm": [
+      537.1601304758284,
+      569.5976601657362
+    ]
+  }
+}

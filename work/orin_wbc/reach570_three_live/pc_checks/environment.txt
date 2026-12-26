@@ -1,0 +1,15 @@
+cmake version 3.22.1
+c++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+3.12.13 (main, Jul 18 2026, 17:02:19) [Clang 22.1.3 ]
+mujoco 4.2.0
+numpy 2.5.5
+scipy 1.18.1
+h5py 3.16.0
+daqp 0.12.1
+WBC_ROS2=OFF
+d4d01e9a4e915726618f23b022457c6694ffebabefd9e2135d4cf2b1f9fd36fb  data/episode_MoveFlipOneNewHome_ep71_recorded.hdf5
+fe0590dca626f0a5e66fbfb8ef5aa0f4e239c62259858b826a38a4d05eafeaf4  data/raw_episode_000001.hdf5
+b46284f7327c7d8b60ce7a62430d2579928342625547c50a72dc491cb1c7f661  data/raw_episode_000049.hdf5
+7df2d9d4107e20fc474b9ff88d88eee72ca3c31da2e168c6b1c1b673396d3bd3  build/models/collision.mjb
+6dd4cf933195c57f8e26e61a31016566b1a1a8c027ef8ec8923ed3668513aaf0  build/models/collision_pairs.txt
+af64b3d7ecc4cada248512eb17fd7ac614af7f0a978aa6f39a22f639e31bb034  build/models/Gento_Skye_wbc.urdf
