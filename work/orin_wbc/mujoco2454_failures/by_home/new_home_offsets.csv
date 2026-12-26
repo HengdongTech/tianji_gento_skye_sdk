@@ -1,0 +1,7 @@
+﻿file,lift_mm,source_start_frame,in_failure_set,publish_1x,qp_failed_steps,v5_failed_steps,r570_failed_steps
+FlipMoveLeft_20261029_1520/raw_episode_000090.hdf5,651.517987,495,1,completed,267,0,0
+FlipMoveLeft_20261029_1520/raw_episode_000099.hdf5,651.570976,493,0,completed,0,0,0
+FlipParcel_20261030_1655/raw_episode_000010.hdf5,651.880026,495,1,speed or acceleration limit,3,0,0
+FlipParcel_20261030_1655/raw_episode_000012.hdf5,648.065031,497,1,speed or acceleration limit,0,0,0
+FlipParcel_20261030_1655/raw_episode_000031.hdf5,654.353023,494,1,full-speed interpolation backlog,7,0,0
+MoveParcelHandToHand_20261029_1420/raw_episode_000013.hdf5,650.555015,496,1,planned self-clearance too small,193,0,0

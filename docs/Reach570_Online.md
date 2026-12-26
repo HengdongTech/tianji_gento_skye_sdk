@@ -1,6 +1,6 @@
 # 方案五＋570 mm 在线求解和真机下发
 
-在 Orin 执行 `bash online.sh`，旧版 `run.sh` 仍用于预先求解的对照实验。两者的命令、结果和日志目录分开。三条录制均已完成一倍速在线真机回放。请查看 [三条真机复盘](Reach570_Three_Live.md)、[三页 PDF](Reach570_Three_Live.pdf) 和 [000071 历史方案对照](Reach570_Flip71_Live.md)。本页下方仍保留模拟接口的验收数据。
+在 Orin 执行 `bash online.sh`，旧版 `run.sh` 仍用于预先求解的对照实验。两者的命令、结果和日志目录分开。三条录制均已完成一倍速在线真机回放。请查看 [三条真机复盘](Reach570_Three_Live.md)、[四页 PDF](Reach570_Three_Live.pdf) 和 [000071 历史方案对照](Reach570_Flip71_Live.md)。本页下方仍保留模拟接口的验收数据。
 
 ## 操作顺序
 

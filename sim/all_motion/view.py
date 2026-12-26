@@ -1,6 +1,8 @@
-"""Write a self-contained HTML comparison from summarize.py's results.json."""
+"""Build a self-contained viewer from matched scores and measured Home groups."""
 import argparse
+import csv
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -12,7 +14,26 @@ PUBLISH = ("reason", "requested", "accepted", "matched", "over", "max_mm", "max_
            "remaining_grid_steps")
 
 
-def encode(pairs):
+def read_homes(path):
+    homes = {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            name, home = row["file"], row["home"]
+            if not name or name in homes or home not in ("old", "new"):
+                raise ValueError(f"Invalid or repeated Home group: {name} {home}")
+            fields = ("lift_mm", "left_j1_deg", "right_j1_deg", "left_j3_deg", "right_j3_deg")
+            pose = [float(row[k]) for k in fields]
+            if row["new_home_match"] not in ("0", "1") or not all(map(math.isfinite, pose)):
+                raise ValueError(f"Invalid measured Home pose: {name}")
+            matched = row["new_home_match"] == "1"
+            if matched and home != "new":
+                raise ValueError(f"Strict New Home match outside New Home group: {name}")
+            identity = (row["cohort"], int(row["source_start_frame"]), row["data_sha256"])
+            homes[name] = identity, dict(home=home, pose=pose, newMatch=matched)
+    return homes
+
+
+def encode(pairs, homes):
     """Keep one file identifier per episode and only the fields shown by the viewer."""
     records, seen = [], set()
     for scores, pub in pairs:
@@ -22,8 +43,13 @@ def encode(pairs):
         seen.add(path)
         if pub["cohort"] not in ("原702", "新增1752"):
             raise ValueError(f"Unknown cohort: {pub['cohort']}")
-        row = dict(file=path, dataset=pub["dataset"], old=pub["cohort"] == "原702",
-                   start=pub["start"], steps=pub["steps"])
+        if path not in homes:
+            raise ValueError(f"Missing Home assignment: {path}")
+        identity, details = homes[path]
+        if identity != (pub["cohort"], pub["start"], pub["digest"]):
+            raise ValueError(f"Home assignment refers to a different input: {path}")
+        row = dict(file=path, dataset=pub["dataset"], cohort=pub["cohort"],
+                   start=pub["start"], steps=pub["steps"], **details)
         for m in METHODS:
             score = scores[m]
             if score["method"] != m or any(score[k] != pub[k] for k in
@@ -34,6 +60,8 @@ def encode(pairs):
         records.append(row)
     if not records:
         raise ValueError("No matched episodes")
+    if seen != homes.keys():
+        raise ValueError("Home groups and scores cover different trajectories")
     data = json.dumps(records, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     return data.replace("<", r"\u003c")
 
@@ -58,6 +86,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .tabs{background:#e0e9ed;padding:4px;border-radius:10px;gap:2px}
 .tabs button{background:transparent;border-color:transparent;padding:6px 13px}
 .tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover:not(:disabled){background:#14394a;color:#fff}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px;margin:10px 0}
+.home-grid button{text-align:left;line-height:1.55;padding:9px 13px}
+.home-grid button[aria-pressed=true]{background:#eaf6f3;border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.home-grid small{display:block}
+.home-grid b{font-size:16px}
+#failset{margin-left:auto;flex:0 1 235px;min-width:min(210px,100%)}
 .bar{gap:10px;padding:12px;align-items:end}
 label{display:grid;gap:3px;color:var(--muted);font-size:12px;flex:1;min-width:125px}
 label.wide{flex:2;min-width:215px}
@@ -104,8 +138,15 @@ details{margin:15px 4px;color:var(--muted)}summary{font-weight:600}li{margin:3px
 <main>
 <header><div><h1>Gento · MuJoCo 轨迹对照</h1>
 <p>离线运动学回放与模拟下发，未测真机动态跟踪、接触或抓取。</p></div>
-<nav id="cohorts" class="tabs" aria-label="数据范围"></nav></header>
+<nav id="cohorts" class="tabs" aria-label="回归批次"></nav></header>
 <noscript>请在启用 JavaScript 的浏览器中打开本地 HTML 文件。</noscript>
+<section>
+<div class="headline"><div><h2>按 Home 点查看失败轨迹</h2>
+<p>下方数字按当前回归批次统计。任一原解跟踪超限或方案二模拟下发中断，计一次失败。</p></div>
+<label id="failset">失败范围<select id="failure"></select></label></div>
+<div id="homes" class="home-grid" role="group" aria-label="Home 点"></div>
+<p>按起点升降和双臂 J1、J3 方向分组。旧 Home 约 540 mm，新 Home 约 660 mm。<span id="definition"></span></p>
+</section>
 <div class="bar">
 <label class="wide">数据集<select id="dataset"></select></label>
 <label class="wide">轨迹检索<input type="search" id="search" placeholder="任务名、文件路径或编号 71"></label>
@@ -138,7 +179,8 @@ details{margin:15px 4px;color:var(--muted)}summary{font-weight:600}li{margin:3px
 <div class="footer headline"><span id="range"></span><div><button id="prev">上一页</button> <span id="pages"></span> <button id="next">下一页</button></div></div>
 </section>
 <details><summary>如何读这些数据</summary><ul>
-<li>各方案使用同一录制文件，从最接近首条动作时间戳的实测帧开始。原批次按 Home 位姿筛选，新增部分包含其他起点、任务和采样率。批次之间的差异不能单独归因于算法。</li>
+<li>各方案使用同一录制文件，从最接近首条动作时间戳的实测帧开始。回归批次标记测试顺序，Home 点按录制姿态分组，明细见 home_points.csv。两组任务、采样率和初始姿态均有差异，不能把失败率差异单独归因于 Home。</li>
+<li>原批次的严格筛选同时要求与实测新 Home 的升降差 ≤3 mm、腰臂各轴角差 ≤2°、双手 TCP 位置差均 ≤12 mm 且角度差均 ≤2.5°。这些阈值只用于筛选数据。</li>
 <li>负间距表示模型几何体重叠。加速度按各轴绝对值与该轴上限比较。两项均按控制步去重，独立于跟踪达标判定。</li>
 <li>原解基于相同的 200 Hz 滤波目标。方案二另以 50 Hz 求解并模拟 200 Hz 插值和受限下发，使用虚拟时钟。完成只代表模拟流程走到终点。下发误差按路径进度或输入时间在已覆盖的关键帧比较。进度对齐后全程达标还要求所有关键帧均能对齐并无跟踪超限。</li>
 <li>方案二 1× 为离线扩展。50 Hz 最后一个关键帧之后可能剩余 5–15 ms，工作区新版启动器要求末帧严格对齐。三方案的 200 Hz 原解均测至末帧。</li>
@@ -152,6 +194,18 @@ const $ = id => document.getElementById(id);
 const rows = JSON.parse($('records').textContent);
 const methods = ['qp','v5','r570'];
 const labels = {qp:'方案一 · WBC-QP',v5:'原方案五',r570:'方案二 · 570 mm'};
+const homes = {all:'全部起点',old:'旧 Home',new:'新 Home'};
+const rawFail = x => methods.some(k=>x[k].failed_steps>0);
+const interrupted = x => x.pub.reason!=='completed';
+const failed = x => rawFail(x)||interrupted(x);
+const selections = {
+  '':['全部轨迹',()=>true],
+  any:['全部失败轨迹',failed],
+  raw:['仅原解超限',x=>rawFail(x)&&!interrupted(x)],
+  pub:['仅模拟下发中断',x=>!rawFail(x)&&interrupted(x)],
+  both:['原解超限且下发中断',x=>rawFail(x)&&interrupted(x)],
+  common:['三方案原解均超限',x=>methods.every(k=>x[k].failed_steps>0)]
+};
 const causes = new Map(Object.entries({
   'completed':'完成','IK failure':'逆解失败','SDK timeout':'SDK 超时',
   'IK failure or SDK timeout':'逆解失败或 SDK 超时',
@@ -159,8 +213,7 @@ const causes = new Map(Object.entries({
   'full-speed interpolation backlog':'插值积压','unsafe stopping path':'制动路径不满足要求',
   'planned self-clearance too small':'指令模型间距不足','no arm clearance direction':'未找到手臂避让方向',
   'excessive clearance correction':'间距修正量过大','raw IK outside tolerance':'原始逆解超限',
-  'position or coupled wrist limit':'关节位置或腕部耦合限制','raw IK outside tolerance':'原始逆解超限',
-  'excessive clearance correction':'间距修正量过大',
+  'position or coupled wrist limit':'关节位置或腕部耦合限制',
   'return to the recording Home before starting':'接近起点偏差过大','filter did not settle':'滤波未收敛'
 }));
 const reason = r => causes.get(r) || r;
@@ -172,12 +225,27 @@ const ratio = (a,b) => fmt(a)+' / '+fmt(b);
 const counter = n => '<td class="'+(n?'bad':'muted')+'">'+fmt(n)+'</td>';
 const status = p => '<span class="'+(p.reason==='completed'?'good':'bad')+'" title="'+esc(p.reason)+'">'+esc(reason(p.reason))+'</span>';
 const size=30;
-let cohort='new', page=0, filtered=[];
-function scope(k){return k==='all'?rows:rows.filter(r=>r.old===(k==='old'))}
+let cohort='all', home='all', page=0, filtered=[];
+function scope(k){return k==='all'?rows:rows.filter(r=>r.cohort===k)}
+function groupFor(key){
+  const group=scope(cohort);
+  return key==='all'?group:group.filter(x=>x.home===key);
+}
+function selectHome(key){
+  home=key;
+  for(const b of $('homes').children) b.setAttribute('aria-pressed',String(b.value===key));
+  const group=groupFor(key);
+  const current=$('failure').value;
+  $('failure').replaceChildren();
+  for(const [id,[label,test]] of Object.entries(selections))
+    $('failure').add(new Option(label+' · '+fmt(group.filter(test).length),id));
+  $('failure').value=current;
+  refresh();
+}
 function buildScope(k){
   cohort=k;
   $('cohorts').replaceChildren();
-  for(const [key,name] of [['new','新增'],['old','原批次'],['all','全部']]){
+  for(const [key,name] of [['all','全部批次'],['原702','原批次'],['新增1752','增补批次']]){
     const b=document.createElement('button');
     b.textContent=name+' '+fmt(scope(key).length);
     b.setAttribute('aria-pressed',String(k===key));
@@ -185,6 +253,19 @@ function buildScope(k){
     $('cohorts').append(b);
   }
   const group=scope(k);
+  const extra=group.filter(x=>x.home==='new'&&!x.newMatch).length;
+  $('definition').textContent=extra?'其中 '+extra+' 条新 Home 录制超出原批次严格筛选范围，已在明细中标注。':'';
+  $('homes').replaceChildren();
+  for(const [key,text] of Object.entries(homes)){
+    const subset=groupFor(key);
+    if(!subset.length) continue;
+    const count=subset.filter(failed).length;
+    const b=document.createElement('button');
+    b.value=key;
+    b.innerHTML='<b>'+text+' · '+fmt(subset.length)+' 条</b><small>失败 '+fmt(count)+' 条 · '+pct(count,subset.length)+'</small>';
+    b.onclick=()=>selectHome(key);
+    $('homes').append(b);
+  }
   const datasets=[...new Set(group.map(r=>r.dataset))].sort();
   $('dataset').replaceChildren(new Option('全部数据集 · '+datasets.length,''));
   for(const s of datasets) $('dataset').add(new Option(s,s));
@@ -194,8 +275,8 @@ function buildScope(k){
   reset();
 }
 function reset(){
-  for(const id of ['dataset','search','method','issue','reason','sort']) $(id).value='';
-  refresh();
+  for(const id of ['failure','dataset','search','method','issue','reason','sort']) $(id).value='';
+  selectHome('all');
 }
 function refresh(){
   const [dataset,q,m,f,r,sort]=['dataset','search','method','issue','reason','sort'].map(id=>$(id).value.trim().toLowerCase());
@@ -203,15 +284,16 @@ function refresh(){
   const match=x=>!f || (f==='pass'?x.failed_steps===0:x[f]>0);
   const activity=x=>sort==='steps'?x.steps:Math.max(...chosen.map(k=>x[k][sort]));
   const query=q.split(/\s+/);
-  filtered=scope(cohort).filter(x=>{
+  const failureMatch=selections[$('failure').value][1];
+  filtered=groupFor(home).filter(x=>{
     const outcome=x.pub.reason.toLowerCase();
-    return (!dataset || x.dataset.toLowerCase()===dataset) && chosen.some(k=>match(x[k]))
+    return failureMatch(x) && (!dataset || x.dataset.toLowerCase()===dataset) && chosen.some(k=>match(x[k]))
       && (!r || (r==='!'?outcome!=='completed':outcome===r))
       && query.every(token=>/^\d{1,6}$/.test(token) ? x.file.endsWith('_'+token.padStart(6,'0')+'.hdf5') : x.file.toLowerCase().includes(token));
   });
   if(sort) filtered.sort((a,b)=>activity(b)-activity(a));
   const n=filtered.length;
-  $('selected').textContent=fmt(n)+' 条 · 每方案 '+fmt(filtered.reduce((s,x)=>s+x.steps,0))+' 步';
+  $('selected').textContent=homes[home]+' · '+fmt(n)+' 条 · 每方案 '+fmt(filtered.reduce((s,x)=>s+x.steps,0))+' 步';
   $('summary').innerHTML=methods.map(k=>{
     const a=filtered.map(r=>r[k]);
     const pass=a.filter(s=>!s.failed_steps).length;
@@ -241,6 +323,8 @@ function refresh(){
 }
 function detail(r){
   const p=r.pub;
+  const [lift,l1,r1,l3,r3]=r.pose.map(x=>fixed(x,2));
+  const match=r.home==='new'?(r.newMatch?'符合原批次严格筛选条件':'超出原批次严格筛选范围'):'';
   const rows=methods.map(k=>{
     const s=r[k];
     return '<tr><td>'+labels[k]+'</td><td>'+fixed(s.first_s)+'</td><td>'+fixed(s.max_mm,4)+' / '+fixed(s.max_deg,4)+
@@ -249,7 +333,8 @@ function detail(r){
   }).join('');
   const stats=(k,label)=>p[k+'matched'] ? label+'超限 '+ratio(p[k+'over'],p[k+'matched'])+' 帧，峰值 '+
     fixed(p[k+'max_mm'])+' mm / '+fixed(p[k+'max_deg'])+'°' : label+'暂无覆盖帧';
-  return '<td colspan="12"><div><b>'+esc(r.file)+'</b> · 对齐起始帧 '+r.start+'（从 0 计）'+
+  return '<td colspan="12"><div><b>'+esc(r.file)+'</b> · '+homes[r.home]+' · 对齐起始帧 '+r.start+'（从 0 计）'+
+    '<p>升降 '+lift+' mm · 左 / 右 J1 '+l1+'° / '+r1+'° · 左 / 右 J3 '+l3+'° / '+r3+'°'+(match?' · '+match:'')+'</p>'+
     '<table><thead><tr><th>原解</th><th>首次跟踪超限 s</th><th>跟踪峰值 mm / °</th><th>身体 / 手最小间距 mm</th><th>加速度峰值 / 上限</th><th>最大臂单步 °</th></tr></thead><tbody>'+
     rows+'</tbody></table><p>方案二 1× 模拟下发 · '+status(p)+' · '+esc(p.reason)+' · 接收 '+ratio(p.accepted,p.requested)+
     ' 个逆解目标 · 最大路径滞后 '+fixed(p.max_path_delay_ms,1)+' ms · 末个 50 Hz 目标后剩余 '+(5*p.remaining_grid_steps)+' ms</p><p>'+stats('','路径对齐后')+'。'+stats('input_','按输入时间')+'。</p></div></td>';
@@ -262,7 +347,8 @@ function draw(){
     const tr=document.createElement('tr');
     const id=x.file.split('/').pop().replace(/^raw_episode_/,'').replace(/\.hdf5$/,'');
     tr.innerHTML='<td><button class="ep" aria-expanded="false" title="'+esc(x.file)+'"><b>＋ '+esc(id)+'</b><small>'+
-      (x.old?'原批次':'新增')+'</small><br>'+esc(x.dataset)+'</button></td><td>'+fmt(x.steps)+'</td>'+
+      homes[x.home]+' · '+x.cohort+(x.home==='new'&&!x.newMatch?' · 超出筛选范围':'')+
+      '</small><br>'+esc(x.dataset)+'</button></td><td>'+fmt(x.steps)+'</td>'+
       methods.map(m=>counter(x[m].failed_steps)+counter(x[m].overlap_steps)+counter(x[m].acc_steps)).join('')+
       '<td>'+status(x.pub)+'</td>';
     const b=tr.querySelector('button');
@@ -287,13 +373,13 @@ function draw(){
   $('next').disabled=start+size>=n;
 }
 $('subhead').innerHTML='<th class="split">跟踪</th><th>负间距</th><th>加速度</th>'.repeat(3);
-for(const id of ['method','issue','dataset','sort','reason']) $(id).onchange=refresh;
+for(const id of ['failure','method','issue','dataset','sort','reason']) $(id).onchange=refresh;
 $('search').oninput=refresh;
 $('clear').onclick=reset;
 for(const [name,delta] of [['prev',-1],['next',1]]) $(name).onclick=()=>{
   page+=delta;draw();$('list').scrollIntoView({block:'start'});
 };
-buildScope('new');
+buildScope('all');
 </script>
 </html>
 """
@@ -302,9 +388,11 @@ buildScope('new');
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=ROOT / "sim/out/all_motion/results.json")
+    parser.add_argument("--homes", type=Path, default=ROOT / "docs/MuJoCo2454/home_points.csv")
     parser.add_argument("--output", type=Path, default=ROOT / "docs/MuJoCo2454/index.html")
     args = parser.parse_args()
-    page = PAGE.replace("__DATA__", encode(json.loads(args.input.read_text(encoding="utf-8"))["pairs"]))
+    pairs = json.loads(args.input.read_text(encoding="utf-8"))["pairs"]
+    page = PAGE.replace("__DATA__", encode(pairs, read_homes(args.homes)))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(page, encoding="utf-8")
     print(args.output, len(page.encode()), "bytes")

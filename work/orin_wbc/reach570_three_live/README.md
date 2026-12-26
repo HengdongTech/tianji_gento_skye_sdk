@@ -1,10 +1,12 @@
 # Gento 两种方法的 Orin 实测与调参数据 · 2026-12-26
 
-[方案一 WBC-QP 总报告](../../../docs/Gento_WBC-QP_C++移植与Orin验证_20261226.md) · [方案二 Reach570 总报告](../../../docs/Gento_Reach570_方案二移植与Orin验证_20261226.md) · [三页真机复盘 PDF](../../../docs/Reach570_Three_Live.pdf) · [2,454 条 MuJoCo 对照](../../../docs/MuJoCo2454/README.md) · [方案二代码与构建](../../../wbc_alg/cpp/reach570/README.md)
+[方案一 WBC-QP 总报告](../../../docs/Gento_WBC-QP_C++移植与Orin验证_20261226.md) · [方案二 Reach570 总报告](../../../docs/Gento_Reach570_方案二移植与Orin验证_20261226.md) · [真机复盘与 Home 对照 PDF](../../../docs/Reach570_Three_Live.pdf) · [2,454 条 MuJoCo 对照](../../../docs/MuJoCo2454/README.md) · [方案二代码与构建](../../../wbc_alg/cpp/reach570/README.md)
 
 **建议先看 000049。** 离线关掉 570 mm 投影后，录制 17.86 s 的右臂 J2 无合法候选。开启投影的真机回放走完了，但正式段 25.019 s 的右 J7 跟踪差到了 9.806°。这两个时刻分别使用录制时间和实际播放时间，对应两个不同问题。
 
 ## 直接取数据
+
+- **按 Home 查看离线失败样本**　[旧 Home 约 540 mm · 521 条](../mujoco2454_failures/by_home/old_home/README.md) · [新 Home 约 660 mm · 321 条](../mujoco2454_failures/by_home/new_home/README.md) · [分组依据及起点差异](../mujoco2454_failures/by_home/README.md)。本页三次真机测试均属新 Home。
 
 - [下载三次一倍速真机数据 ZIP](https://raw.githubusercontent.com/HengdongTech/tianji_gento_skye_sdk/alg-wbc/work/orin_wbc/reach570_three_live/reach570-live-1x.zip)（三份 HDF5、全部 IK、指令和反馈、摘要、评分、关键片段与 PDF） · [ZIP 校验值](zip.sha256)
 - [下载三个方法共同超限的 6 条输入](https://raw.githubusercontent.com/HengdongTech/tianji_gento_skye_sdk/alg-wbc/work/orin_wbc/mujoco2454_failures/all_three.zip) · [842 条失败或中断录制及索引](../mujoco2454_failures/README.md)

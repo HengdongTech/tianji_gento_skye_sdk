@@ -1,5 +1,9 @@
 # Gento MuJoCo 回归 · 失败轨迹
 
+**按实际录制起点下载**　[旧 Home 约 540 mm，521 条](by_home/old_home/README.md) · [新 Home 约 660 mm，321 条](by_home/new_home/README.md) · [判据、起点表与全部分包](by_home/README.md)
+
+下方保留原测试批次的下载方式。原 702 条严格匹配新 Home，补测 1,752 条里另有 6 条属于新 Home 姿态，其中 5 条进入失败集。原 ZIP 名的 `new` 指补测批次。两种分包方式覆盖同样的 842 条录制，任选一种即可。
+
 **建议先下载 [三个方案都跟踪超限的 6 条轨迹（1.76 MiB）](https://raw.githubusercontent.com/HengdongTech/tianji_gento_skye_sdk/alg-wbc/work/orin_wbc/mujoco2454_failures/all_three.zip)**。包内包含与本次测试完全一致的 HDF5 输入、三种方法的评分、超限区间和方案二 1× 模拟下发结果。
 
 [842 条轨迹索引](index.csv) · [1,110 个跟踪超限区间](intervals.csv) · [517 条模拟下发中断记录](interrupted.csv) · [文件校验值](SHA256SUMS)

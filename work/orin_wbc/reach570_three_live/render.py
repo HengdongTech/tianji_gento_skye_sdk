@@ -1,4 +1,4 @@
-"""Generate the printable three-page summary and charts from audited log metrics."""
+"""Generate the printable four-page summary and charts from audited log metrics."""
 from pathlib import Path
 import csv, json, itertools
 from reportlab.pdfgen import canvas
@@ -24,7 +24,7 @@ assert all(gap[k][side][group]['under']==0 for k in keys for side in ['sent','fe
 W,H=595,842
 for face,path in [('CN','droid/DroidSansFallbackFull.ttf'),('R','dejavu/DejaVuSans.ttf'),('B','dejavu/DejaVuSans-Bold.ttf')]:
     pdfmetrics.registerFont(TTFont(face,'/usr/share/fonts/truetype/'+path))
-doc=canvas.Canvas(str(out),pagesize=(W,H),pageCompression=1)
+doc=canvas.Canvas(str(out),pagesize=(W,H),pageCompression=1,invariant=1)
 doc.setTitle('方案五 + 570 mm | 三条一倍速真机轨迹复盘')
 doc.setAuthor('Gento Skye | Reach570')
 navy='#112B43'; dim='#486175'; teal='#007567'; amber='#AD4714'; light='#EDF4F6'
@@ -61,12 +61,12 @@ def rect(x,y,w,h,c):
 def start(n,section,title):
     rect(0,0,W,5,teal)
     txt(38,34,'GENTO SKYE     /     REACH 570',9,teal,True)
-    txt(557,34,'Orin   /   1x   /   '+section,9,dim,False,'right')
+    txt(557,34,('Orin   /   1x   /   ' if n<4 else 'MuJoCo   /   2,454   /   ')+section,9,dim,False,'right')
     line(38,46,557,46)
     txt(38,86,title,23,navy,True)
     line(38,798,557,798)
-    txt(38,818,'方案五 + 570 mm    /    50 Hz 在线逆解    /    200 Hz 目标下发    /    夹爪 I/O 关闭',8.5,dim)
-    txt(557,818,f'{n:02d}   /   03',9,navy,True,'right')
+    txt(38,818,'方案五 + 570 mm    /    50 Hz 在线逆解    /    200 Hz 目标下发    /    夹爪 I/O 关闭' if n<4 else '来源    /    docs/MuJoCo2454/home_points.csv    /    mujoco2454_failures/by_home',8.5,dim)
+    txt(557,818,f'{n:02d}   /   04',9,navy,True,'right')
 def body(top,lines,sz=10.3,leading=17):
     for i,row in enumerate(lines):txt(38,top+i*leading,row,sz,dim,limit=518)
 def sub(y,title):txt(38,y,title,13,navy,True)
@@ -82,7 +82,7 @@ def table(y,rows,h=23,heads=None):
 def row(title,arr,fn):return [title]+[fn(v) for v in arr]
 def pair(a,n=2):return f'{a[0]:.{n}f} / {a[1]:.{n}f}'
 start(1,'真机结果','三条一倍速轨迹均完成，快速段仍有滞后')
-body(114,['三条记录均由真机执行，完成在线逆解、双臂与躯干下发及终点收敛。','按录制时间推进输入，正式段共用时 63.04 秒，较原数据多 3.41 秒。每条各测一次。'])
+body(114,['三条真机录制均从新 Home 姿态出发，完成在线逆解和终点收敛。两类 Home 的对照见第 4 页。','按录制时间推进输入，正式段共用时 63.04 秒，较原数据多 3.41 秒。每条各测一次。'])
 for x,val,label in [(38,'3 / 3','完整回放'),(205,'2,984','在线逆解成功次数'),(381,'12,390','正式段下发拍数')]:
     txt(x,181,val,24,teal,True);txt(x,201,label,10,dim)
 sub(236,'真机执行结果')
@@ -181,6 +181,38 @@ for i,st in enumerate(['000071 为 MoveFlipOneNewHome 的 action，另两条为 
                       '真机日志后缀依次为 ezENY2XX、8OLLJbpu、gCZb7Itv。间距由 Orin 部署的 MuJoCo 3.17.0 模型复算。',
                       '模型间距不能替代实物测距或外部障碍检测。关闭投影的结果来自离线对照。本报告未新增真机动作。']):
     txt(49,737+14*i,st,8.6,dim,limit=497)
+doc.showPage()
+start(4,'起点分组','新、旧 Home 的动作起点和失败分布')
+body(114,['按首条动作对应的实测关节分组。新 Home 的升降高约 120 mm，左右臂 J1、J3 方向也发生变化。', '表中关节角为组内中位数，描述录制起点。现场复位以实际设备配置为准。'],10,16)
+for x,group,height,arms,bend,count,col in [
+        (38,'旧 Home','540 mm','-66.42°  /  +66.39°','+64.92°  /  -64.84°','31 个数据集  ·  1,746 条',blue),
+        (306,'新 Home','660 mm','+89.83°  /  -89.87°','-67.49°  /  +67.69°','9 个数据集  ·  708 条',teal)]:
+    rect(x,151,251,113,light)
+    rect(x,151,251,3,col)
+    txt(x+12,177,group,12,col,True)
+    txt(x+238,177,height,15,col,True,'right')
+    txt(x+12,198,count,9.6,dim)
+    for y,title,value in [(221,'左 / 右 J1',arms),(245,'左 / 右 J3',bend)]:
+        txt(x+12,y,title,9.4,dim)
+        txt(x+238,y,value,10,navy,True,'right')
+sub(292,'离线回归失败条数')
+with (here.parent/'mujoco2454_failures/by_home/summary.csv').open(encoding='utf-8-sig') as f:
+    groups={r['home']:r for r in csv.DictReader(f)}
+def group_row(label,key):
+    a,b=(int(groups[g][key]) for g in ('old','new'))
+    return [label,f'{a:,}',f'{b:,}',f'{a+b:,}']
+table(306,[group_row(title,key) for title,key in [
+    ('录制数','recordings'),('方案一 WBC-QP 跟踪超限','qp_failed'),('原方案五跟踪超限','v5_failed'),
+    ('方案二原解跟踪超限','r570_failed'),('任一原解跟踪超限','raw_failed'),
+    ('方案二 1x 模拟下发中断','publish_interrupted'),('两类同时发生','both'),
+    ('合并去重后的失败录制','failed_unique')]],h=22,heads=['指标','旧 Home','新 Home','合计'])
+body(527,['原解按 200 Hz 评分，任一手位置误差超过 1 mm 或姿态误差超过 0.5° 即计该条超限。', '模拟下发采用 50 Hz 逆解和 200 Hz 插值，模拟反馈跟随上一拍指令。两类失败取并集。'],9.4,15)
+sub(578,'下一步怎样选样本')
+body(603,['旧 Home 先看 148 条因逆解不可用而中断的录制，以及三种原解都超限的 6 条。', '新 Home 的 708 条方案二原解全部达标，模拟下发仍有 160 条中断，其中 113 条为局部限速积压。', '两组任务和录制条件不同，失败率差异不能单独归因于起点。本次三条真机测试仅覆盖新 Home。'],9.8,18)
+rect(38,672,519,105,light)
+txt(50,693,'为什么与原 702 条、补测 1,752 条不同',10.7,teal,True)
+for i,st in enumerate(['原 702 条严格匹配新 Home。补测中另有 6 条姿态属于新 Home，但实际起点偏离参考值。', '这 6 条中的 5 条进入失败集。新 Home 的失败录制共 316 + 5 = 321 条，旧 Home 为 521 条。', '000049 与 000001 来自原 702 条。Flip71 为另外的 action 录制，未计入 2,454 条。']):
+    txt(50,715+20*i,st,9.5,dim,limit=493)
 doc.showPage()
 doc.save()
 print(out)

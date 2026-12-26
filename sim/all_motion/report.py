@@ -1,4 +1,5 @@
 """Generate the concise Chinese handoff from the checked episode table."""
+import csv
 import json
 from collections import Counter
 from statistics import median
@@ -54,6 +55,23 @@ def report():
     add('')
     add('40 个数据集共 2,454 个文件。先按首条动作时间对齐反馈，保留对应帧及以后的观测。本次补测 1,752 条，涉及 34 个数据集，其中 3 个也含原批次录制。补测共 9,788,535 步。合并原 702 条后，每种方法共 12,183,189 步。')
     add('')
+    add('## 先按录制起点看旧 Home 和新 Home')
+    add('')
+    add('旧 Home 的升降中位数为 540 mm，左 / 右 J1 为 −66.42° / +66.39°，左 / 右 J3 为 +64.92° / −64.84°。新 Home 升降约高 120 mm，左 / 右 J1 变为 +89.83° / −89.87°，左 / 右 J3 变为 −67.49° / +67.69°。首动作对应的实测升降与四个关节方向在全部录制上一致。两组任务及录制条件不同，不能单独归因于 Home。')
+    add('')
+    group_dir=DOC.parents[1]/'work/orin_wbc/mujoco2454_failures/by_home'
+    with (group_dir/'summary.csv').open(encoding='utf-8-sig') as stream:
+        homes=list(csv.DictReader(stream))
+    assert sum(int(r['recordings']) for r in homes)==len(pairs)
+    table(['录制起点','总数','方案一超限','原五超限','方案二原解超限','任一原解超限','模拟中断','两类重叠','去重失败数','入包比例'],
+          [['旧 Home' if r['home']=='old' else '新 Home',r['recordings'],r['qp_failed'],r['v5_failed'],
+            r['r570_failed'],r['raw_failed'],r['publish_interrupted'],r['both'],r['failed_unique'],r['failed_pct']+'%'] for r in homes])
+    add('失败样本取原解跟踪超限与模拟中断的并集。新 Home 的 708 条方案二原解均达标，模拟下发仍有 160 条中断，其中 113 条为限速积压。旧 Home 的 357 条中断中，有 179 条触发速度或加速度限制，148 条逆解不可用。三种原解共同超限的 6 条均为旧 Home。')
+    add('')
+    add('**批次和起点分开统计。** 下文“原 702”是严格匹配新 Home 的子集。“新增 1,752”含旧 Home 1,746 条，以及新 Home 起点偏移 6 条，其中 5 条进入失败集。故新 Home 失败数为 316 + 5，旧 Home 为 526 − 5。')
+    add('')
+    add('[旧 Home 下载](../../work/orin_wbc/mujoco2454_failures/by_home/old_home/README.md) · [新 Home 下载](../../work/orin_wbc/mujoco2454_failures/by_home/new_home/README.md) · [六条起点偏移](../../work/orin_wbc/mujoco2454_failures/by_home/new_home_offsets.csv) · [全部 17 轴起点](home_points.csv)')
+    add('')
     fixed,lost,both=compare(NEW)
     qp=calc(NEW,'qp')
     add(f'**新增批次**中，方案二相对原方案五修复 {fixed} 条，另有 {lost} 条从达标变为超限，{both} 条两者都超限。方案一有 {qp["failed_episodes"]} 条跟踪超限，{qp["overlap_episodes"]} 条模型负间距，{qp["acc_episodes"]} 条加速度超限。')
@@ -87,8 +105,6 @@ def report():
     add('')
     common=[[p['file']]+[r[m]['failed_steps'] for m in METHODS] for r,p in pairs if all(r[m]['failed_steps'] for m in METHODS)]
     table(['共同超限文件','方案一','原方案五','方案二原解'],common)
-    add('新增批次中，1,735 条的升降起点四舍五入后约为 54 cm。旧批次全部约为 66 cm。两批的任务、录制频率与初始姿态均有差异。')
-    add('')
     add('## 2. 加速度和模型间距')
     add('')
     add('对原始求解器输出逐步检查。负间距表示模型几何重叠。加速度按 17 轴速度差除以 5 ms，初始速度为零，沿用作者的各轴上限和 1e−6 相对容差。同一条可能同时存在多种问题。')

@@ -11,6 +11,10 @@
 
 ## 复核范围
 
+[按 Home 分组的失败输入](../../work/orin_wbc/mujoco2454_failures/by_home/README.md) 按首动作对应的反馈升降和双臂 J1、J3 方向判定。脚本中的批次变量 `OLD`、`NEW` 分别指原 702 条、补测 1,752 条。查 Home 请使用 [home_points.csv](../../docs/MuJoCo2454/home_points.csv) 的 `home` 字段。
+
+在仓库根目录运行 `python3 -B sim/all_motion/home_groups.py --pack` 可从已有失败包、起点表和各条评分重新分包，无需原始录制库。若有全量对齐输入，可使用装有 h5py 与 NumPy 的 Python，另加 `--measure sim/out/all_motion/input` 逐条核对数据哈希并重建起点表。
+
 已发布的 CSV 足以复核每条轨迹及退出计数。[失败样本包](../../work/orin_wbc/mujoco2454_failures/README.md) 提供 842 条对齐输入，另有 [三条真机实测输入](../../work/orin_wbc/reach570_three_live/logs/data)。重新执行全量回归还需原始录制库、旧批缓存和本机 SDK 环境。本次没有分发整个录制库和中间缓存。
 
 ## 在已准备好的本机重建
