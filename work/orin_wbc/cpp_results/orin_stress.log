@@ -1,0 +1,19 @@
+[ 54%] Built target daqp
+Consolidate compiler generated dependencies of target skye
+[ 90%] Built target skye
+[ 95%] Building CXX object CMakeFiles/solver_probe.dir/solver_probe.cpp.o
+[100%] Linking CXX executable solver_probe
+[100%] Built target solver_probe
+Initial posture [ 6.47496998e-01  3.74507039e-08 -1.59741845e-02  1.63567781e+00
+ -1.03401363e+00 -1.28689480e+00 -1.65421450e+00 -4.22529161e-01
+ -1.21483728e-01  3.51248413e-01 -1.56557763e+00 -1.05532575e+00
+  1.22523975e+00 -1.61134636e+00  4.81059372e-01 -5.57159819e-02
+ -2.48531133e-01]
+right_hand_to_chest 1001 min body/hand mm [ 17.28817704 246.59480652] brakes 37 max solver ms 1.578 OK
+left_hand_to_chest 1001 min body/hand mm [ 19.99385348 248.85509376] brakes 24 max solver ms 1.59 OK
+arms_cross 1001 min body/hand mm [19.50504681  4.20823136] brakes 17 max solver ms 2.84 OK
+hands_together 1001 min body/hand mm [40.88058315  3.25296584] brakes 10 max solver ms 1.045 OK
+right_hand_to_head 1001 min body/hand mm [ 16.70150359 283.61664146] brakes 89 max solver ms 3.45 OK
+left_hand_to_column 1001 min body/hand mm [ 19.93993703 300.        ] brakes 25 max solver ms 3.568 OK
+Steps: 6006 min clearance mm: [16.70150359  3.25296584]
+Offline solver only, jobs 1 mean/p99/max ms [0.79565801 2.4025846  3.568194  ] >=5 ms 0

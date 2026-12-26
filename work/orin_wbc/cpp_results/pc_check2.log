@@ -1,0 +1,71 @@
+Control fault tests passed
+Episode layout and input rejection tests passed
+Native collision: 13101 pair rows, 968 accepted and 542 rejected brakes; max distance / gradient error [0. 0.]
+FIXED OFFLINE gripper I/O OFF; filter Hz=10 self-collision=0
+reason=completed samples=7565 missed_ticks=0 pre_wait_missed=0 max_late_ms=0 step_ms(mean/p99/max)=0.02299/0.040806/0.393194 cpu_max_ms=0.067438 work_max_ms=0.39347 send_gap_max_ms=5 hand_max_mm/deg=2.03135/0.447441 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+collision=False n=7565 max lift delta=1.31e-09 m joint delta=4.05e-08 rad target delta=2.22e-14
+FIXED OFFLINE gripper I/O OFF; filter Hz=10 self-collision=1
+reason=completed samples=7565 missed_ticks=0 pre_wait_missed=0 max_late_ms=0 step_ms(mean/p99/max)=0.040493/0.057132/0.147755 cpu_max_ms=0.146183 work_max_ms=0.147806 send_gap_max_ms=5 hand_max_mm/deg=2.03135/0.447441 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+collision=True n=7565 max lift delta=1.31e-09 m joint delta=4.05e-08 rad target delta=2.22e-14
+disturbance collision=False n=520 max |dq|=1.23e-10 max |dv|=3.74e-10 fail1/fail2/relax/active/stop Python=[0 6 0 0 0] C++=[0 7 0 0 0]
+  secondary-task fallback differs at zero-based ticks [12]
+disturbance collision=True n=520 max |dq|=1.23e-10 max |dv|=3.74e-10 fail1/fail2/relax/active/stop Python=[0 6 0 0 0] C++=[0 7 0 0 0]
+  secondary-task fallback differs at zero-based ticks [12]
+chest collision=False n=1000 max |dq|=5.3e-12 max |dv|=4.25e-11 fail1/fail2/relax/active/stop Python=[0 9 0 0 0] C++=[0 9 0 0 0]
+chest collision=True n=1000 max |dq|=9.89e-08 max |dv|=8.59e-07 fail1/fail2/relax/active/stop Python=[ 10   0   0 508  20] C++=[ 10   0   0 508  20]
+episode collision=False n=6708 max |dq|=3.37e-08 max |dv|=9.4e-07 fail1/fail2/relax/active/stop Python=[0 0 0 0 0] C++=[0 0 0 0 0]
+episode collision=True n=6708 max |dq|=3.37e-08 max |dv|=9.4e-07 fail1/fail2/relax/active/stop Python=[0 0 0 0 0] C++=[0 0 0 0 0]
+No INITIAL_CSV supplied. Using the episode's first pose for synthetic clearance tests.
+Initial posture [ 6.47496998e-01  3.74507039e-08 -1.59741845e-02  1.63567781e+00
+ -1.03401363e+00 -1.28689480e+00 -1.65421450e+00 -4.22529161e-01
+ -1.21483728e-01  3.51248413e-01 -1.56557763e+00 -1.05532575e+00
+  1.22523975e+00 -1.61134636e+00  4.81059372e-01 -5.57159819e-02
+ -2.48531133e-01]
+right_hand_to_chest 1001 min body/hand mm [ 17.28818016 246.59480652] brakes 37 max solver ms 0.785 OK
+left_hand_to_chest 1001 min body/hand mm [ 19.99385348 248.85509376] brakes 24 max solver ms 1.514 OK
+arms_cross 1001 min body/hand mm [19.99626709  4.20823139] brakes 11 max solver ms 0.901 OK
+hands_together 1001 min body/hand mm [40.88058313  3.25296584] brakes 10 max solver ms 0.86 OK
+right_hand_to_head 1001 min body/hand mm [ 16.70150359 283.70990088] brakes 92 max solver ms 1.245 OK
+left_hand_to_column 1001 min body/hand mm [ 19.93995742 300.        ] brakes 25 max solver ms 0.808 OK
+0 1143 min body/hand mm [10.98676397  4.73463373] brakes 154 max solver ms 1.712 OK
+1 1091 min body/hand mm [10.21500081  3.62217701] brakes 100 max solver ms 2.079 OK
+2 1420 min body/hand mm [19.59539329  5.06877585] brakes 60 max solver ms 2.613 OK
+3 1627 min body/hand mm [17.57059146 41.23246699] brakes 114 max solver ms 2.196 OK
+4 1350 min body/hand mm [16.98750427 95.95604495] brakes 69 max solver ms 1.698 OK
+5 1115 min body/hand mm [14.11438988 56.07226946] brakes 203 max solver ms 1.05 OK
+6 1358 min body/hand mm [17.02953779  4.66765097] brakes 50 max solver ms 2.351 OK
+7 1301 min body/hand mm [16.66354865  3.30576109] brakes 130 max solver ms 2.201 OK
+8 1243 min body/hand mm [16.57527223  3.18873353] brakes 91 max solver ms 1.871 OK
+9 1153 min body/hand mm [19.55310544  4.94380947] brakes 87 max solver ms 1.914 OK
+10 1031 min body/hand mm [16.07873191  5.03789487] brakes 138 max solver ms 1.943 OK
+11 1544 min body/hand mm [10.43151076 33.39312019] brakes 134 max solver ms 2.262 OK
+12 1203 min body/hand mm [ 19.187169   111.78894642] brakes 93 max solver ms 1.232 OK
+13 1108 min body/hand mm [19.94636633  5.03520364] brakes 79 max solver ms 1.154 OK
+14 1099 min body/hand mm [16.43343086  8.11029246] brakes 71 max solver ms 1.632 OK
+15 1622 min body/hand mm [ 13.79402783 251.15116094] brakes 115 max solver ms 1.205 OK
+16 907 min body/hand mm [19.20263801  4.89750038] brakes 61 max solver ms 1.687 OK
+17 1081 min body/hand mm [13.63681548  9.97969383] brakes 94 max solver ms 1.451 OK
+18 1514 min body/hand mm [10.27313903  5.44833448] brakes 93 max solver ms 1.644 OK
+19 1442 min body/hand mm [13.18348596 37.84396452] brakes 52 max solver ms 1.332 OK
+20 1384 min body/hand mm [10.83523297 87.66103265] brakes 112 max solver ms 1.702 OK
+21 1029 min body/hand mm [10.96765075  5.09432664] brakes 100 max solver ms 0.996 OK
+22 1544 min body/hand mm [17.52645888  3.44445697] brakes 146 max solver ms 1.322 OK
+23 1250 min body/hand mm [14.82523721  3.55105971] brakes 125 max solver ms 1.63 OK
+24 1148 min body/hand mm [13.32932356  5.10302772] brakes 175 max solver ms 1.56 OK
+25 1472 min body/hand mm [18.58615938  3.79169548] brakes 140 max solver ms 2.387 OK
+26 1301 min body/hand mm [ 13.08845677 103.21188598] brakes 151 max solver ms 1.902 OK
+27 1406 min body/hand mm [11.93955525 50.38973697] brakes 54 max solver ms 1.871 OK
+28 1445 min body/hand mm [11.6031559  31.88999683] brakes 75 max solver ms 2.295 OK
+29 1255 min body/hand mm [ 10.74786429 193.72267513] brakes 86 max solver ms 1.11 OK
+30 920 min body/hand mm [ 12.26905534 153.63962262] brakes 114 max solver ms 1.125 OK
+31 1093 min body/hand mm [16.14257509  3.62334627] brakes 118 max solver ms 1.316 OK
+32 1500 min body/hand mm [19.08255432  4.29624067] brakes 93 max solver ms 2.194 OK
+33 1298 min body/hand mm [19.69168409  9.03849094] brakes 40 max solver ms 3.821 OK
+34 1254 min body/hand mm [18.08333989  3.33520301] brakes 106 max solver ms 2.363 OK
+35 1366 min body/hand mm [18.29212711 13.52537619] brakes 149 max solver ms 2.094 OK
+36 1261 min body/hand mm [12.33671941  5.68046529] brakes 83 max solver ms 1.691 OK
+37 1326 min body/hand mm [16.4776037   3.03529468] brakes 103 max solver ms 2.232 OK
+38 1310 min body/hand mm [10.37100888 45.00626899] brakes 119 max solver ms 3.346 OK
+39 1405 min body/hand mm [16.91444098 64.40917378] brakes 100 max solver ms 2.283 OK
+Steps: 57325 min clearance mm: [10.21500081  3.03529468]
+Offline solver only, jobs 2 mean/p99/max ms [0.48468328 1.87749604 3.820895  ] >=5 ms 0

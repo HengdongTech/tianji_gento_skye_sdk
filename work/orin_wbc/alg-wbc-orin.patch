@@ -1,0 +1,670 @@
+diff --git a/scripts/tcp_ik/replay_collected_hdf5.py b/scripts/tcp_ik/replay_collected_hdf5.py
+index 31782b0..bfe52cd 100644
+--- a/scripts/tcp_ik/replay_collected_hdf5.py
++++ b/scripts/tcp_ik/replay_collected_hdf5.py
+@@ -114,9 +114,10 @@ def clipped_gripper(feedback: Float32MultiArray | None) -> float:
+
+
+ class ReplayClient(Node):
+-    def __init__(self, args: argparse.Namespace) -> None:
++    def __init__(self, args: argparse.Namespace, *, grippers: bool = True) -> None:
+         super().__init__("replay_collected_hdf5")
+         self.args = args
++        self.grippers = grippers
+         self.joint_state: JointState | None = None
+         self.left_gripper_feedback: Float32MultiArray | None = None
+         self.right_gripper_feedback: Float32MultiArray | None = None
+@@ -129,18 +130,20 @@ class ReplayClient(Node):
+         self.last_right_gripper = 0.0
+
+         self.create_subscription(JointState, "/tj/joint_states", self._joint_state_callback, qos_profile_sensor_data)
+-        self.create_subscription(
+-            Float32MultiArray, "/tj/info/gripper_feedback_L", self._left_gripper_callback, qos_profile_sensor_data
+-        )
+-        self.create_subscription(
+-            Float32MultiArray, "/tj/info/gripper_feedback_R", self._right_gripper_callback, qos_profile_sensor_data
+-        )
++        if self.grippers:
++            self.create_subscription(
++                Float32MultiArray, "/tj/info/gripper_feedback_L", self._left_gripper_callback, qos_profile_sensor_data
++            )
++            self.create_subscription(
++                Float32MultiArray, "/tj/info/gripper_feedback_R", self._right_gripper_callback, qos_profile_sensor_data
++            )
+         self.arm_a_publisher = self.create_publisher(JointcmdArm, "/tj/control/user/joint_cmd_A", 10)
+         self.arm_b_publisher = self.create_publisher(JointcmdArm, "/tj/control/user/joint_cmd_B", 10)
+         self.body_publisher = self.create_publisher(JointcmdBody, "/tj/control/user/joint_cmd_body", 10)
+         self.head_publisher = self.create_publisher(JointcmdHead, "/tj/control/user/joint_cmd_head", 10)
+-        self.left_gripper_publisher = self.create_publisher(Float32, "/tj/control/gripperValueL", 10)
+-        self.right_gripper_publisher = self.create_publisher(Float32, "/tj/control/gripperValueR", 10)
++        if self.grippers:
++            self.left_gripper_publisher = self.create_publisher(Float32, "/tj/control/gripperValueL", 10)
++            self.right_gripper_publisher = self.create_publisher(Float32, "/tj/control/gripperValueR", 10)
+         self.set_input_client = self.create_client(Int, "/tj/control/set_input")
+
+     def _joint_state_callback(self, message: JointState) -> None:
+@@ -158,9 +161,9 @@ class ReplayClient(Node):
+         positions = np.asarray(self.joint_state.position[:JOINT_COUNT], dtype=np.float64)
+         state = np.zeros(ACTION_DIM, dtype=np.float64)
+         state[0:7] = positions[LEFT_ARM]
+-        state[7] = clipped_gripper(self.left_gripper_feedback)
++        state[7] = clipped_gripper(self.left_gripper_feedback) if self.grippers else 0.0
+         state[8:15] = positions[RIGHT_ARM]
+-        state[15] = clipped_gripper(self.right_gripper_feedback)
++        state[15] = clipped_gripper(self.right_gripper_feedback) if self.grippers else 0.0
+         state[16] = positions[LIFT_INDEX]
+         state[17] = positions[BODY][1]
+         state[18] = positions[BODY][0]
+@@ -206,8 +209,9 @@ class ReplayClient(Node):
+             self.last_body = np.asarray([current[BODY][1], current[BODY][0]], dtype=np.float64)
+             self.last_head = current[HEAD].copy()
+             self.last_lift = float(current[LIFT_INDEX])
+-            self.last_left_gripper = clipped_gripper(self.left_gripper_feedback)
+-            self.last_right_gripper = clipped_gripper(self.right_gripper_feedback)
++            if self.grippers:
++                self.last_left_gripper = clipped_gripper(self.left_gripper_feedback)
++                self.last_right_gripper = clipped_gripper(self.right_gripper_feedback)
+
+         self.last_arm_a = clamp_toward(self.last_arm_a, action[0:7], self.args.max_angular_step)
+         self.last_arm_b = clamp_toward(self.last_arm_b, action[8:15], self.args.max_angular_step)
+@@ -216,20 +220,21 @@ class ReplayClient(Node):
+         )
+         self.last_body = clamp_toward(self.last_body, action[17:19], self.args.max_angular_step)
+         self.last_head = clamp_toward(self.last_head, action[19:21], self.args.max_angular_step)
+-        self.last_left_gripper = float(
+-            clamp_toward(
+-                np.array([self.last_left_gripper]),
+-                np.array([float(np.clip(action[7], 0.0, 1.0))]),
+-                self.args.max_gripper_step,
+-            )[0]
+-        )
+-        self.last_right_gripper = float(
+-            clamp_toward(
+-                np.array([self.last_right_gripper]),
+-                np.array([float(np.clip(action[15], 0.0, 1.0))]),
+-                self.args.max_gripper_step,
+-            )[0]
+-        )
++        if self.grippers:
++            self.last_left_gripper = float(
++                clamp_toward(
++                    np.array([self.last_left_gripper]),
++                    np.array([float(np.clip(action[7], 0.0, 1.0))]),
++                    self.args.max_gripper_step,
++                )[0]
++            )
++            self.last_right_gripper = float(
++                clamp_toward(
++                    np.array([self.last_right_gripper]),
++                    np.array([float(np.clip(action[15], 0.0, 1.0))]),
++                    self.args.max_gripper_step,
++                )[0]
++            )
+
+         stamp = self.get_clock().now().to_msg()
+         arm_a = JointcmdArm()
+@@ -259,12 +264,13 @@ class ReplayClient(Node):
+         head.positions = [float(self.last_head[0]), float(self.last_head[1]), 0.0]
+         self.head_publisher.publish(head)
+
+-        left_gripper = Float32()
+-        left_gripper.data = self.last_left_gripper
+-        self.left_gripper_publisher.publish(left_gripper)
+-        right_gripper = Float32()
+-        right_gripper.data = self.last_right_gripper
+-        self.right_gripper_publisher.publish(right_gripper)
++        if self.grippers:
++            left_gripper = Float32()
++            left_gripper.data = self.last_left_gripper
++            self.left_gripper_publisher.publish(left_gripper)
++            right_gripper = Float32()
++            right_gripper.data = self.last_right_gripper
++            self.right_gripper_publisher.publish(right_gripper)
+
+
+ def wait_until(node: ReplayClient, deadline: float, halt: list[bool]) -> bool:
+diff --git a/scripts/tcp_ik/replay_wholebody_ik_v6.py b/scripts/tcp_ik/replay_wholebody_ik_v6.py
+index b01f550..80febc6 100644
+--- a/scripts/tcp_ik/replay_wholebody_ik_v6.py
++++ b/scripts/tcp_ik/replay_wholebody_ik_v6.py
+@@ -136,13 +136,13 @@ def check_tracking(state, command, *, start=False):
+         raise RuntimeError("invalid feedback or excessive following error")
+
+
+-def live_client(args):
++def live_client(args, *, grippers=True):
+     import rclpy  # noqa: PLC0415 - offline operation must not depend on ROS
+     from replay_collected_hdf5 import ReplayClient  # noqa: PLC0415
+
+     class Client(ReplayClient):
+         def __init__(self):
+-            super().__init__(args)
++            super().__init__(args, grippers=grippers)
+             self.grip_time = np.full(2, -np.inf)
+
+         def _left_gripper_callback(self, msg):
+@@ -162,16 +162,17 @@ def live_client(args):
+                 if msg is not None:
+                     stamp = msg.header.stamp
+                     age = (self.get_clock().now().nanoseconds - stamp.sec * 10**9 - stamp.nanosec) * 1e-9
+-                    if -0.01 <= age <= 0.1 and time.monotonic() - self.grip_time.min() <= 0.5:
++                    if -0.01 <= age <= 0.1 and (not self.grippers or time.monotonic() - self.grip_time.min() <= 0.5):
+                         break
+                 if time.monotonic() >= until:
+-                    raise RuntimeError("missing/stale joint or gripper feedback")
++                    raise RuntimeError("missing/stale joint or gripper feedback" if self.grippers else "missing/stale joint feedback")
+                 time.sleep(DT)
+             if list(msg.name) != JOINT_NAMES or len(msg.position) != 19:
+                 raise RuntimeError("unexpected /tj/joint_states layout")
+-            for grip in (self.left_gripper_feedback, self.right_gripper_feedback):
+-                if not len(grip.data) or not 0 <= grip.data[0] <= 1:
+-                    raise RuntimeError("invalid gripper feedback")
++            if self.grippers:
++                for grip in (self.left_gripper_feedback, self.right_gripper_feedback):
++                    if not len(grip.data) or not 0 <= grip.data[0] <= 1:
++                        raise RuntimeError("invalid gripper feedback")
+             state = self.current_state21()
+             if not np.isfinite(state).all():
+                 raise RuntimeError("non-finite feedback")
+diff --git a/wbc_alg/ORIN.md b/wbc_alg/ORIN.md
+new file mode 100644
+index 0000000..abd4aec
+--- /dev/null
++++ b/wbc_alg/ORIN.md
+@@ -0,0 +1,28 @@
++# Orin 上的 WBC-QP 验证
++
++本地修改基于 alg-wbc 22701ff。请在 ~/Projects/tcp_ik_replay 根目录运行。wbc_22701ff 下的 wbc_alg 和 scripts 是旧版链接，旧 dry_run.sh、check_start.py 和 START.md 不适用于新版。只从该目录取数据和依赖环境。
++
++## 无运动的检查
++
++```bash
++cd ~/Projects/tcp_ik_replay
++source wbc_22701ff/env.sh
++export PYTHONPATH="$PWD/scripts/tcp_ik:$PYTHONPATH"
++EP="$PWD/wbc_22701ff/$EP"
++"$PY" wbc_alg/test_joint_only.py
++"$PY" wbc_alg/check_start.py "$EP" --live
++"$PY" wbc_alg/test_realtime.py
++"$PY" wbc_alg/bench_orin.py "$EP"
++```
++
++test_joint_only.py 使用 ROS 消息类型，模拟所有通信。check_start.py --live 仅订阅 /tj/joint_states，打印一次姿态快照。bench_orin.py 仅使用模拟反馈，固定半速、10 秒、10 Hz 滤波。每次在数据旁的 timing.* 中输出 dry.npz 和 steps.csv，失速、漏拍或单步 >= 5 ms 均返回非零。可另加 --collision 测量自碰撞版本。每拍经过时间包含调度等待，thread_cpu_ms 仅计当前线程 CPU。检查日志间隔和结束原因，单看 missed ticks 不足以确认实时性。基准未覆盖 ROS 收发、硬件响应和制动。
++
++## 夹爪
++
++此工作树的 wbc_alg/run_robot.py 固定禁用夹爪通信，不创建任何夹爪订阅或发布器。21 维真机日志保留索引 7 和 15，填零占位，gripper_io 为 false。零值不代表真实开度。其他程序沿用原有默认行为。关节名称、时序、跟踪、运动限制和夹爪碰撞几何保留。不要假设其他控制源或硬件在切换模式时也会保持夹爪。
++
++## 当前不满足真机运动条件
++
++PC 用固定 5 ms 步长回放 MoveParcelNew 71 半速滤波，6,708 拍 17 轴与旧版逐项一致。完整回归仍缺外部数据。Orin 绑 CPU 5 的三次半速滤波空跑平均 2.108、2.059、2.080 ms，最慢 13.998、6.981、7.059 ms，见 wbc_22701ff/bench.RarjJcLO。开启自碰撞实测最慢 9.390 ms。分离 CPU 时间的复测出现超过 20 ms 的循环停顿。系统为 RT 内核，未更改调度权限、优先级、系统功耗或其他机器人进程。应在维护窗口由现场人员评估控制线程专用核、IRQ 分配、CPU 频率及优先级，再在正常负载下重复压测。不能通过放宽 5 ms 或停顿阈值使测试通过。
++
++Orin 的 MuJoCo 3.8.1 跑 test_collision.py 未通过（164/200，36 次特征切换），静止姿态 200 帧最低间距报告 0 mm；PC MuJoCo 4.2.0 处理相同快照最低约 46.21 mm。快照在 wbc_22701ff/opt.ZXW9yGQR/snapshots.npy。未确定原因，不将任一数值当作现场实际间距。需在匹配库和硬件上复核，未关闭或调低几何保护。不要进入运动阶段。
+diff --git a/wbc_alg/ROBOT.md b/wbc_alg/ROBOT.md
+index 384bcc3..8e14144 100644
+--- a/wbc_alg/ROBOT.md
++++ b/wbc_alg/ROBOT.md
+@@ -1,5 +1,7 @@
+ # 真机操作
+
++> 本工作树的 Orin 验证请先读 [ORIN.md](ORIN.md)。当前实时性和碰撞测试未通过，勿执行运动步骤。
++
+ 目前只有 WBC-QP 可以用于真机。程序尚未在真机或 Orin 运行。操作时须有人握住紧急停止按钮；程序不知道桌面、物体或手持物。
+
+ PC 验证和算法细节见 [README.md](README.md)，必须先通过 PC 验证。
+@@ -14,7 +16,7 @@ PC 验证和算法细节见 [README.md](README.md)，必须先通过 PC 验证
+ | ＋滤波＋碰撞 | `--filter --collision` | 第 5 步 | 6.53 |
+
+ `--filter` 为 10 Hz，双手约延迟 23 ms。没有 `--collision` 就没有自碰撞保护。
+-加速度限制一直打开；头和夹爪保持启动时的值。每拍 5 ms。
++加速度限制一直打开；头保持启动时的值，WBC 不订阅或发布夹爪消息。每拍 5 ms。
+
+ ## 准备
+
+diff --git a/wbc_alg/bench_orin.py b/wbc_alg/bench_orin.py
+new file mode 100644
+index 0000000..b514949
+--- /dev/null
++++ b/wbc_alg/bench_orin.py
+@@ -0,0 +1,57 @@
++"""Dry-run only. Distinguish solver CPU cost from time spent off CPU."""
++import argparse
++from pathlib import Path
++import tempfile
++import time
++
++import run_robot as runner
++import numpy as np
++
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('episode', type=Path)
++    p.add_argument('--collision', action='store_true')
++    args = p.parse_args()
++    folder = Path(tempfile.mkdtemp(prefix='timing.', dir=args.episode.resolve().parent))
++    print(folder, flush=True)
++    # Only instrument Controller.step. run_robot records approach, tracking,
++    # and brake times separately from the 50 initialization commands.
++    samples = []
++    step = runner.Controller.step
++    def timed(self, now):
++        start = time.perf_counter_ns()
++        cpu = time.thread_time_ns()
++        q = step(self, now)
++        cpu = time.thread_time_ns() - cpu
++        samples.append((time.perf_counter_ns() - start, cpu))
++        return q
++    runner.Controller.step = timed
++    path = folder / 'dry.npz'
++    argv = [str(args.episode), '--filter', '--speed', '0.5', '--seconds', '10', '--log', str(path)]
++    if args.collision:
++        argv.append('--collision')
++    try:
++        status = runner.main(argv)
++    finally:
++        runner.Controller.step = step
++    if not samples:
++        return 1
++    a = np.array(samples)*1e-6
++    np.savetxt(folder / 'steps.csv', a, delimiter=',', header='wall_ms,thread_cpu_ms')
++    wall, cpu = a.T
++    with np.load(path) as log:
++        missed = int((log['lateness'] > .005).sum())
++        worst = log['step_time'].max()*1000
++        interval = np.diff(log['t']).max()*1000 if len(log['t']) > 1 else np.inf
++    i = wall.argmax()
++    print(f'Worst step wall {wall[i]:.3f} ms, thread CPU {cpu[i]:.3f} ms; '
++          f'CPU max {cpu.max():.3f} ms; logged interval max {interval:.3f} ms')
++    if status or missed or not worst < 5:
++        print('FAIL: missed ticks, step >=5 ms or incomplete replay')
++        return 1
++    print('Dry timing thresholds met for this run only. No ROS or hardware tested.')
++    return 0
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/wbc_alg/check_start.py b/wbc_alg/check_start.py
+new file mode 100644
+index 0000000..18a0971
+--- /dev/null
++++ b/wbc_alg/check_start.py
+@@ -0,0 +1,64 @@
++"""Read-only check for alg-wbc 22701ff. No command publishers or service calls."""
++import argparse
++import time
++from run_robot import EpisodeSource, recorded_q, Controller, distance
++from replay_wholebody_ik_v6 import JOINT_NAMES
++from collision import SelfCollision
++import h5py
++import numpy as np
++
++
++def observe():
++    import rclpy
++    from sensor_msgs.msg import JointState
++    from rclpy.qos import qos_profile_sensor_data
++    rclpy.init()
++    node = rclpy.create_node("wbc_start_observer")
++    latest = []
++    try:
++        node.create_subscription(JointState, "/tj/joint_states", latest.append, qos_profile_sensor_data)
++        end = time.monotonic() + 5
++        while time.monotonic() < end:
++            rclpy.spin_once(node, timeout_sec=0.05)
++            if not latest:
++                continue
++            j = latest.pop()
++            age = (node.get_clock().now().nanoseconds - j.header.stamp.sec*10**9 - j.header.stamp.nanosec)*1e-9
++            if not -0.01 <= age <= 0.1:
++                continue
++            if list(j.name) != JOINT_NAMES or len(j.position) != 19 or not np.isfinite(j.position).all():
++                raise SystemExit("Invalid joint layout or values")
++            print("Joint feedback age %.2f ms. Gripper I/O disabled." % (age * 1000))
++            return np.r_[j.position[14:17], j.position[:14]]
++        raise SystemExit("Missing/stale joint feedback")
++    finally:
++        node.destroy_node()
++        rclpy.shutdown()
++
++
++def main():
++    p = argparse.ArgumentParser()
++    p.add_argument("episode")
++    p.add_argument("--live", action="store_true", help="only subscribe to feedback")
++    args = p.parse_args()
++    ep = EpisodeSource(args.episode)
++    first = recorded_q(ep.states[0])
++    with h5py.File(args.episode) as f:
++        key = next(k for k in ("states/values", "actions/values", "action") if k in f)
++        print(key, len(ep.states), "frames,", round(ep.t[-1],3), "s")
++        if key == "states/values" and "actions/values" in f:
++            diff = first - recorded_q(f["actions/values"][0])
++            print("states vs actions first frame: lift %.2f mm, max arm %.2f deg" %
++                  (abs(diff[0])*1000, np.rad2deg(abs(diff[3:]).max())))
++    q = observe() if args.live else first
++    print("Joint (mm or deg)      episode" + ("      live     delta" if args.live else ""))
++    for name, a, b, scale in zip(["lift","pitch","yaw"] + JOINT_NAMES[:14], first, q, [1000]+[180/np.pi]*16):
++        print(f"{name:20} {a*scale:9.3f}" + (f" {b*scale:9.3f} {(b-a)*scale:9.3f}" if args.live else ""))
++    c = Controller(q, cutoff=10.)
++    d, r = distance(c.start, ep.first)
++    print("Max TCP offset %.2f mm / %.2f deg" % (1000*d,np.rad2deg(r)))
++    print("Modeled body/hand clearance (capped at 300 mm):", np.array(SelfCollision().minimum(q))*1000)
++    print("Planned approach duration %.2f s" % c.approach(ep.first))
++    print("Snapshot only. No path validation or motion authorization.")
++if __name__ == "__main__":
++    main()
+diff --git a/wbc_alg/realtime.py b/wbc_alg/realtime.py
+index 159b414..390b445 100644
+--- a/wbc_alg/realtime.py
++++ b/wbc_alg/realtime.py
+@@ -8,7 +8,7 @@ from target_filter import TargetFilter
+ DT = .005
+
+ def blend(a, b, u):
+-    u = float(np.clip(u, 0, 1))
++    u = float(min(max(u, 0.), 1.))
+     out = a.copy()
+     out[:, :3, 3] = a[:, :3, 3] * (1-u) + b[:, :3, 3] * u
+     delta = Rotation.from_matrix(b[:, :3, :3] @ a[:, :3, :3].transpose(0, 2, 1)).as_rotvec()
+@@ -59,7 +59,7 @@ class Controller:
+     def interpolated(self, now):
+         if self.approach_duration:
+             if self.approach_start is None: self.approach_start = now
+-            u = np.clip((now-self.approach_start)/self.approach_duration, 0, 1)
++            u = min(max((now-self.approach_start)/self.approach_duration, 0.), 1.)
+             return blend(self.a, self.b, u**3*(10-15*u+6*u*u))
+         return blend(self.a, self.b, (now-self.begin)/self.duration)
+
+@@ -69,7 +69,7 @@ class Controller:
+         if d > .25 or angle > np.deg2rad(60): raise ValueError('target jump too large')
+         if not np.isfinite(now) or (self.arrival is not None and now <= self.arrival): raise ValueError('target time must increase')
+         current = self.interpolated(now)
+-        interval = .005 if self.arrival is None else np.clip(now-self.arrival, .005, .2)
++        interval = .005 if self.arrival is None else min(max(now-self.arrival, .005), .2)
+         self.a, self.b, self.begin, self.duration = current, t, now, interval
+         self.accepted = t.copy(); self.arrival = now; self.approach_duration = 0.
+
+diff --git a/wbc_alg/robot.py b/wbc_alg/robot.py
+index 9b859cb..2248b14 100644
+--- a/wbc_alg/robot.py
++++ b/wbc_alg/robot.py
+@@ -5,6 +5,7 @@ import mujoco
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+
++_UPPER = np.triu(np.ones((7, 7), dtype=bool))
+ OFFSET = np.array([0.18048, 0., 0.36213])
+
+
+@@ -13,7 +14,7 @@ def model():
+
+
+ def pose_error(cur, target):
+-    return np.r_[target[:3, 3] - cur[:3, 3], Rotation.from_matrix(target[:3, :3] @ cur[:3, :3].T).as_rotvec()]
++    return np.concatenate((target[:3, 3] - cur[:3, 3], Rotation.from_matrix(target[:3, :3] @ cur[:3, :3].T).as_rotvec()))
+
+
+ class Robot:
+@@ -36,32 +37,38 @@ class Robot:
+         self.data.qpos[self.qpos] = q
+         mujoco.mj_kinematics(self.model, self.data)
+         mujoco.mj_comPos(self.model, self.data)
+-        poses = np.tile(np.eye(4), (2, 1, 1))
++        poses = np.zeros((2, 4, 4))
++        poses[:, 3, 3] = 1.
+         J = np.empty((2, 6, 17))
+         for i, body in enumerate(self.tcp):
+             poses[i, :3, 3] = self.data.xpos[body]
+             poses[i, :3, :3] = self.data.xmat[body].reshape(3, 3)
+-            jp = np.zeros((3, self.model.nv)); jr = np.zeros_like(jp)
++            jp = np.zeros((3, self.model.nv)); jr = np.zeros((3, self.model.nv))
+             mujoco.mj_jacBody(self.model, self.data, jp, jr, body)
+-            J[i] = np.vstack((jp[:, self.dofs], jr[:, self.dofs]))
++            J[i, :3] = jp[:, self.dofs]
++            J[i, 3:] = jr[:, self.dofs]
+         return poses, J
+
+-    def manipulability(self, J):
++    def manipulability(self, J, *, gradient_below=np.inf):
+         ms = np.zeros(2); grad = np.zeros(17)
+         for arm in range(2):
+             sl = slice(3 + 7 * arm, 10 + 7 * arm)
+             A = J[arm, :, sl]; M = A @ A.T
+             det = np.linalg.det(M)
+             ms[arm] = np.sqrt(max(det, 0.0))
+-            if det <= self.det_guard:
++            if det <= self.det_guard or ms[arm] >= gradient_below:
+                 continue
+             inv = np.linalg.inv(M)
+-            for j in range(7):
+-                deriv = np.zeros((6, 7))
+-                deriv[:3, j:] = np.cross(A[3:, j], A[:3, j:].T).T
+-                deriv[3:, j:] = np.cross(A[3:, j], A[3:, j:].T).T
+-                deriv[:3, :j] = np.cross(A[3:, :j].T, A[:3, j]).T
+-                grad[sl.start + j] = ms[arm] * np.trace(inv @ deriv @ A.T)
++            # Derivative j, column k uses omega[min(j,k)] x v[max(j,k)].
++            # Angular derivatives are zero below the diagonal. Batch the seven
++            # matrices, preserving the order of the original matrix products.
++            v, omega = A[:3].T, A[3:].T
++            cross = np.cross(omega[:, None], np.stack((v, omega))[:, None])
++            deriv = np.empty((7, 6, 7))
++            linear, angular = cross
++            deriv[:, :3] = np.where(_UPPER[:, :, None], linear, linear.transpose(1, 0, 2)).transpose(0, 2, 1)
++            deriv[:, 3:] = (angular * _UPPER[:, :, None]).transpose(0, 2, 1)
++            grad[sl] = ms[arm] * np.trace(inv @ deriv @ A.T, axis1=1, axis2=2)
+         return ms, grad
+
+     def distances(self):
+diff --git a/wbc_alg/run_robot.py b/wbc_alg/run_robot.py
+index 1e10aad..515e3c1 100644
+--- a/wbc_alg/run_robot.py
++++ b/wbc_alg/run_robot.py
+@@ -156,6 +156,7 @@ def main(argv=None):
+     if args.execute and not args.log: p.error('--execute requires --log')
+     if args.log and (args.log.suffix!='.npz' or args.log.exists() or not args.log.parent.is_dir()): p.error('--log must be a new .npz in an existing directory')
+     if not 0<args.speed<=1 or not 0<args.source_hz<=200 or (args.seconds is not None and args.seconds<=0) or args.simulate_lag_ms<0 or not 0<=args.filter<=30: p.error('invalid speed, source rate, duration, lag or filter')
++    print('WBC: gripper I/O disabled; live log channels 7 and 15 are placeholders.')
+     print('Input filter:', f'{args.filter:g} Hz' if args.filter else 'OFF (raw targets)')
+     print('Collision avoidance:', 'ON' if args.collision else 'OFF — WARNING: no self-collision avoidance',flush=True)
+     source=EpisodeSource(args.episode,args.source_hz,args.speed,args.seconds)
+@@ -166,7 +167,7 @@ def main(argv=None):
+         from rclpy.signals import SignalHandlerOptions
+         rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+         args.max_angular_step=.013; args.max_lift_step=.0013; args.max_gripper_step=.04; args.state_timeout=20
+-        node=live_client(args)
++        node=live_client(args, grippers=False)
+     else: node=SimulatedRobot(source.states[0],args.simulate_lag_ms)
+     stop=Stop(); signal.signal(signal.SIGTERM,stop); signal.signal(signal.SIGINT,stop)
+     log={k:[] for k in ('t','target','command','feedback','stamps','step_time','flags','lateness','source_target')}
+@@ -180,6 +181,7 @@ def main(argv=None):
+     finally:
+         if args.execute:
+             node.destroy_node(); rclpy.shutdown()
++        log['gripper_io'] = False
+         if args.log and log is not None:
+             with args.log.open('xb') as f: np.savez_compressed(f,**log)
+     if not log['step_time']:
+diff --git a/wbc_alg/solver.py b/wbc_alg/solver.py
+index c90af69..8eccb62 100644
+--- a/wbc_alg/solver.py
++++ b/wbc_alg/solver.py
+@@ -1,6 +1,7 @@
+ """Two-level velocity WBC in model-world coordinates."""
+ from dataclasses import dataclass
+
++import math
+ import daqp
+ import numpy as np
+ from robot import Robot, pose_error
+@@ -69,6 +70,11 @@ class Params:
+     det_guard: float = 1e-16  # Determinant cutoff for gradient evaluation.
+
+
++def max_hand_norm(v):
++    """Largest Euclidean norm of a pair of three-vectors."""
++    return math.sqrt(max(v[0] @ v[0], v[1] @ v[1]))
++
++
+ def braking_bound(h, a, gamma):
+     """Maximum velocity toward a limit at distance h."""
+     h = np.asarray(h)
+@@ -139,11 +145,15 @@ class WBC(Robot):
+         if p.acc_scale > 0:
+             for hand in range(2):
+                 for sl, a_fb, v_fb in ((slice(0, 3), p.a_fb_lin, p.v_fb_lin), (slice(3, 6), p.a_fb_rot, p.v_fb_rot)):
+-                    norm = np.linalg.norm(e0[hand, sl])
++                    err = e0[hand, sl]
++                    norm = math.sqrt(err @ err)
+                     if norm:
+-                        fb[hand, sl] *= min(1., min(np.sqrt(2 * a_fb * norm), v_fb) / np.linalg.norm(fb[hand, sl])) if np.linalg.norm(fb[hand, sl]) else 1.
++                        vec = fb[hand, sl]
++                        speed = math.sqrt(vec @ vec)
++                        if speed:
++                            vec *= min(1., min(math.sqrt(2 * a_fb * norm), v_fb) / speed)
+         r = (e0 - dt * fb).ravel()
+-        far = np.clip((max(np.linalg.norm(e0[:, :3], axis=1).max() / .02, np.linalg.norm(e0[:, 3:], axis=1).max() / .2) - .5) / .5, 0, 1)
++        far = min(max((max(max_hand_norm(e0[:, :3]) / .02, max_hand_norm(e0[:, 3:]) / .2) - .5) / .5, 0), 1)
+         self.smooth = p.w1 + (max(p.w1_far, p.w1) - p.w1) * far
+         ff = np.array([pose_error(target_prev[i], target[i]) / dt for i in range(2)])
+         v = (ff + fb).ravel()
+@@ -162,21 +172,21 @@ class WBC(Robot):
+                 stop_bound = h[stop_mask] - gradients[stop_mask] @ (self.qd_prev * np.abs(self.qd_prev) / (2 * accel))
+                 # The same stopping-distance rows for the wrist coupling, so stop_safe rarely has to brake the whole body for it.
+                 stop_rows = np.vstack((stop_rows, wrist_C * (dt + np.abs(self.qd_prev) / accel)))
+-                stop_bound = np.r_[stop_bound, self.wrist_limit - wrist_C @ self.q + wrist_C @ (self.qd_prev * np.abs(self.qd_prev) / (2 * accel))]
++                stop_bound = np.concatenate((stop_bound, self.wrist_limit - wrist_C @ self.q + wrist_C @ (self.qd_prev * np.abs(self.qd_prev) / (2 * accel))))
+             else:
+                 stop_rows = np.empty((0, 17)); stop_bound = np.empty(0)
+             wrist_d = d.copy()
+             self.C = np.vstack((wrist_C, -gradients, stop_rows))
+-            d = np.r_[wrist_d, bound, stop_bound]
++            d = np.concatenate((wrist_d, bound, stop_bound))
+         lo, hi = base_lo.copy(), base_hi.copy()
+         if p.acc_scale > 0:
+             # Gentle mode needs still targets and hands that have arrived or are at full stretch; a hand catching up keeps full acceleration.
+-            still = max(1 - far, self.near_singular) * np.clip(2 - max(np.linalg.norm(ff[:, :3], axis=1).max() / p.still_lin, np.linalg.norm(ff[:, 3:], axis=1).max() / p.still_rot), 0, 1)
++            still = max(1 - far, self.near_singular) * min(max(2 - max(max_hand_norm(ff[:, :3]) / p.still_lin, max_hand_norm(ff[:, 3:]) / p.still_rot), 0), 1)
+             gentle = max(self.guard, still)
+             up = down = 1
+             if p.ramp_time > 0 and gentle > 0:
+                 inc = dt / p.ramp_time + 2 * (1 - gentle)
+-                stop = -np.clip(self.qd_prev / (self.acc * dt), -1, 1)
++                stop = -np.minimum(np.maximum(self.qd_prev / (self.acc * dt), -1), 1)
+                 # Full braking to zero always remains inside the acceleration box.
+                 up = np.minimum(np.maximum.reduce([self.a_prev + inc, stop, np.zeros(17)]), 1)
+                 down = np.minimum(np.maximum.reduce([-self.a_prev + inc, -stop, np.zeros(17)]), 1)
+@@ -185,7 +195,8 @@ class WBC(Robot):
+             empty = lo > hi
+             self.acc_relaxed += int(np.count_nonzero(empty))
+             # Limits ask for harder braking than allowed: brake as hard as the acceleration limit permits.
+-            lo[empty] = hi[empty] = np.clip(np.clip(self.qd_prev, base_lo, base_hi), self.qd_prev - self.acc * dt, self.qd_prev + self.acc * dt)[empty]
++            if empty.any():
++                lo[empty] = hi[empty] = np.clip(np.clip(self.qd_prev, base_lo, base_hi), self.qd_prev - self.acc * dt, self.qd_prev + self.acc * dt)[empty]
+         g = self.manip_push(J)
+         qd = None
+         fallback = False
+@@ -267,7 +278,7 @@ class WBC(Robot):
+                 picks.append(max(near[-1], picks[-1] + 1))
+             path = q1 + np.sign(qd) * moved
+             # Joint and wrist limits along the same path: one wrist joint can stop first and let the coupled angle grow.
+-            limits = np.vstack((np.eye(17), -np.eye(17), self.C)); bound = np.r_[self.hi, -self.lo, np.full(len(self.C), self.wrist_limit)]
++            limits = np.vstack((np.eye(17), -np.eye(17), self.C)); bound = np.concatenate((self.hi, -self.lo, np.full(len(self.C), self.wrist_limit)))
+             if np.any(path @ limits.T > np.maximum(bound, limits @ self.q) + 1e-9):
+                 return False
+             left = 0; m_left = margin(path[0], pairs)
+@@ -287,17 +298,19 @@ class WBC(Robot):
+
+     def manip_push(self, J):
+         p = self.p
+-        ms, grad = self.manipulability(J)
+-        s = np.clip((p.m_high - ms) / (p.m_high - p.m_low), 0, 1)
++        # Above m_high the weight is exactly zero. Still compute both
++        # determinants for near_singular, but omit unused inverse/gradient work.
++        ms, grad = self.manipulability(J, gradient_below=p.m_high)
++        s = np.minimum(np.maximum((p.m_high - ms) / (p.m_high - p.m_low), 0), 1)
+         s = s * s * (3 - 2 * s)
+         self.near_singular = s.max()
+-        return grad * np.r_[np.zeros(3), np.repeat(s, 7)] * (p.k_m / p.m_ref)
++        return grad * np.concatenate((np.zeros(3), np.repeat(s, 7))) * (p.k_m / p.m_ref)
+
+     def solve_levels(self, J, v, lo, hi, d, g, exact_box=False):
+         p = self.p
+-        scale = np.tile([p.pos_scale] * 3 + [p.rot_scale] * 3, 2)
++        scale = np.array(([p.pos_scale] * 3 + [p.rot_scale] * 3) * 2)
+         A = J.reshape(12, 17) * scale[:, None]; v = v * scale
+-        q1 = qp(A.T @ A + (p.eps + self.smooth) * np.eye(17), -A.T @ v - self.smooth * self.qd_prev, self.C, np.r_[hi, d], np.r_[lo, np.full(len(d), -np.inf)])
++        q1 = qp(A.T @ A + (p.eps + self.smooth) * np.eye(17), -A.T @ v - self.smooth * self.qd_prev, self.C, np.concatenate((hi, d)), np.concatenate((lo, np.full(len(d), -np.inf))))
+         if q1 is None:
+             return None
+         self.qd1 = q1.copy(); self.task_J = A
+@@ -309,9 +322,9 @@ class WBC(Robot):
+         pref = p.k_pref * (1 - self.near_singular) * (self.q_pref - self.q)
+         H = N.T @ ((1 + p.w2) * self.weights[:, None] * N)
+         f = N.T @ (self.weights * ((1 + p.w2) * q1 - pref - p.w2 * self.qd_prev) - g)
+-        B = np.vstack((N, self.C @ N))
++        B = np.concatenate((N, self.C @ N))
+         box_relax = 0 if exact_box else p.relax
+-        z = qp(H, f, B, np.r_[hi - q1 + box_relax, d - self.C @ q1 + p.relax], np.r_[lo - q1 - box_relax, np.full(len(d), -np.inf)])
++        z = qp(H, f, B, np.concatenate((hi - q1 + box_relax, d - self.C @ q1 + p.relax)), np.concatenate((lo - q1 - box_relax, np.full(len(d), -np.inf))))
+         if z is None:
+             self.fail2 += 1
+             return q1
+diff --git a/wbc_alg/test_joint_only.py b/wbc_alg/test_joint_only.py
+new file mode 100644
+index 0000000..5b2a699
+--- /dev/null
++++ b/wbc_alg/test_joint_only.py
+@@ -0,0 +1,52 @@
++"""Orin ROS message types, with all ROS transport and the controller mocked."""
++from types import SimpleNamespace
++from unittest.mock import MagicMock, patch
++import unittest
++import numpy as np
++
++from run_robot import live_client
++from replay_wholebody_ik_v6 import JOINT_NAMES
++from replay_collected_hdf5 import ReplayClient
++
++
++class JointOnly(unittest.TestCase):
++    def test_feedback_and_output(self):
++        args = SimpleNamespace(max_angular_step=.013, max_lift_step=.0013, max_gripper_step=.04)
++        with patch('replay_collected_hdf5.Node.__init__', return_value=None), \
++             patch.object(ReplayClient, 'create_subscription') as subscribe, \
++             patch.object(ReplayClient, 'create_publisher', side_effect=lambda *_: MagicMock()) as publish, \
++             patch.object(ReplayClient, 'create_client'), \
++             patch.object(ReplayClient, 'get_clock') as clock, patch('rclpy.spin_once'):
++            client = live_client(args, grippers=False)
++            self.assertEqual([c.args[1] for c in subscribe.call_args_list], ['/tj/joint_states'])
++            self.assertEqual([c.args[1] for c in publish.call_args_list],
++                             ['/tj/control/user/joint_cmd_' + suffix for suffix in ('A','B','body','head')])
++            now = clock.return_value.now.return_value
++            from builtin_interfaces.msg import Time
++            now.to_msg.return_value = Time()
++            now.nanoseconds = 1_000_000_000
++            msg = SimpleNamespace(name=JOINT_NAMES, position=[0.]*19,
++                                  header=SimpleNamespace(stamp=Time(sec=1)))
++            client.joint_state = msg
++            x = client.feedback()
++            np.testing.assert_array_equal(client.send(x), x)
++            for pub in (client.arm_a_publisher, client.arm_b_publisher,
++                        client.body_publisher, client.head_publisher):
++                pub.publish.assert_called_once()
++            now.nanoseconds += 101_000_000
++            with self.assertRaisesRegex(RuntimeError,'stale joint'):
++                client.feedback()
++            now.nanoseconds = 1_000_000_000
++            msg.position[0] = np.nan
++            with self.assertRaisesRegex(RuntimeError,'non-finite'):
++                client.feedback()
++            msg.name = JOINT_NAMES[::-1]
++            with self.assertRaisesRegex(RuntimeError,'layout'):
++                client.feedback()
++            legacy = live_client(args)
++            legacy.joint_state = msg
++            with self.assertRaisesRegex(RuntimeError,'gripper'):
++                legacy.feedback()
++
++if __name__ == '__main__':
++    unittest.main()

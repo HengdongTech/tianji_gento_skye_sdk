@@ -1,0 +1,67 @@
+total 7620
+drwxrwxr-x 11 nvidia nvidia    4096 Dec 26 17:19 build
+-rw-rw-r--  1 nvidia nvidia     772 Dec 26 17:15 parity_full.log
+-rw-rw-r--  1 nvidia nvidia    3421 Dec 26 17:14 rosbuild.log
+-rw-rw-r--  1 nvidia nvidia     328 Dec 26 17:12 initial_both.txt
+-rw-rw-r--  1 nvidia nvidia 3811502 Dec 26 17:12 initial_both.csv
+-rw-rw-r--  1 nvidia nvidia     329 Dec 26 17:12 initial_filter.txt
+-rw-rw-r--  1 nvidia nvidia 3818390 Dec 26 17:12 initial_filter.csv
+-rw-rw-r--  1 nvidia nvidia    4760 Dec 26 17:12 build.log
+-rw-rw-r--  1 nvidia nvidia  138849 Dec 26 17:11 daqp-wbc.tar.gz
+build/bench.fuaOL0Nf
+build/bench.fuaOL0Nf/both.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=10 self-collision=1
+reason=completed samples=2842 missed_ticks=5 pre_wait_missed=0 max_late_ms=14.9117 step_ms(mean/p99/max)=0.605545/1.11793/3.84583 cpu_max_ms=1.08941 work_max_ms=3.84682 send_gap_max_ms=19.8332 hand_max_mm/deg=0.251434/0.0345962 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.fuaOL0Nf/collision.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=0 self-collision=1
+reason=completed samples=2847 missed_ticks=3 pre_wait_missed=0 max_late_ms=10.2432 step_ms(mean/p99/max)=0.60016/1.05339/3.70767 cpu_max_ms=1.08096 work_max_ms=3.70888 send_gap_max_ms=15.2436 hand_max_mm/deg=0.272042/0.0350207 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.fuaOL0Nf/filter.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=10 self-collision=0
+reason=completed samples=2849 missed_ticks=2 pre_wait_missed=0 max_late_ms=8.01124 step_ms(mean/p99/max)=0.210785/0.376419/1.60696 cpu_max_ms=0.43264 work_max_ms=1.60783 send_gap_max_ms=13.0113 hand_max_mm/deg=0.256409/0.0361134 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.fuaOL0Nf/raw.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=0 self-collision=0
+reason=completed samples=2849 missed_ticks=3 pre_wait_missed=0 max_late_ms=9.39721 step_ms(mean/p99/max)=0.217948/0.384952/1.03149 cpu_max_ms=0.590048 work_max_ms=1.04231 send_gap_max_ms=14.3974 hand_max_mm/deg=0.663312/0.0869731 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.Ng8Z3oTk
+build/bench.Ng8Z3oTk/both.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=10 self-collision=1
+reason=completed samples=2845 missed_ticks=5 pre_wait_missed=0 max_late_ms=11.1098 step_ms(mean/p99/max)=0.590378/0.931403/1.93285 cpu_max_ms=0.987328 work_max_ms=1.93445 send_gap_max_ms=15.7025 hand_max_mm/deg=0.255259/0.0336922 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.Ng8Z3oTk/collision.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=0 self-collision=1
+reason=completed samples=2844 missed_ticks=6 pre_wait_missed=0 max_late_ms=9.0286 step_ms(mean/p99/max)=0.586656/0.984127/2.11228 cpu_max_ms=1.01034 work_max_ms=2.11366 send_gap_max_ms=13.9396 hand_max_mm/deg=0.286729/0.0376525 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.Ng8Z3oTk/filter.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=10 self-collision=0
+reason=completed samples=2844 missed_ticks=5 pre_wait_missed=0 max_late_ms=10.9263 step_ms(mean/p99/max)=0.216328/0.383926/1.39974 cpu_max_ms=0.3744 work_max_ms=1.40064 send_gap_max_ms=15.8352 hand_max_mm/deg=0.271962/0.0377102 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.Ng8Z3oTk/raw.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=0 self-collision=0
+reason=completed samples=2845 missed_ticks=4 pre_wait_missed=0 max_late_ms=10.9802 step_ms(mean/p99/max)=0.211478/0.379253/1.19182 cpu_max_ms=0.593984 work_max_ms=1.19282 send_gap_max_ms=15.845 hand_max_mm/deg=0.332288/0.0427287 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.q1jJmVJF
+build/bench.q1jJmVJF/both.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=10 self-collision=1
+reason=completed samples=2851 missed_ticks=1 pre_wait_missed=0 max_late_ms=9.46725 step_ms(mean/p99/max)=0.574822/0.891077/1.85198 cpu_max_ms=0.86656 work_max_ms=1.85311 send_gap_max_ms=14.3863 hand_max_mm/deg=0.256721/0.0333537 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.q1jJmVJF/collision.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=0 self-collision=1
+reason=completed samples=2844 missed_ticks=6 pre_wait_missed=0 max_late_ms=9.73403 step_ms(mean/p99/max)=0.565018/0.916623/1.74238 cpu_max_ms=0.972608 work_max_ms=1.74343 send_gap_max_ms=14.6487 hand_max_mm/deg=0.306885/0.0403099 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.q1jJmVJF/filter.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=10 self-collision=0
+reason=completed samples=2849 missed_ticks=2 pre_wait_missed=0 max_late_ms=8.50245 step_ms(mean/p99/max)=0.21428/0.348788/0.760953 cpu_max_ms=0.335968 work_max_ms=0.76249 send_gap_max_ms=13.4189 hand_max_mm/deg=0.271041/0.0362876 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+build/bench.q1jJmVJF/raw.txt
+WALL CLOCK DRY RUN gripper I/O OFF; filter Hz=0 self-collision=0
+reason=completed samples=2850 missed_ticks=1 pre_wait_missed=0 max_late_ms=5.03297 step_ms(mean/p99/max)=0.208435/0.386887/0.652362 cpu_max_ms=0.493024 work_max_ms=0.653322 send_gap_max_ms=9.94507 hand_max_mm/deg=0.400508/0.0563982 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+Timing thresholds missed
+FIXED OFFLINE gripper I/O OFF; filter Hz=10 self-collision=0
+reason=completed samples=7565 missed_ticks=0 step_ms(mean/p99/max)=0.072891/0.123038/0.69445 cpu_max_ms=0.177408 work_max_ms=0.694578 send_gap_max_ms=5 hand_max_mm/deg=2.03135/0.447441 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+collision=False n=7565 max lift delta=1.31e-09 m joint delta=4.05e-08 rad target delta=1.77e-14
+FIXED OFFLINE gripper I/O OFF; filter Hz=10 self-collision=1
+reason=completed samples=7565 missed_ticks=0 step_ms(mean/p99/max)=0.163048/0.2223/0.59586 cpu_max_ms=0.57696 work_max_ms=0.597012 send_gap_max_ms=5 hand_max_mm/deg=2.03135/0.447441 qp_fail=0/0 col_active/stop=0/0 acc_relaxed=0
+collision=True n=7565 max lift delta=1.31e-09 m joint delta=4.05e-08 rad target delta=1.77e-14
