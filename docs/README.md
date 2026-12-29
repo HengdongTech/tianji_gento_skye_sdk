@@ -1,5 +1,7 @@
 # GentoSkye TCP 逆解文档
 
+[四套逆解方案对比与 V2 改进方向](Gento_IK四方案对比与V2改进方向.md) · [固定躯干几何筛查](MuJoCo2454/fixed_torso_v2.csv) · [WBC 原速和半速对照](MuJoCo2454/wbc_v2_pace.csv)
+
 这里集中放 M6 单臂 TCP 逆解的讲解、离线测试和 2026-12-21 的真机回放、全身实时逆解记录。图在 [figures/](figures/)。
 
 [两天的 MuJoCo 测试结论](MuJoCo_20261223_20261224.md) · [16 组结果](IK_MuJoCo_pilot.csv) · [Apex 先导实验与复跑方法](Gento全身IK_MuJoCo探索与选型方案.md#复跑先导实验)
