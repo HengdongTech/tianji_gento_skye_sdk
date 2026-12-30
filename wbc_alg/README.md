@@ -19,18 +19,20 @@
 
 输入是双手 TCP 的位置与旋转目标，以及第一帧的关节位置。每一步输出 17 个关节速度并更新关节位置。顺序为升降、pitch、yaw、左手 J1～J7、右手 J1～J7。升降以 m、m/s 表示；其他关节以 rad、rad/s 表示。头部固定为零。
 
-SDK 的位置以 mm 表示。转成模型坐标时，位置为 `p / 1000 + [0.18048, 0, 0.36213]`，旋转不变。方案五调用 SDK 前会反向转换。
+升降基座位置以 V2 1022_fixed URDF 为准，Z 坐标为 351.5 mm。SDK 的位置以 mm 表示。转成模型坐标时，位置为 `p / 1000 + [0.1805, 0, 0.3515]`，旋转不变。方案五调用 SDK 前会反向转换。
 
 | URDF | 内容与用途 |
 |---|---|
-| 原始 `Gento_Skye_v1_mj_sdk.urdf` | 位于 repo 根目录，来自合作者的 commit `ac90932`。由 `sim/apex_urdf.py` 从 Apex 模型产生：加入 SDK INI 的关节限位与速度、设置 mesh 路径，并在法兰外 7 mm 加入 `TCP_Link_L/R`。这里不修改原文件。 |
+| `Gento_Skye_v2_mj_sdk.urdf` | 由 `sim/apex_urdf.py` 从 V2 1022_fixed 产生，采用 SDK 限位和原模型 95 mm TCP。 |
 | 修改后 `wbc_alg/urdf/Gento_Skye_wbc.urdf` | 只移除 `<visual>` 和 `<collision>`；关节、尺寸、限制与惯性不变。WBC-QP 与评分都加载此文件。 |
 
-Apex 来源模型 `sim/apex/Gento_Skye_v1_mj.urdf` 不在此 repo。方案五求解时不使用 URDF，而是使用 SDK 与手臂 INI。根目录 URDF 更新后，重新产生并测试：
+[V2 模型重建说明](../sim/README.md)。URDF 和碰撞凸包应来自同一版模型。更新根目录适配 URDF 后，在仓库根目录运行以下命令。
 
 ```bash
 .venv/bin/python wbc_alg/make_urdf.py
+.venv/bin/python wbc_alg/make_collision.py
 .venv/bin/python wbc_alg/test_robot.py
+.venv/bin/python wbc_alg/test_collision.py
 ```
 
 ## 输入滤波（`target_filter.py`）
@@ -106,10 +108,10 @@ $`s_{max}`$ 是双手臂的最大低可操作度权重。手臂接近伸直时�
 |---|---|
 | 底座 | base_link 拆为 chassis、column、mast 凸包 |
 | 躯干及头部 | carriage、torso2/3、head1/2 各自凸包 |
-| 左右手臂 | Base 与 Link1～7 各自凸包 |
-| 夹爪 | Link7 坐标下的支架与摄影机、手掌及手指盒；手指盒涵盖所有开口 |
+| 左右手臂 | Link1～7 各自凸包 |
+| 夹爪 | Link7 坐标下的支架与腕部相机、手掌、双指全行程凸包 |
 
-夹爪尺寸量自 main 分支旧模型「Gento Skye urdf(gripper)」，仍须确认。固定配对分为手臂与身体、同一手臂、左右手臂、躯干与立柱，以及双手与双手。双手类包含 Link6/7 与夹爪；其他配对归为身体。使用包围球筛选，再求凸包带符号距离及最近点雅可比。
+夹爪取自 V2 网格，双指凸包覆盖张开和闭合两端。固定配对分为手臂与身体、同一手臂、左右手臂、躯干与立柱，以及双手与双手。双手类包含 Link6/7 与夹爪；其他配对归为身体。使用包围球筛选，再求凸包带符号距离及最近点雅可比。
 
 每一步都确认还刹得住：默认关闭自碰撞，以 `--collision` 启用。查找 150 mm 内配对，距离 $`d`$、梯度 $`g`$、安全距离 $`d_{safe}`$，令 $`h=d-d_{safe}`$，前一步速度为 $`p`$，各关节刹车加速度 $`a=\mathrm{brake\_scale}\,\mathrm{acc}`$。$`h>0`$ 时有两列：
 

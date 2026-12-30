@@ -13,7 +13,7 @@
 
 ## 1. 在修正后的 Apex 模型上做了什么
 
-使用 [Apex 1.1.7.4 修正模型](../sim/apex_pilot.xml)，左右肩高均为 433.5 mm，双手沿法兰局部 +Z 补偿 7 mm。17 轴顺序为升降、pitch、yaw、左 7、右 7。SDK 使用本地固定版本的 M6 解析求解器。[先导脚本](../sim/ik_pilot.py)通过 [live.Solver](../sim/live.py) 运行两套流程，每套只改躯干刚度，左右臂刚度保持 1。保留各流程原有的起始选解、超时和失败处理。跨流程比较体现多项策略的合并效果。
+使用 [Apex 1.1.7.4 修正模型](../sim/apex_pilot_old.xml)，左右肩高均为 433.5 mm，双手沿法兰局部 +Z 补偿 7 mm。17 轴顺序为升降、pitch、yaw、左 7、右 7。SDK 使用本地固定版本的 M6 解析求解器。[先导脚本](../sim/ik_pilot.py)通过 [live.Solver](../sim/live.py) 运行两套流程，每套只改躯干刚度，左右臂刚度保持 1。保留各流程原有的起始选解、超时和失败处理。跨流程比较体现多项策略的合并效果。
 
 **样本区分。** 链接里的 MoveFlipOneNewHome ep71 是 469 帧录制输入，其中默认流程 207 帧归为 H1/H2、22 帧归为 H3/H4。本次使用的 MoveParcelNew ep71 是另一条 1,664 帧真机反馈轨迹，外加 241 帧合成动作。不能把这三批帧合并计算成功率。每条轨迹用原始关节做 FK 生成双手目标，求解器仅用初始关节和逐帧 TCP，后续不读取录制关节作为选解偏好。
 
@@ -110,7 +110,7 @@ bash sim/prepare.sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python sim/ik_pilot.py > sim/out/pilot.log 2>&1
 ```
 
-脚本直接使用分支里的 20261221 方案五 bag 和 [Apex 延迟参数](mujoco/apex_bags.json)。轻量 MJCF 已包含修正后的 TCP，复跑时不要再加 7 mm。需要重新生成带渲染网格的 URDF 时，把 Apex 1.1.7.4 的 Gento_Skye_v1_mj.urdf 放入 sim/apex/，将对应的 meshes/m6 和 meshes/Gento_Skye_v1 放入 sim/apex/meshes/ 下，再运行 [apex_urdf.py](../sim/apex_urdf.py)。生成器会写入根目录的 Gento_Skye_v1_mj_sdk.urdf。
+脚本直接使用分支里的 20261221 方案五 bag 和 [Apex 延迟参数](mujoco/apex_bags.json)。轻量 MJCF 已包含修正后的 TCP，复跑时不要再加 7 mm。历史试验使用的 V1 SDK URDF 可在提交 `62966cf` 中查阅。当前默认模型已更新为 V2，详见[仿真说明](../sim/README.md)。
 
 要复核全部 16 组，另需 MoveParcelNew_20261027_2100 第 71 条反馈。使用 [check_live.py](../sim/check_live.py) 生成的 feedback_as_action.h5，包含 action 和 timestamps/action_ns 两个数据集，关节顺序见[仿真说明](../sim/README.md)。完成上面 8 组合成实验后执行以下命令，按需替换反馈文件路径。
 

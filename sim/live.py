@@ -9,7 +9,7 @@ import h5py
 import mujoco as mj
 import numpy as np
 
-from model import NAMES, build
+from model import NAMES, build, read_delays
 from run import metrics, pose
 from solve import IK, OUT, SCRIPTS
 
@@ -193,7 +193,7 @@ def main():
     path = args.episode
     lag = np.zeros(len(NAMES), dtype=int)
     if args.bag_delay:
-        delays = json.loads((OUT/'bags/report.json').read_text())['delay_ms']
+        delays = read_delays(OUT/'bags/report.json')
         lag[:] = [delays[n] for n in NAMES]
         if lag.min()<0 or lag.max()>200:
             parser.error('Invalid delay')

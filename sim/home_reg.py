@@ -55,7 +55,7 @@ def replay(root, file, kind):
     b,q,tcp = body[start],arms[start],targets[start:]
     ini = p.pack(b,q)
     assert abs(ini[0]-HOME[0])<=.003 and np.degrees(abs(ini[1:]-HOME[1:])).max()<=2
-    m = p.mj.MjModel.from_xml_path(str(p.OUT/'skye.xml'))
+    m = p.mj.MjModel.from_xml_path(str(p.ROOT/'sim/apex_pilot.xml'))
     idx = [m.joint(n).qposadr[0] for n in p.NAMES]
     goal,flags,to = p.solve(path,(t,b,q,tcp),p.v5,[1,1,1])
     fail,held,missing = flags.sum(0).tolist()

@@ -6,15 +6,41 @@
 
 [两天的 MuJoCo 测试结论](../docs/MuJoCo_20261223_20261224.md) · [16 组结果](../docs/IK_MuJoCo_pilot.csv) · [Apex 先导实验与复跑方法](../docs/Gento全身IK_MuJoCo探索与选型方案.md#复跑先导实验)
 
-## 旧版 URDF 对照实验（12 月 23 日）
+## V2 模型与仿真
 
-在项目根目录执行。Linux x86-64，使用仓库的原生 SDK。使用完整克隆的 `ik-test` 分支，脚本从历史提交 [ace541e](https://github.com/HengdongTech/tianji_gento_skye_sdk/tree/ace541eaefffb393a8a5345612b4a9c8d0953ee8) 提取求解器。首次运行时从 `main` 的固定提交提取 URDF 和网格，无需切换分支。已有模型可跳过这一步。
+在仓库根目录执行 `.venv/bin/python -m mujoco.viewer --mjcf=sim/skye_v2.xml` 打开完整场景。模型使用仓库内的相对路径，需要保留 `models/` 目录。以下命令使用 MuJoCo 4.2.0。
+
+| 用途 | 文件和约定 |
+|---|---|
+| 厂家原版 | `models/Gento Skye_V2.0_696M6S with gripper_hrs75becttr_SHW5G_URDF/` 保留 1022_fixed 和全部原始网格，含 8 个轮关节。 |
+| MuJoCo 适配 | [V2 URDF](../Gento_Skye_v2_mj_sdk.urdf) 固定轮组，保留头和夹爪，使用 SDK 轴名和 00040701 限位。虚拟 TCP 只保留固定坐标系，超出 20 万面的两个 STL 等精度转为索引 OBJ。 |
+| 交互仿真 | [skye_v2.xml](skye_v2.xml) 使用 23 个关节、21 个位置执行器。前 17 轴为升降、俯仰、偏航、左臂 7 轴、右臂 7 轴，随后是头部 2 轴、左夹爪和右夹爪。夹爪用 `left_arm_finger_1_joint` 和 `right_arm_finger_1_joint` 控制，0 m 张开，0.04 m 闭合，第二指联动。 |
+| 轨迹回放 | [apex_pilot.xml](apex_pilot.xml) 用于无网格批量计算，`sim/out/skye.xml` 用于带网格回放。两者保留 17 轴接口、腕部耦合限制，固定头部与张开的夹爪，关闭接触。 |
+| WBC | [轻量 URDF](../wbc_alg/urdf/Gento_Skye_wbc.urdf) 去除视觉和碰撞元素。求解器按名称选取 17 轴，碰撞检测另读 `collision_hulls.npz`。 |
+
+V2 的 `TCP_Link_L/R` 对应厂家 `left_arm_tcp/right_arm_tcp`，腕部到 TCP 已是 95 mm。夹爪中心另见 `left_arm_finger_tcp/right_arm_finger_tcp`。SDK 平移量换算为模型坐标时采用 `p_mm / 1000 + [0.1805, 0, 0.3515]`，升降基座位置以厂家 V2 1022_fixed URDF 的 `waist_Joint1_prismatic` 原点为准，Z 坐标为 351.5 mm。该值未做真机标定。
+
+仿真接触请使用交互 MJCF。直接导入 URDF 时，整块底盘的凸包会占据升降空间，腕部相邻结构也会重叠。交互场景将底盘碰撞体近似为三个盒体，排除底盘与三段腰部、同侧 Link5 与 Link7 的内部接触。伺服参数用于离线仿真，未拟合实机。WBC 另用分区凸包检查自碰撞。
+
+### 从厂家原包重建
 
 ```bash
-if [ ! -d "Gento Skye urdf(gripper)" ]; then
-    git fetch origin main && git archive f47bd6139975947d6c4c56df1114a25a56ad3198 -- "Gento Skye urdf(gripper)" | tar -x
-fi
+.venv/bin/python sim/apex_urdf.py
+.venv/bin/python sim/model.py
+.venv/bin/python wbc_alg/make_urdf.py
+.venv/bin/python wbc_alg/make_collision.py
+.venv/bin/python sim/test_skye_v2.py
+.venv/bin/python wbc_alg/test_robot.py
+.venv/bin/python wbc_alg/test_collision.py
 ```
+
+需要 NumPy、SciPy、MuJoCo。C++ 部署另需按 [WBC 配置脚本](../wbc_alg/cpp/configure.sh) 在目标平台重新生成模型和碰撞缓存。
+
+基准包为 `Gento Skye_V2.0_696M6S with gripper_hrs75becttr_SHW5G_URDF.rar`。包内唯一的 `*_1022_fixed.urdf` 与仓库厂家原版逐字节相同，SHA-256 为 `9445a5b6e4e3932a33390e059796638dd8c4f3c3ccce2d763c0f5f8eaa161667`。旧版 URDF 和含旧 URDF 的模型包已移出工作区。历史报告保留原测试条件，旧版日志的关节排列与 V2 可能不同，切换版本后应重新生成回放结果。
+
+## SDK 和方案五对照实验
+
+在项目根目录执行。Linux x86-64，使用仓库原生 SDK。脚本从历史提交 `ace541e` 提取求解器，使用本分支的 V2 模型。
 
 已安装依赖时从 `bash sim/prepare.sh` 开始。测试结果与建议见[方案五软约束改进与 MuJoCo 对照测试](../docs/Gento方案五_软约束改进与MuJoCo对照测试建议.md)。
 
@@ -26,7 +52,7 @@ bash sim/prepare.sh
 .venv/bin/python sim/video.py
 ```
 
-最后一行需要 EGL 和支持 drawtext、libx264 的 ffmpeg。生成 sim/out/compare.mp4，左为原 SDK，右为方案五，绿色球表示目标。可用 .venv/bin/python -m mujoco.viewer --mjcf=sim/out/skye.xml 打开模型。模型引用本机网格绝对路径，移动仓库后重新生成。
+最后一行需要 EGL 和支持 drawtext、libx264 的 ffmpeg。生成 sim/out/compare.mp4，左为原 SDK，右为方案五，绿色球表示目标。可用 .venv/bin/python -m mujoco.viewer --mjcf=sim/out/skye.xml 打开模型。模型引用仓库内的相对路径。
 
 ## 测试输入
 
@@ -43,9 +69,9 @@ bash sim/prepare.sh
 prepare.sh 提取固定提交的 Python SDK、M6SC-696 INI 和回放脚本，仅保留 ROS 客户端文件里的数据读取和计时部分。调用两个原脚本的 --dry-run，--speed 1000 仅缩短离线等待，仿真按原始时间戳推进。默认版躯干刚度 10，方案五采用 SDK 模式、刚度 1、滤波系数 0.3、肘平面追踪和旧躯干回退。原脚本的超时保护仍生效，可在终端核对 SDK timeouts。两套都用相同的位置伺服参数。
 
 - sim/out/sdk.npz 和 v5.npz 为原脚本日志。failed_frames 是任一臂失败的帧数，failure_counts 为默认版左、右失败数或方案五整帧失败数。sdk_peak_mm 为 SDK 模型下最差的手部位置误差。
-- report.json 的 raw、command、simulation 分别对比原始 IK、插值限幅后指令和动力学反馈。均按原始关键帧采样，位置用欧氏距离，旋转用相对旋转角，数组按左、右排列。目标是把原录制关节送入同一个 URDF 做正解。URDF 左右肩高 442.5 和 433.5 mm，SDK 对称，换躯干姿态后左侧可有小残差。
-- *_sim.npz 的 qpos 按 MuJoCo 顺序（腰、右、左），ctrl 按执行器顺序（腰、左、右），腰均为升降、pitch、yaw。target 和 actual 是左右 TCP 的位置（m）和行优先旋转矩阵。
-- 按原回放方式每帧约 200 Hz 线性插值，逐轴每关键帧最多 0.01 m 或 0.12 rad。仿真步长 1 ms，使用重力补偿和假设的位置增益，未拟合真机驱动、延迟和摩擦。底座、头和夹爪固定，禁用碰撞。保留 TCP 坐标系，去掉零体积 TCP 网格。底盘视觉网格按约 3 mm 网格量化，左肩第一轴零限位参照右肩修正。原 URDF 不变。
+- report.json 的 raw、command、simulation 分别对比原始 IK、插值限幅后指令和动力学反馈。均按原始关键帧采样，位置用欧氏距离，旋转用相对旋转角，数组按左、右排列。目标是把原录制关节送入同一个 URDF 做正解。V2 左右肩高均为 433.5 mm。
+- *_sim.npz 的 qpos 按 MuJoCo 顺序（腰、左、右），ctrl 按执行器顺序（腰、左、右），腰均为升降、pitch、yaw。target 和 actual 是左右 TCP 的位置（m）和行优先旋转矩阵。
+- 按原回放方式每帧约 200 Hz 线性插值，逐轴每关键帧最多 0.01 m 或 0.12 rad。仿真步长 1 ms，使用重力补偿和假设的位置增益，未拟合真机驱动、延迟和摩擦。底座、头和夹爪固定，禁用碰撞。保留 TCP 坐标系，去掉零体积 TCP 网格。原 URDF 不变。
 
 ## 真机反馈 → 双手 TCP → 在线 IK → MuJoCo
 

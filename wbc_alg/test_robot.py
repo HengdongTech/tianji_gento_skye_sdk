@@ -8,7 +8,7 @@ from robot import Robot, pose_error
 
 # Compare every remaining XML element, ignoring comments and formatting.
 here = Path(__file__).resolve().parent
-root = ET.parse(here.parent / 'Gento_Skye_v1_mj_sdk.urdf').getroot()
+root = ET.parse(here.parent / 'Gento_Skye_v2_mj_sdk.urdf').getroot()
 for node in root.iter():
     for child in list(node):
         if child.tag in ('visual', 'collision'):
@@ -41,7 +41,7 @@ else:
     for row in rows:
         q = np.array(row[3:20], float); poses, _ = w.kinematics(q)
         tcp = np.load(base / row[0], allow_pickle=False)['tcp_mm'][0]
-        expected = tcp[:, :3, 3] / 1000 + [0.18048, 0, 0.36213]
+        expected = tcp[:, :3, 3] / 1000 + [0.1805, 0, 0.3515]
         assert np.max(np.linalg.norm(poses[:, :3, 3] - expected, axis=1)) < .00002, row[0]
         assert np.max(np.linalg.norm(Rotation.from_matrix(tcp[:, :3, :3] @ poses[:, :3, :3].transpose(0, 2, 1)).as_rotvec(), axis=1)) < 1e-4
 print('All robot tests passed')

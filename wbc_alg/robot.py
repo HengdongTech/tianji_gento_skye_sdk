@@ -5,7 +5,7 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-OFFSET = np.array([0.18048, 0., 0.36213])
+OFFSET = np.array([0.1805, 0., 0.3515])
 
 
 def model():

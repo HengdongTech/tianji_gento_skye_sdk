@@ -1,28 +1,59 @@
-import itertools
 from pathlib import Path
-import numpy as np
+
 import mujoco as mj
+import numpy as np
 from scipy.spatial import ConvexHull
-ROOT = str(Path(__file__).resolve().parents[1]) + '/' 
-def verts(body):
-    src=mj.MjModel.from_xml_path(ROOT+'Gento_Skye_v1_mj_sdk.urdf')
-    g=[g for g in range(src.ngeom) if src.geom_bodyid[g]==src.body(body).id and src.geom_contype[g]][0]; k=src.geom_dataid[g]; a=src.mesh_vertadr[k]; V=src.mesh_vert[a:a+src.mesh_vertnum[k]].astype(float)
-    R=np.zeros(9); mj.mju_quat2Mat(R,src.geom_quat[g]); return V@R.reshape(3,3).T+src.geom_pos[g]
-def hull(V): return V[ConvexHull(V).vertices]
-def box(lo,hi): return np.array(list(itertools.product(*zip(lo,hi))),float)
-def old(name,org):
-    # Dimensions measured from the old gripper model on main (Gento Skye urdf(gripper));
-    # the finger box below covers every opening.
-    return box([-.036,-.158,-.036],[.036,-.095,.082])
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
 def parts():
-    B=verts('base_link'); out=[('base_link','chassis',np.r_[B[B[:,2]<.44],box([-.33,-.274,.039],[.344,.275,.3])]),('base_link','column',B[(B[:,2]>.3)&(B[:,0]<-.15)&(B[:,2]<1.32)]),('base_link','mast',B[B[:,2]>1.29])]
-    for b in ('waist_Link_1_prismatic','waist_Link_2','waist_Link_3','head_Link_1','head_Link_2'): out.append((b,b.replace('waist_Link_1_prismatic','carriage').replace('waist_Link_','torso').replace('_Link_',''),verts(b)))
-    for s in 'LR':
-        for i in range(8): b=(f'Link{i}_{s}' if i else f'Base_{s}'); out.append((b,f'{s}{i}',verts(b)))
-        out+= [(f'Link7_{s}',f'{s}mount',old(f'Link8_{s}',[0,-.095,0])),(f'Link7_{s}',f'{s}grip',box([-.074,-.178,-.040],[.075,-.103,.044])),(f'Link7_{s}',f'{s}finger',box([-.072,-.264,-.019],[.072,-.169,.019]))]
-    return [(b,n,hull(v)) for b,n,v in out]
+    """Build V2 hulls in the parent frames used by the 17-axis solver."""
+    model = mj.MjModel.from_xml_path(str(ROOT / 'Gento_Skye_v2_mj_sdk.urdf'))
+    data = mj.MjData(model)
+    mj.mj_forward(model, data)
+
+    def verts(body, frame=None):
+        g, = np.flatnonzero((model.geom_bodyid == model.body(body).id) &
+                            (model.geom_contype != 0))
+        k = model.geom_dataid[g]
+        start = model.mesh_vertadr[k]
+        vertices = model.mesh_vert[start:start + model.mesh_vertnum[k]]
+        world = vertices @ data.geom_xmat[g].reshape(3, 3).T + data.geom_xpos[g]
+        ref = data.body(frame or body)
+        return (world - ref.xpos) @ ref.xmat.reshape(3, 3)
+
+    base = verts('base_link')
+    # Overlap at the joins. The front of the V2 column reaches x = +6 mm.
+    out = [('base_link', 'chassis', base[base[:, 2] < .44]),
+           ('base_link', 'column', base[(base[:, 2] > .4) & (base[:, 2] < 1.35)]),
+           ('base_link', 'mast', base[base[:, 2] > 1.29])]
+    for body, name in [('waist_Link_1_prismatic', 'carriage'), ('waist_Link_2', 'torso2'),
+                       ('waist_Link_3', 'torso3'), ('head_Link_1', 'head1'), ('head_Link_2', 'head2')]:
+        out.append((body, name, verts(body)))
+    for side, prefix in [('L', 'left_arm'), ('R', 'right_arm')]:
+        for i in range(1, 8):
+            body = f'Link{i}_{side}'
+            out.append((body, f'{side}{i}', verts(body)))
+        wrist = 'Link7_' + side
+        mount = np.vstack([verts(prefix + part, wrist) for part in ('_link8', '_wrist')])
+        out.append((wrist, side + 'mount', mount))
+        out.append((wrist, side + 'grip', verts(prefix + '_gripper_base', wrist)))
+        # Convex hull of both endpoints covers all intermediate slide positions.
+        fingers = [prefix + '_finger_1', prefix + '_finger_2']
+        points = []
+        for endpoint in (0, 1):
+            for finger in fingers:
+                j = model.joint(finger + '_joint')
+                data.qpos[j.qposadr[0]] = j.range[endpoint]
+            mj.mj_forward(model, data)
+            points.extend(verts(f, wrist) for f in fingers)
+        out.append((wrist, side + 'finger', np.vstack(points)))
+    return [(body, name, v[ConvexHull(v).vertices]) for body, name, v in out]
+
+
 def build(P,name='urdf'):
-    spec=mj.MjSpec.from_file(ROOT+'wbc_alg/urdf/Gento_Skye_wbc.urdf')
+    spec=mj.MjSpec.from_file(str(ROOT / 'wbc_alg/urdf/Gento_Skye_wbc.urdf'))
     for b,n,v in P:
         spec.add_mesh(name=n,uservert=v.ravel().tolist()); g=spec.body(b).add_geom(); g.name=n; g.type=mj.mjtGeom.mjGEOM_MESH; g.meshname=n; g.density=0; g.contype=0; g.conaffinity=0
     return spec.compile()

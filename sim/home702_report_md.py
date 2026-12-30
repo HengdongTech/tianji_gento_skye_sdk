@@ -82,7 +82,7 @@ for ds,g in sorted(groups.items()):
     lines += ['### '+ds,'\n'.join(f'- **{label}（{count(g,m)} 条）**　{ids(g,m)}' for m,label in zip(methods,labels))]
 lines+=['## 复核方式',
         '本轮使用 MuJoCo 4.2.0、DAQP 0.12.1、NumPy 2.5.5 及 SciPy 1.18.1。运行时冻结作者源码、输入清单及逐条 SHA-256。审核脚本逐条检查时间网格和参考文件摘要，并从 NPZ 的左右手位置与角度误差重新计算每个失败步及连续区间。结果与作者的 failed_frames 逐条核对。原始记录的采样率不等于 200 Hz，因此这里的失败步数不可直接与旧版 76 帧 IK 无解记录相减。',
-        '本机输出目录为 `sim/out/apex/home702`，其中 `ref` 为原版代码和模型，`manifest.json` 列明源文件、裁剪起点和摘要。完整的作者 NPZ 和 JSON 分别位于 `scheme5`、`wbc-qp`、`default`。可在已准备好的工作区用下面的命令重建清单或复核结果。运行脚本会复用已完成的逐条结果。',
+        '本机输出目录为 `sim/out/apex/home702`，原测试时 `ref` 为原版代码和模型，当前本地副本的模型已更新为 V2。下方历史复现命令仅在独立的旧版工作区执行，避免覆盖 V2 模型或混用缓存。本次测试的 `manifest.json` 列明源文件、裁剪起点和摘要。完整的作者 NPZ 和 JSON 分别位于 `scheme5`、`wbc-qp`、`default`。可在已准备好的工作区用下面的命令重建清单或复核结果。运行脚本会复用已完成的逐条结果。',
         '''```bash
 PY="$PWD/wbc_alg/cpp/build/.venv/bin/python"
 D="$PWD/sim/out/apex/home702"

@@ -90,7 +90,7 @@ def compare(path,out):
     t=(ns[a:]-ns[a])*1e-9
     tcp=tcp[a:]
     initial=p.pack(body[a],arms[a])
-    m=p.mj.MjModel.from_xml_path(str(p.OUT/'skye.xml'))
+    m=p.mj.MjModel.from_xml_path(str(p.ROOT/'sim/apex_pilot.xml'))
     idx=[m.joint(n).qposadr[0] for n in p.NAMES]
     # The alg-wbc checkout defaults to the legacy bag. Pin the Apex calibration.
     if 'report' in inspect.signature(p.response).parameters:
@@ -111,7 +111,7 @@ def compare(path,out):
             p.mj.mj_kinematics(m,d)
             poses.append(p.pose(d))
         poses=np.array(poses)
-        mm=np.linalg.norm(1000*poses[:,:,:3]-[180.48,0,362.13]-tcp[:,:,:3,3],axis=2).max(1)
+        mm=np.linalg.norm(1000*poses[:,:,:3]-[180.5,0,351.5]-tcp[:,:,:3,3],axis=2).max(1)
         tr=(poses[:,:,3:].reshape(-1,2,3,3)*tcp[:,:,:3,:3]).sum((2,3))
         deg=np.degrees(np.arccos(np.clip((tr-1)/2,-1,1))).max(1)
         step=np.degrees(abs(np.diff(np.array(qs)[:,3:],axis=0,prepend=initial[None,3:]))).max(1)

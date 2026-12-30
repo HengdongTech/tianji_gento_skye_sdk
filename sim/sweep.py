@@ -2,7 +2,6 @@
 import argparse
 import csv
 import itertools
-import json
 import sqlite3
 import struct
 from concurrent.futures import ProcessPoolExecutor
@@ -11,7 +10,7 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 from live import Solver, config, pack, read, v5
-from model import NAMES, build
+from model import NAMES, build, read_delays
 from solve import IK, OUT
 
 DEST = OUT/'sweep'
@@ -39,7 +38,7 @@ def response(bag_root=IK/'remote', report=OUT/'bags/report.json', names=NAMES):
                 last = stamp
             offsets[suffix] = np.array(samples)
     comm = np.column_stack([offsets['body']]*3+[offsets['A']]*7+[offsets['B']]*7)
-    model = json.loads(report.read_text())['delay_ms']
+    model = read_delays(report)
     residual = np.array([model[n] for n in names])-np.median(comm,axis=0)
     if np.any(residual<0) or np.any(comm<0):
         raise ValueError('Check timestamp synchronization')

@@ -1,73 +1,114 @@
-<mujoco model="Gento_Skye_v1_mj_sdk">
-  <!-- Apex 1.1.7.4 + SDK 00040701, 17 axes. Visual-only mesh geoms omitted. -->
+<mujoco model="Skye_V2_replay">
   <compiler angle="radian" />
   <worldbody>
     <body name="base_link" gravcomp="1">
-      <inertial pos="-0.05101 -4.4993e-05 0.46366" quat="0.70986 0.0259472 0.0258147 0.703391" mass="140.56" diaginertia="13.477 12.9392 2.24517" />
-      <body name="left_front_wheel_Link_1" pos="0.23 0.218 0.07" gravcomp="1">
-        <inertial pos="4.7248e-05 -0.024805 0.07456" quat="0.664121 -0.250192 0.248778 0.659134" mass="0.62536" diaginertia="0.000765988 0.000736999 0.000303154" />
-        <body name="left_front_wheel_Link_2" quat="0.707105 -0.707108 0 0" gravcomp="1">
-          <inertial pos="-2.452e-06 -1.127e-05 0.00050827" quat="-0.0149249 0.706966 0.0148707 0.706934" mass="1.2504" diaginertia="0.0038354 0.0020939 0.0020936" />
+      <inertial pos="-0.0597883 0.00081351 0.445761" quat="0.708375 -0.00911508 -0.0107943 0.705695" mass="158.81" diaginertia="18.0054 17.6917 2.46729" />
+      <body name="left_front_wheel_Link1" pos="0.23072 0.21738 0.206" gravcomp="1">
+        <inertial pos="-0.00066985 -0.02419 -0.061628" quat="0.663866 -0.250987 0.249535 0.658802" mass="0.64977" diaginertia="0.000791172 0.000761479 0.000312349" />
+        <body name="left_front_wheel_Link2" pos="-0.00071653 0.00061603 -0.136" quat="0.707105 0.707108 0 0" gravcomp="1">
+          <inertial pos="-2.4339e-06 2.8529e-06 0.00078462" quat="0.0110065 0.707006 -0.0109052 0.707038" mass="1.2232" diaginertia="0.0037675 0.0020521 0.0020517" />
         </body>
       </body>
-      <body name="right_front_wheel_Link_1" pos="0.23 -0.218 0.07" gravcomp="1">
-        <inertial pos="-4.7248e-05 0.024805 0.07456" quat="0.664121 0.250192 -0.248778 0.659134" mass="0.62536" diaginertia="0.000765988 0.000736999 0.000303154" />
-        <body name="right_front_wheel_Link_2" quat="0.707105 -0.707108 0 0" gravcomp="1">
-          <inertial pos="2.452e-06 -1.127e-05 -0.00050827" quat="0.0149249 0.706966 -0.0148707 0.706934" mass="1.2504" diaginertia="0.0038354 0.0020939 0.0020936" />
+      <body name="right_front_wheel_Link1" pos="0.22928 -0.21738 0.206" gravcomp="1">
+        <inertial pos="0.00066985 0.02419 -0.061628" quat="0.663866 0.250987 -0.249535 0.658802" mass="0.64977" diaginertia="0.000791172 0.000761479 0.000312349" />
+        <body name="right_front_wheel_Link2" pos="0.00071653 -0.00061603 -0.136" quat="-2.59734e-06 -2.59735e-06 0.707108 0.707105" gravcomp="1">
+          <inertial pos="-2.4339e-06 2.8529e-06 0.00078462" quat="0.0110065 0.707006 -0.0109052 0.707038" mass="1.2232" diaginertia="0.0037675 0.0020521 0.0020517" />
         </body>
       </body>
-      <body name="left_back_wheel_Link_1" pos="-0.23 0.218 0.07" gravcomp="1">
-        <inertial pos="4.72481e-05 -0.0248051 0.0745597" quat="0.664121 -0.250193 0.248779 0.659133" mass="0.625359" diaginertia="0.000765984 0.000736999 0.000303155" />
-        <body name="left_back_wheel_Link_2" quat="0.707105 -0.707108 0 0" gravcomp="1">
-          <inertial pos="-2.452e-06 -1.12698e-05 0.00050827" quat="-0.0196098 0.706851 0.0195554 0.70682" mass="1.25042" diaginertia="0.00383545 0.00209388 0.00209365" />
+      <body name="left_rear_wheel_Link1" pos="-0.22928 0.21738 0.206" gravcomp="1">
+        <inertial pos="-0.00066985 -0.02419 -0.061628" quat="0.663866 -0.250987 0.249535 0.658802" mass="0.64977" diaginertia="0.000791172 0.000761479 0.000312349" />
+        <body name="left_rear_wheel_Link2" pos="-0.00071653 0.00061603 -0.136" quat="0.707105 0.707108 0 0" gravcomp="1">
+          <inertial pos="-1.6476e-06 3.3687e-06 0.00078462" quat="0.127124 0.695584 -0.12702 0.695607" mass="1.2232" diaginertia="0.0037675 0.00205203 0.00205177" />
         </body>
       </body>
-      <body name="right_back_wheel_Link_1" pos="-0.23 -0.218 0.07" gravcomp="1">
-        <inertial pos="-4.72479e-05 0.0248051 0.0745597" quat="0.664121 0.250193 -0.248779 0.659133" mass="0.625359" diaginertia="0.000765984 0.000736999 0.000303155" />
-        <body name="right_back_wheel_Link_2" quat="0.707105 -0.707108 0 0" gravcomp="1">
-          <inertial pos="2.452e-06 -1.12698e-05 -0.00050827" quat="0.0196098 0.706851 -0.0195554 0.70682" mass="1.25042" diaginertia="0.00383545 0.00209388 0.00209365" />
+      <body name="right_rear_wheel_Link1" pos="-0.23072 -0.21738 0.206" gravcomp="1">
+        <inertial pos="0.00066985 0.02419 -0.061628" quat="0.663866 0.250987 -0.249535 0.658802" mass="0.64977" diaginertia="0.000791172 0.000761479 0.000312349" />
+        <body name="right_rear_wheel_Link2" pos="0.00071653 -0.00061603 -0.136" quat="-2.59734e-06 -2.59735e-06 0.707108 0.707105" gravcomp="1">
+          <inertial pos="-2.4339e-06 2.8529e-06 0.00078462" quat="0.0110065 0.707006 -0.0109052 0.707038" mass="1.2232" diaginertia="0.0037675 0.0020521 0.0020517" />
         </body>
       </body>
-      <body name="waist_Link_1_prismatic" pos="0.18048 0 0.36213" gravcomp="1">
-        <inertial pos="-0.0430437 -0.00099041 -0.00314067" quat="0.517936 0.48614 0.481177 0.513691" mass="6.05415" diaginertia="0.0418492 0.0367347 0.0137884" />
-        <joint name="waist_joint_1" type="slide" range="0.0 0.9" armature="0.03" />
+      <body name="left_LiDAR_Link" pos="0.22097 0.2007 0.36602" quat="0.255964 0.109343 0.0382565 0.95972" gravcomp="1">
+        <inertial pos="-0.044089 -5.1873e-10 -0.031524" quat="0.50865 0.491198 0.491198 0.50865" mass="0.011716" diaginertia="6.5201e-07 5.8921e-07 3.6768e-07" />
+      </body>
+      <body name="right_LiDAR_Link" pos="-0.22097 -0.2007 0.36602" quat="0.959717 0.038255 -0.109343 -0.255977" gravcomp="1">
+        <inertial pos="-0.044089 -5.1873e-10 -0.031524" quat="0.50865 0.491198 0.491198 0.50865" mass="0.011716" diaginertia="6.5201e-07 5.8921e-07 3.6768e-07" />
+      </body>
+      <body name="C1_Link" pos="-0.17391 -0.2725 0.22896" quat="0.707105 0.707108 0 0" gravcomp="1">
+        <inertial pos="-2.7419e-07 3.7626e-06 -0.012402" quat="6.03391e-05 0.707106 5.9535e-05 0.707108" mass="0.019788" diaginertia="4.9605e-06 4.3593e-06 1.8765e-06" />
+      </body>
+      <body name="C2_Link" pos="0.17397 -0.2725 0.22859" quat="0.707105 0.707108 0 0" gravcomp="1">
+        <inertial pos="-2.7419e-07 3.7626e-06 -0.012402" quat="6.03391e-05 0.707106 5.9535e-05 0.707108" mass="0.019788" diaginertia="4.9605e-06 4.3593e-06 1.8765e-06" />
+      </body>
+      <body name="C3_Link" pos="0.32715 -0.18131 0.22859" quat="0.575518 0.575521 0.410826 0.410824" gravcomp="1">
+        <inertial pos="-2.7337e-07 3.7644e-06 -0.012402" quat="6.03688e-05 0.707106 5.95523e-05 0.707108" mass="0.019788" diaginertia="4.9605e-06 4.3593e-06 1.8765e-06" />
+      </body>
+      <body name="C4_Link" pos="0.32715 0.18131 0.22859" quat="0.410822 0.410824 0.575522 0.57552" gravcomp="1">
+        <inertial pos="-2.7336e-07 3.7644e-06 -0.012402" quat="6.03689e-05 0.707106 5.95522e-05 0.707108" mass="0.019788" diaginertia="4.9605e-06 4.3593e-06 1.8765e-06" />
+      </body>
+      <body name="C5_Link" pos="0.17397 0.2725 0.22859" quat="-2.59734e-06 -2.59735e-06 0.707108 0.707105" gravcomp="1">
+        <inertial pos="-2.7419e-07 3.7626e-06 -0.012402" quat="6.03391e-05 0.707106 5.9535e-05 0.707108" mass="0.019788" diaginertia="4.9605e-06 4.3593e-06 1.8765e-06" />
+      </body>
+      <body name="C6_Link" pos="-0.17391 0.2725 0.22896" quat="-2.59734e-06 -2.59735e-06 -0.707108 -0.707105" gravcomp="1">
+        <inertial pos="-2.7419e-07 3.7626e-06 -0.012402" quat="6.03391e-05 0.707106 5.9535e-05 0.707108" mass="0.019788" diaginertia="4.9605e-06 4.3593e-06 1.8765e-06" />
+      </body>
+      <body name="C7_Link" pos="-0.32119 0.17219 0.22858" quat="0.45906 0.459062 -0.537832 -0.53783" gravcomp="1">
+        <inertial pos="-2.7359e-07 3.7639e-06 -0.012402" quat="6.03672e-05 0.707106 5.9554e-05 0.707108" mass="0.019788" diaginertia="4.9605e-06 4.3593e-06 1.8765e-06" />
+      </body>
+      <body name="C8_Link" pos="-0.32119 -0.17219 0.22858" quat="0.537852 0.537854 -0.459037 -0.459036" gravcomp="1">
+        <inertial pos="-2.7356e-07 3.7639e-06 -0.012402" quat="6.03615e-05 0.707106 5.95479e-05 0.707108" mass="0.019788" diaginertia="4.9605e-06 4.3593e-06 1.8765e-06" />
+      </body>
+      <body name="IMU_Link" pos="0 0 0.1" gravcomp="1">
+        <inertial pos="-0.0021919 0.0026054 -0.0067841" quat="0.503347 0.496853 -0.502593 0.497171" mass="0.0072701" diaginertia="9.42541e-07 7.45343e-07 2.29696e-07" />
+      </body>
+      <body name="base_depth_camera" pos="0.34185 0.0175 0.199" quat="0.499998 0.5 0.500002 0.5" gravcomp="1">
+        <inertial pos="-0.0155 -4e-05 -0.01274" quat="0.506486 0.492903 0.500994 0.499523" mass="0.075" diaginertia="5.03602e-05 4.97358e-05 9.24401e-06" />
+      </body>
+      <body name="waist_Link_1_prismatic" pos="0.1805 0 0.3515" gravcomp="1">
+        <inertial pos="-0.043051 -0.00099026 -0.0031441" quat="0.517937 0.48614 0.481175 0.513693" mass="6.0547" diaginertia="0.0418504 0.0367348 0.0137898" />
+        <joint name="waist_joint_1" type="slide" range="0.0 0.9" actuatorfrcrange="-1000 1000" armature="0.03" />
         <body name="waist_Link_2" quat="0.707105 0.707108 0 0" gravcomp="1">
-          <inertial pos="0.0026398 0.022352 -0.0012175" quat="0.523517 0.469801 -0.572878 0.420748" mass="5.3546" diaginertia="0.0200753 0.019053 0.0177587" />
+          <inertial pos="0.0026414 0.02235 -0.0012175" quat="0.993632 0.0030285 -0.000644634 0.112627" mass="5.3538" diaginertia="0.0461957 0.0442026 0.0207641" />
           <joint name="waist_joint_2" range="-1.5707963267948966 0.0" actuatorfrcrange="-194 194" armature="0.03" />
           <body name="waist_Link_3" quat="0.707105 -0.707108 0 0" gravcomp="1">
-            <inertial pos="0.0044004 9.6396e-05 0.34103" quat="0.716711 0.0357452 0.0364316 0.6955" mass="16.415" diaginertia="0.244611 0.243801 0.0983847" />
+            <inertial pos="0.0041391 9.144e-05 0.346644" quat="0.999955 -0.000485353 -0.00845356 -0.00431561" mass="17.4767" diaginertia="0.363513 0.337555 0.161992" />
             <joint name="waist_joint_3" range="-0.5235987755982988 0.5235987755982988" actuatorfrcrange="-194 194" armature="0.03" />
-            <body name="head_Link_1" pos="-0.0135 0 0.648" gravcomp="1">
-              <inertial pos="-0.0003618 -0.012521 -0.017538" quat="0.995069 0.0912978 0.0176264 -0.0345199" mass="1.3932" diaginertia="0.00329882 0.00326379 0.00156189" />
-              <body name="head_Link_2" quat="0.707105 0.707108 0 0" gravcomp="1">
-                <inertial pos="0.056578 0.029149 -0.018877" quat="0.498453 0.823312 0.0794911 -0.259583" mass="1.0575" diaginertia="0.00445223 0.00375093 0.00252014" />
-              </body>
-            </body>
-            <body name="Base_L" pos="0 0.056 0.4335" quat="0.707105 -0.707108 0 0" gravcomp="1">
-              <inertial pos="0.00032267 4.798e-05 0.0406635" quat="0.582787 0.366439 -0.620273 0.375955" mass="1.1962" diaginertia="0.00127375 0.00107367 0.00106904" />
-              <body name="Link1_L" pos="0 0 0.1745" gravcomp="1">
-                <inertial pos="2.347e-05 0.0055715 -0.03076" quat="0.711599 0.0343691 -0.0341702 0.700912" mass="1.9705" diaginertia="0.00529754 0.00492285 0.00184874" />
-                <joint name="Joint1_L" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-108 108" armature="0.03" />
-                <body name="Link2_L" quat="0.707105 0.707108 0 0" gravcomp="1">
-                  <inertial pos="0.00013483 0.0617046 0.00950639" quat="0.643375 0.765551 -3.57328e-05 0.000294349" mass="2.24398" diaginertia="0.0119493 0.0112156 0.00338374" />
-                  <joint name="Joint2_L" range="-1.710422666954443 1.710422666954443" actuatorfrcrange="-108 108" armature="0.03" />
-                  <body name="Link3_L" pos="0 0.287 0" quat="0.707105 -0.707108 0 0" gravcomp="1">
-                    <inertial pos="0.00968562 0.00246599 -0.046273" quat="0.782447 -0.0355285 -0.0735516 0.617337" mass="1.9242" diaginertia="0.00765215 0.00730789 0.0016338" />
-                    <joint name="Joint3_L" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-66 66" armature="0.03" />
-                    <body name="Link4_L" pos="0.018 0 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105" gravcomp="1">
-                      <inertial pos="0.00850411 -0.0471822 0.00941509" quat="0.741754 0.628694 0.0774999 -0.220317" mass="1.6085" diaginertia="0.00603244 0.00535875 0.00198228" />
-                      <joint name="Joint4_L" range="-2.530727415391778 1.0471975511965976" actuatorfrcrange="-66 66" armature="0.03" />
-                      <body name="Link5_L" pos="0.018 -0.314 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105" gravcomp="1">
-                        <inertial pos="0.00051127 0.00101064 -0.112717" quat="0.999438 -0.00995046 -0.00675781 0.0312998" mass="2.0883" diaginertia="0.00626924 0.00564262 0.00243436" />
-                        <joint name="Joint5_L" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-18 18" armature="0.03" />
-                        <body name="Link6_L" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
-                          <inertial pos="0.00032659 0.00531336 -0.00030182" quat="0.718188 -0.0225408 0.00407878 0.695472" mass="0.72496" diaginertia="0.000517351 0.000460362 0.000425057" />
-                          <joint name="Joint6_L" range="-1.0471975511965976 1.0471975511965976" actuatorfrcrange="-18 18" armature="0.03" />
-                          <body name="Link7_L" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
-                            <inertial pos="-9.108e-05 -0.0315325 0.00889371" quat="0.84481 0.535026 0.00229588 -0.00609723" mass="0.68606" diaginertia="0.00173691 0.00153911 0.000745263" />
-                            <joint name="Joint7_L" range="-1.5707963267948966 1.5707963267948966" actuatorfrcrange="-18 18" armature="0.03" />
-                            <body name="flange_L" pos="0 -0.088 0" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
-                              <body name="TCP_Link_L" pos="0 0 0.007" gravcomp="1" />
+            <body name="Link1_L" pos="0 0.2305 0.4335" quat="0.707105 -0.707108 0 0" gravcomp="1">
+              <inertial pos="0.00011223 0.00593728 -0.0406157" quat="0.71275 0.0416686 -0.041177 0.698967" mass="2.14768" diaginertia="0.00672651 0.0063101 0.002263" />
+              <joint name="Joint1_L" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-108 108" armature="0.03" />
+              <body name="Link2_L" quat="0.707105 0.707108 0 0" gravcomp="1">
+                <inertial pos="0.00013483 0.0617046 0.00950639" quat="0.643375 0.765551 -3.57328e-05 0.000294349" mass="2.24398" diaginertia="0.0119493 0.0112156 0.00338374" />
+                <joint name="Joint2_L" range="-1.710422666954443 1.710422666954443" actuatorfrcrange="-108 108" armature="0.03" />
+                <body name="Link3_L" pos="0 0.287 0" quat="0.707105 -0.707108 0 0" gravcomp="1">
+                  <inertial pos="0.00968562 0.00246599 -0.046273" quat="0.782447 -0.0355285 -0.0735516 0.617337" mass="1.9242" diaginertia="0.00765215 0.00730789 0.0016338" />
+                  <joint name="Joint3_L" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-66 66" armature="0.03" />
+                  <body name="Link4_L" pos="0.018 0 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105" gravcomp="1">
+                    <inertial pos="0.00850411 -0.0471822 0.00941509" quat="0.741754 0.628694 0.0774999 -0.220317" mass="1.6085" diaginertia="0.00603244 0.00535875 0.00198228" />
+                    <joint name="Joint4_L" range="-2.530727415391778 1.0471975511965976" actuatorfrcrange="-66 66" armature="0.03" />
+                    <body name="Link5_L" pos="0.018 -0.314 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105" gravcomp="1">
+                      <inertial pos="0.00051127 0.00101064 -0.112717" quat="0.999438 -0.00995046 -0.00675781 0.0312998" mass="2.0883" diaginertia="0.00626924 0.00564262 0.00243436" />
+                      <joint name="Joint5_L" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-18 18" armature="0.03" />
+                      <body name="Link6_L" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
+                        <inertial pos="0.00032659 0.00531336 -0.00030182" quat="0.718188 -0.0225408 0.00407878 0.695472" mass="0.72496" diaginertia="0.000517351 0.000460362 0.000425057" />
+                        <joint name="Joint6_L" range="-1.0471975511965976 1.0471975511965976" actuatorfrcrange="-18 18" armature="0.03" />
+                        <body name="Link7_L" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
+                          <inertial pos="-9.108e-05 -0.0315325 0.00889371" quat="0.84481 0.535026 0.00229588 -0.00609723" mass="0.68606" diaginertia="0.00173691 0.00153911 0.000745263" />
+                          <joint name="Joint7_L" range="-1.5707963267948966 1.5707963267948966" actuatorfrcrange="-18 18" armature="0.03" />
+                          <body name="TCP_Link_L" pos="0 -0.095 0" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
+                            <body name="left_arm_link8" gravcomp="1">
+                              <inertial pos="1.12762e-07 -0.114174 0.0234554" quat="0.69022 0.153705 -0.153693 0.69018" mass="0.0880205" diaginertia="0.000126849 0.000118231 2.58454e-05" />
+                              <body name="left_arm_wrist" pos="0.06 0 0.057822" quat="0.549549 -0.549438 -0.44505 0.445022" gravcomp="1">
+                                <inertial pos="0.0224466 0.0442631 0.0717354" quat="0.865442 -0.228967 -0.0797184 0.438439" mass="0.02" diaginertia="8.85679e-05 7.2163e-05 5.19412e-05" />
+                              </body>
+                              <body name="left_arm_gripper_base" pos="0 0 -0.038" quat="0.707105 -0.707108 0 0" gravcomp="1">
+                                <inertial pos="-0.00159342 0.0857179 1.74476e-06" quat="0.703704 -0.00203741 -0.00202344 0.710487" mass="0.21436" diaginertia="0.000217714 0.000172988 9.88506e-05" />
+                                <body name="left_arm_finger_1" pos="9.764e-05 -0.20725 0.040718" gravcomp="1">
+                                  <inertial pos="-0.000998365 0.0640292 0.016526" quat="0.464961 0.552002 -0.536017 0.437939" mass="0.027748" diaginertia="1.04691e-05 9.62154e-06 3.28055e-06" />
+                                </body>
+                                <body name="left_arm_finger_2" pos="9.764e-05 -0.20725 -0.040718" gravcomp="1">
+                                  <inertial pos="0.000803085 0.0640292 -0.016526" quat="0.536017 0.437939 -0.464961 0.552002" mass="0.027748" diaginertia="1.04691e-05 9.62154e-06 3.28055e-06" />
+                                </body>
+                                <body name="left_arm_finger_tcp" pos="0 -0.2073 0" gravcomp="1" />
+                              </body>
                             </body>
                           </body>
                         </body>
@@ -77,31 +118,43 @@
                 </body>
               </body>
             </body>
-            <body name="Base_R" pos="0 -0.056 0.4335" quat="0.707105 0.707108 0 0" gravcomp="1">
-              <inertial pos="0.00032267 4.798e-05 0.0406635" quat="0.582787 0.366439 -0.620273 0.375955" mass="1.1962" diaginertia="0.00127375 0.00107367 0.00106904" />
-              <body name="Link1_R" pos="0 0 0.1745" gravcomp="1">
-                <inertial pos="2.347e-05 0.0055715 -0.03076" quat="0.711599 0.0343691 -0.0341702 0.700912" mass="1.9705" diaginertia="0.00529754 0.00492285 0.00184874" />
-                <joint name="Joint1_R" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-108 108" armature="0.03" />
-                <body name="Link2_R" quat="0.707105 0.707108 0 0" gravcomp="1">
-                  <inertial pos="0.00013483 0.0617046 0.00950639" quat="0.643375 0.765551 -3.57328e-05 0.000294349" mass="2.24398" diaginertia="0.0119493 0.0112156 0.00338374" />
-                  <joint name="Joint2_R" range="-1.710422666954443 1.710422666954443" actuatorfrcrange="-108 108" armature="0.03" />
-                  <body name="Link3_R" pos="0 0.287 0" quat="0.707105 -0.707108 0 0" gravcomp="1">
-                    <inertial pos="0.00968562 0.00246599 -0.046273" quat="0.782447 -0.0355285 -0.0735516 0.617337" mass="1.9242" diaginertia="0.00765215 0.00730789 0.0016338" />
-                    <joint name="Joint3_R" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-66 66" armature="0.03" />
-                    <body name="Link4_R" pos="0.018 0 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105" gravcomp="1">
-                      <inertial pos="0.00850411 -0.0471822 0.00941509" quat="0.741754 0.628694 0.0774999 -0.220317" mass="1.6085" diaginertia="0.00603244 0.00535875 0.00198228" />
-                      <joint name="Joint4_R" range="-2.530727415391778 1.0471975511965976" actuatorfrcrange="-66 66" armature="0.03" />
-                      <body name="Link5_R" pos="0.018 -0.314 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105" gravcomp="1">
-                        <inertial pos="-0.00051127 -0.00101064 -0.112717" quat="0.999438 0.00995046 0.00675781 0.0312998" mass="2.0883" diaginertia="0.00626924 0.00564262 0.00243436" />
-                        <joint name="Joint5_R" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-18 18" armature="0.03" />
-                        <body name="Link6_R" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
-                          <inertial pos="0.00032659 -0.00531336 0.00030182" quat="0.695472 -0.00407878 0.0225408 0.718188" mass="0.72496" diaginertia="0.000517351 0.000460362 0.000425057" />
-                          <joint name="Joint6_R" range="-1.0471975511965976 1.0471975511965976" actuatorfrcrange="-18 18" armature="0.03" />
-                          <body name="Link7_R" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
-                            <inertial pos="-9.108e-05 -0.0315325 0.00889371" quat="0.84481 0.535026 0.00229588 -0.00609723" mass="0.68606" diaginertia="0.00173691 0.00153911 0.000745263" />
-                            <joint name="Joint7_R" range="-1.5707963267948966 1.5707963267948966" actuatorfrcrange="-18 18" armature="0.03" />
-                            <body name="flange_R" pos="0 -0.088 0" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
-                              <body name="TCP_Link_R" pos="0 0 0.007" gravcomp="1" />
+            <body name="Link1_R" pos="0 -0.2305 0.4335" quat="0.707105 0.707108 0 0" gravcomp="1">
+              <inertial pos="0.00011223 0.00593728 -0.0406157" quat="0.71275 0.0416686 -0.041177 0.698967" mass="2.14768" diaginertia="0.00672651 0.0063101 0.002263" />
+              <joint name="Joint1_R" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-108 108" armature="0.03" />
+              <body name="Link2_R" quat="0.707105 0.707108 0 0" gravcomp="1">
+                <inertial pos="0.00013483 0.0617046 0.00950639" quat="0.643375 0.765551 -3.57328e-05 0.000294349" mass="2.24398" diaginertia="0.0119493 0.0112156 0.00338374" />
+                <joint name="Joint2_R" range="-1.710422666954443 1.710422666954443" actuatorfrcrange="-108 108" armature="0.03" />
+                <body name="Link3_R" pos="0 0.287 0" quat="0.707105 -0.707108 0 0" gravcomp="1">
+                  <inertial pos="0.00968562 0.00246599 -0.046273" quat="0.782447 -0.0355285 -0.0735516 0.617337" mass="1.9242" diaginertia="0.00765215 0.00730789 0.0016338" />
+                  <joint name="Joint3_R" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-66 66" armature="0.03" />
+                  <body name="Link4_R" pos="0.018 0 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105" gravcomp="1">
+                    <inertial pos="0.00850411 -0.0471822 0.00941509" quat="0.741754 0.628694 0.0774999 -0.220317" mass="1.6085" diaginertia="0.00603244 0.00535875 0.00198228" />
+                    <joint name="Joint4_R" range="-2.530727415391778 1.0471975511965976" actuatorfrcrange="-66 66" armature="0.03" />
+                    <body name="Link5_R" pos="0.018 -0.314 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105" gravcomp="1">
+                      <inertial pos="-0.00051127 -0.00101064 -0.112717" quat="0.999438 0.00995046 0.00675781 0.0312998" mass="2.0883" diaginertia="0.00626924 0.00564262 0.00243436" />
+                      <joint name="Joint5_R" range="-2.9670597283903604 2.9670597283903604" actuatorfrcrange="-18 18" armature="0.03" />
+                      <body name="Link6_R" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
+                        <inertial pos="0.00032659 -0.00531336 0.00030182" quat="0.695472 -0.00407878 0.0225408 0.718188" mass="0.72496" diaginertia="0.000517351 0.000460362 0.000425057" />
+                        <joint name="Joint6_R" range="-1.0471975511965976 1.0471975511965976" actuatorfrcrange="-18 18" armature="0.03" />
+                        <body name="Link7_R" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
+                          <inertial pos="-9.108e-05 -0.0315325 0.00889371" quat="0.84481 0.535026 0.00229588 -0.00609723" mass="0.68606" diaginertia="0.00173691 0.00153911 0.000745263" />
+                          <joint name="Joint7_R" range="-1.5707963267948966 1.5707963267948966" actuatorfrcrange="-18 18" armature="0.03" />
+                          <body name="TCP_Link_R" pos="0 -0.095 0" quat="0.499998 0.5 -0.5 0.500002" gravcomp="1">
+                            <body name="right_arm_link8" gravcomp="1">
+                              <inertial pos="1.12762e-07 0.114174 0.0234554" quat="0.69018 -0.153693 0.153705 0.69022" mass="0.0880205" diaginertia="0.000126849 0.000118231 2.58454e-05" />
+                              <body name="right_arm_wrist" pos="0.06 0 0.057822" quat="0.549549 -0.549438 -0.44505 0.445022" gravcomp="1">
+                                <inertial pos="0.071736 0.0442631 -0.0224447" quat="0.865442 -0.228967 -0.0797184 0.438439" mass="0.02" diaginertia="8.85679e-05 7.2163e-05 5.19412e-05" />
+                              </body>
+                              <body name="right_arm_gripper_base" pos="0 0 -0.038" quat="0.707105 -0.707108 0 0" gravcomp="1">
+                                <inertial pos="-0.00159342 -0.123718 1.74476e-06" quat="0.710487 -0.00202344 -0.00203741 0.703704" mass="0.21436" diaginertia="0.000217714 0.000172988 9.88506e-05" />
+                                <body name="right_arm_finger_1" pos="9.764e-05 -0.20725 0.040718" gravcomp="1">
+                                  <inertial pos="-0.000998365 0.0640292 0.016526" quat="0.464961 0.552002 -0.536017 0.437939" mass="0.027748" diaginertia="1.04691e-05 9.62154e-06 3.28055e-06" />
+                                </body>
+                                <body name="right_arm_finger_2" pos="9.764e-05 -0.20725 -0.040718" gravcomp="1">
+                                  <inertial pos="0.000803085 0.0640292 -0.016526" quat="0.536017 0.437939 -0.464961 0.552002" mass="0.027748" diaginertia="1.04691e-05 9.62154e-06 3.28055e-06" />
+                                </body>
+                                <body name="right_arm_finger_tcp" pos="0 -0.2073 0" gravcomp="1" />
+                              </body>
                             </body>
                           </body>
                         </body>
@@ -110,6 +163,26 @@
                   </body>
                 </body>
               </body>
+            </body>
+            <body name="head_Link_1" pos="-0.0135 0 0.6755" gravcomp="1">
+              <inertial pos="-0.00036181 -0.012522 -0.017538" quat="0.995071 0.0913017 0.0176196 -0.0344518" mass="1.3932" diaginertia="0.00329892 0.00326379 0.00156189" />
+              <body name="head_Link_2" pos="0.02 0 0" quat="0.707105 0.707108 0 0" gravcomp="1">
+                <inertial pos="0.05658 0.029152 -0.018873" quat="0.532638 0.719909 -0.035232 0.443606" mass="1.0577" diaginertia="0.00649114 0.00438688 0.003423" />
+                <body name="head_depth_camera_Link" pos="0.1115 0.074907 -0.017247" quat="0.707107 0.000458321 0.707107 0.000458321" gravcomp="1">
+                  <inertial pos="-0.0155 -4e-05 -0.01274" quat="0.506486 0.492903 0.500994 0.499523" mass="0.075" diaginertia="5.03602e-05 4.97358e-05 9.24401e-06" />
+                  <body name="head_rgb_camera_Link" pos="0.015 0 0" gravcomp="1" />
+                </body>
+                <body name="left_eye_camera_Link" pos="0.11485 0.1184 -0.03025" quat="0.707105 0 0.707108 0" gravcomp="1">
+                  <inertial pos="4.54e-06 -0.00014879 -0.0188655" quat="0.700468 0.0966671 -0.0966671 0.700468" mass="0.05" diaginertia="4.92095e-06 4.91e-06 4.49905e-06" />
+                </body>
+                <body name="right_eye_camera_Link" pos="0.11485 0.1184 0.03025" quat="0.707105 0 0.707108 0" gravcomp="1">
+                  <inertial pos="4.54e-06 -0.00014879 -0.0188655" quat="0.700468 0.0966671 -0.0966671 0.700468" mass="0.05" diaginertia="4.92095e-06 4.91e-06 4.49905e-06" />
+                </body>
+              </body>
+            </body>
+            <body name="waist_depth_camera_Link" pos="0.13079 0.0175 0.27246" quat="0.430457 0.560985 0.560987 0.430459" gravcomp="1">
+              <inertial pos="-0.0155 -4e-05 -0.01274" quat="0.506486 0.492903 0.500994 0.499523" mass="0.075" diaginertia="5.03602e-05 4.97358e-05 9.24401e-06" />
+              <body name="waist_rgb_camera_Link" pos="0.015 0 0" gravcomp="1" />
             </body>
           </body>
         </body>

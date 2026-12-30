@@ -117,7 +117,7 @@ def score(m, idx, joints, target):
         mj.mj_kinematics(m, d)
         actual.append(pose(d))
     p = np.array(actual)
-    delta = 1000*p[:, :, :3]-[180.48, 0, 362.13]-target[:, :, :3, 3]
+    delta = 1000*p[:, :, :3]-[180.5, 0, 351.5]-target[:, :, :3, 3]
     mm = np.linalg.norm(delta, axis=-1)
     tr = (p[:, :, 3:].reshape(-1, 2, 3, 3)*target[:, :, :3, :3]).sum((2, 3))
     deg = np.degrees(np.arccos(np.clip((tr-1)/2, -1, 1)))
